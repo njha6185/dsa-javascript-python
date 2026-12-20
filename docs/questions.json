@@ -1,0 +1,406 @@
+{
+  "generated": "2026-12-20",
+  "languages": [
+    {
+      "dir": "Javascript",
+      "label": "JavaScript",
+      "topics": [
+        {
+          "dir": "Array_Easy-Medium",
+          "name": "Array Easy Medium",
+          "questions": [
+            {
+              "file": "1_removeDuplicateFromSortArray.js",
+              "title": "Remove Duplicate From Sort Array",
+              "path": "Javascript/Array_Easy-Medium/1_removeDuplicateFromSortArray.js"
+            },
+            {
+              "file": "2_removeElement.js",
+              "title": "Remove Element",
+              "path": "Javascript/Array_Easy-Medium/2_removeElement.js"
+            },
+            {
+              "file": "3_reverseString.js",
+              "title": "Reverse String",
+              "path": "Javascript/Array_Easy-Medium/3_reverseString.js"
+            },
+            {
+              "file": "4_bestTimeToBuySellStock.js",
+              "title": "Best Time To Buy Sell Stock",
+              "path": "Javascript/Array_Easy-Medium/4_bestTimeToBuySellStock.js"
+            },
+            {
+              "file": "5_mergeSortedArray.js",
+              "title": "Merge Sorted Array",
+              "path": "Javascript/Array_Easy-Medium/5_mergeSortedArray.js"
+            },
+            {
+              "file": "6_moveZeros.js",
+              "title": "Move Zeros",
+              "path": "Javascript/Array_Easy-Medium/6_moveZeros.js"
+            },
+            {
+              "file": "7_maxConsecutiveOnes.js",
+              "title": "Max Consecutive Ones",
+              "path": "Javascript/Array_Easy-Medium/7_maxConsecutiveOnes.js"
+            },
+            {
+              "file": "8_missingNumber.js",
+              "title": "Missing Number",
+              "path": "Javascript/Array_Easy-Medium/8_missingNumber.js"
+            },
+            {
+              "file": "9_singleNumber.js",
+              "title": "Single Number",
+              "path": "Javascript/Array_Easy-Medium/9_singleNumber.js"
+            }
+          ]
+        },
+        {
+          "dir": "Basic_Question",
+          "name": "Basic Question",
+          "questions": [
+            {
+              "file": "1_searchElementInList.js",
+              "title": "Search Element In List",
+              "path": "Javascript/Basic_Question/1_searchElementInList.js"
+            },
+            {
+              "file": "2_countNegativeInList.js",
+              "title": "Count Negative In List",
+              "path": "Javascript/Basic_Question/2_countNegativeInList.js"
+            },
+            {
+              "file": "3_largetsNumberInList.js",
+              "title": "Largets Number In List",
+              "path": "Javascript/Basic_Question/3_largetsNumberInList.js"
+            },
+            {
+              "file": "4_secondLargestNumber.js",
+              "title": "Second Largest Number",
+              "path": "Javascript/Basic_Question/4_secondLargestNumber.js"
+            },
+            {
+              "file": "5_starPatterns.js",
+              "title": "Star Patterns",
+              "path": "Javascript/Basic_Question/5_starPatterns.js"
+            },
+            {
+              "file": "6_countDigit.js",
+              "title": "Count Digit",
+              "path": "Javascript/Basic_Question/6_countDigit.js"
+            },
+            {
+              "file": "7_palindrone.js",
+              "title": "Palindrone",
+              "path": "Javascript/Basic_Question/7_palindrone.js"
+            }
+          ]
+        },
+        {
+          "dir": "Linked_List",
+          "name": "Linked List",
+          "questions": [
+            {
+              "file": "1_linked_list.js",
+              "title": "Linked list",
+              "path": "Javascript/Linked_List/1_linked_list.js"
+            },
+            {
+              "file": "2_middleOfLinkedList.js",
+              "title": "Middle Of Linked List",
+              "path": "Javascript/Linked_List/2_middleOfLinkedList.js"
+            },
+            {
+              "file": "3_reverseLinkedList",
+              "title": "Reverse Linked List",
+              "path": "Javascript/Linked_List/3_reverseLinkedList"
+            },
+            {
+              "file": "4_linkedListCycle-HashTable.js",
+              "title": "Linked List Cycle (Hash Table)",
+              "path": "Javascript/Linked_List/4_linkedListCycle-HashTable.js"
+            },
+            {
+              "file": "5_linkedListCycle-Floyd'sAlgorithum.js",
+              "title": "Linked List Cycle (Floyd's Algorithum)",
+              "path": "Javascript/Linked_List/5_linkedListCycle-Floyd'sAlgorithum.js"
+            },
+            {
+              "file": "6_palindromeLinkedList.js",
+              "title": "Palindrome Linked List",
+              "path": "Javascript/Linked_List/6_palindromeLinkedList.js"
+            },
+            {
+              "file": "7_intersectionOfTwoLinkedList.js",
+              "title": "Intersection Of Two Linked List",
+              "path": "Javascript/Linked_List/7_intersectionOfTwoLinkedList.js"
+            },
+            {
+              "file": "8_removeLinkedListElement.js",
+              "title": "Remove Linked List Element",
+              "path": "Javascript/Linked_List/8_removeLinkedListElement.js"
+            },
+            {
+              "file": "9_removeNthNode-twoPass.js",
+              "title": "Remove Nth Node (Two Pass)",
+              "path": "Javascript/Linked_List/9_removeNthNode-twoPass.js"
+            },
+            {
+              "file": "10_removeNthNode-onePass.js",
+              "title": "Remove Nth Node (One Pass)",
+              "path": "Javascript/Linked_List/10_removeNthNode-onePass.js"
+            },
+            {
+              "file": "11_removeDuplicateFromSortedList.js",
+              "title": "Remove Duplicate From Sorted List",
+              "path": "Javascript/Linked_List/11_removeDuplicateFromSortedList.js"
+            },
+            {
+              "file": "12_oddEvenLinkedList.js",
+              "title": "Odd Even Linked List",
+              "path": "Javascript/Linked_List/12_oddEvenLinkedList.js"
+            },
+            {
+              "file": "13_addTwoNumber.js",
+              "title": "Add Two Number",
+              "path": "Javascript/Linked_List/13_addTwoNumber.js"
+            },
+            {
+              "file": "14_mergetwoSortedList.js",
+              "title": "Mergetwo Sorted List",
+              "path": "Javascript/Linked_List/14_mergetwoSortedList.js"
+            },
+            {
+              "file": "15_rotate_list.js",
+              "title": "Rotate list",
+              "path": "Javascript/Linked_List/15_rotate_list.js"
+            },
+            {
+              "file": "16_swapNodeInPairs-IterativeApproach.js",
+              "title": "Swap Node In Pairs (Iterative Approach)",
+              "path": "Javascript/Linked_List/16_swapNodeInPairs-IterativeApproach.js"
+            },
+            {
+              "file": "17_swapNodeInPairs-RecusriveApproach.js",
+              "title": "Swap Node In Pairs (Recusrive Approach)",
+              "path": "Javascript/Linked_List/17_swapNodeInPairs-RecusriveApproach.js"
+            }
+          ]
+        },
+        {
+          "dir": "Recursion",
+          "name": "Recursion",
+          "questions": [
+            {
+              "file": "1_sumOfFirstNNumber.js",
+              "title": "Sum Of First NNumber",
+              "path": "Javascript/Recursion/1_sumOfFirstNNumber.js"
+            },
+            {
+              "file": "2_sumOfNumberInArray.js",
+              "title": "Sum Of Number In Array",
+              "path": "Javascript/Recursion/2_sumOfNumberInArray.js"
+            },
+            {
+              "file": "3_factorial.js",
+              "title": "Factorial",
+              "path": "Javascript/Recursion/3_factorial.js"
+            },
+            {
+              "file": "4_powerOfTwo.js",
+              "title": "Power Of Two",
+              "path": "Javascript/Recursion/4_powerOfTwo.js"
+            },
+            {
+              "file": "5_fibonacciNumber.js",
+              "title": "Fibonacci Number",
+              "path": "Javascript/Recursion/5_fibonacciNumber.js"
+            }
+          ]
+        },
+        {
+          "dir": "SearchingAndSorting",
+          "name": "SearchingAndSorting",
+          "questions": [
+            {
+              "file": "1_linerSearch.js",
+              "title": "Liner Search",
+              "path": "Javascript/SearchingAndSorting/1_linerSearch.js"
+            },
+            {
+              "file": "2_binarySearch.js",
+              "title": "Binary Search",
+              "path": "Javascript/SearchingAndSorting/2_binarySearch.js"
+            },
+            {
+              "file": "3_bubble_sort.js",
+              "title": "Bubble sort",
+              "path": "Javascript/SearchingAndSorting/3_bubble_sort.js"
+            },
+            {
+              "file": "4_selectionSort.js",
+              "title": "Selection Sort",
+              "path": "Javascript/SearchingAndSorting/4_selectionSort.js"
+            },
+            {
+              "file": "5_insertionSort.js",
+              "title": "Insertion Sort",
+              "path": "Javascript/SearchingAndSorting/5_insertionSort.js"
+            },
+            {
+              "file": "6_mergeSort.js",
+              "title": "Merge Sort",
+              "path": "Javascript/SearchingAndSorting/6_mergeSort.js"
+            }
+          ]
+        },
+        {
+          "dir": "Stack_Queues",
+          "name": "Stack Queues",
+          "questions": [
+            {
+              "file": "1_implementStackUsing2Queues.js",
+              "title": "Implement Stack Using2 Queues",
+              "path": "Javascript/Stack_Queues/1_implementStackUsing2Queues.js"
+            },
+            {
+              "file": "2_implementStackUsing1Queues.js",
+              "title": "Implement Stack Using1 Queues",
+              "path": "Javascript/Stack_Queues/2_implementStackUsing1Queues.js"
+            },
+            {
+              "file": "3_implementQueueUsingStack.js",
+              "title": "Implement Queue Using Stack",
+              "path": "Javascript/Stack_Queues/3_implementQueueUsingStack.js"
+            },
+            {
+              "file": "4_validParenthesis.js",
+              "title": "Valid Parenthesis",
+              "path": "Javascript/Stack_Queues/4_validParenthesis.js"
+            },
+            {
+              "file": "5_minStack.js",
+              "title": "Min Stack",
+              "path": "Javascript/Stack_Queues/5_minStack.js"
+            },
+            {
+              "file": "6_removeOuterMostParenthesis.js",
+              "title": "Remove Outer Most Parenthesis",
+              "path": "Javascript/Stack_Queues/6_removeOuterMostParenthesis.js"
+            },
+            {
+              "file": "7_evaluateReversePoliceNotation.js",
+              "title": "Evaluate Reverse Police Notation",
+              "path": "Javascript/Stack_Queues/7_evaluateReversePoliceNotation.js"
+            },
+            {
+              "file": "8_nextGreaterElement1.js",
+              "title": "Next Greater Element1",
+              "path": "Javascript/Stack_Queues/8_nextGreaterElement1.js"
+            },
+            {
+              "file": "9_dailyTemperature.js",
+              "title": "Daily Temperature",
+              "path": "Javascript/Stack_Queues/9_dailyTemperature.js"
+            },
+            {
+              "file": "10_nextGreaterElement.js",
+              "title": "Next Greater Element",
+              "path": "Javascript/Stack_Queues/10_nextGreaterElement.js"
+            },
+            {
+              "file": "11_rottingOranges.js",
+              "title": "Rotting Oranges",
+              "path": "Javascript/Stack_Queues/11_rottingOranges.js"
+            }
+          ]
+        },
+        {
+          "dir": "String-Easy_Medium",
+          "name": "String Easy Medium",
+          "questions": [
+            {
+              "file": "1_lengthOfLastWord-2loop.js",
+              "title": "Length Of Last Word (2loop)",
+              "path": "Javascript/String-Easy_Medium/1_lengthOfLastWord-2loop.js"
+            },
+            {
+              "file": "2_findWordsContainingCharacter.js",
+              "title": "Find Words Containing Character",
+              "path": "Javascript/String-Easy_Medium/2_findWordsContainingCharacter.js"
+            },
+            {
+              "file": "3_jewelsAndStone.js",
+              "title": "Jewels And Stone",
+              "path": "Javascript/String-Easy_Medium/3_jewelsAndStone.js"
+            },
+            {
+              "file": "4_moseFrequentVowelsAndConsonant.js",
+              "title": "Mose Frequent Vowels And Consonant",
+              "path": "Javascript/String-Easy_Medium/4_moseFrequentVowelsAndConsonant.js"
+            },
+            {
+              "file": "5_splitStringInBalancedString.js",
+              "title": "Split String In Balanced String",
+              "path": "Javascript/String-Easy_Medium/5_splitStringInBalancedString.js"
+            },
+            {
+              "file": "6_reverseString2.js",
+              "title": "Reverse String2",
+              "path": "Javascript/String-Easy_Medium/6_reverseString2.js"
+            },
+            {
+              "file": "7_validPlaindrome.js",
+              "title": "Valid Plaindrome",
+              "path": "Javascript/String-Easy_Medium/7_validPlaindrome.js"
+            },
+            {
+              "file": "8_largestOddNoInAString.js",
+              "title": "Largest Odd No In AString",
+              "path": "Javascript/String-Easy_Medium/8_largestOddNoInAString.js"
+            },
+            {
+              "file": "9_longestCommonPrefix.js",
+              "title": "Longest Common Prefix",
+              "path": "Javascript/String-Easy_Medium/9_longestCommonPrefix.js"
+            },
+            {
+              "file": "10_validAnagram.js",
+              "title": "Valid Anagram",
+              "path": "Javascript/String-Easy_Medium/10_validAnagram.js"
+            },
+            {
+              "file": "11_isoMorphicString.js",
+              "title": "Iso Morphic String",
+              "path": "Javascript/String-Easy_Medium/11_isoMorphicString.js"
+            },
+            {
+              "file": "12_groupAnagrams.js",
+              "title": "Group Anagrams",
+              "path": "Javascript/String-Easy_Medium/12_groupAnagrams.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dir": "Python",
+      "label": "Python",
+      "topics": [
+        {
+          "dir": "Basic_Question",
+          "name": "Basic Question",
+          "questions": [
+            {
+              "file": "searchElementInList.py",
+              "title": "Search Element In List",
+              "path": "Python/Basic_Question/searchElementInList.py"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total": 68
+}

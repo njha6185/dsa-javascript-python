@@ -1,14 +1,16 @@
 # CLAUDE.md
 
+Site: https://njha6185.github.io/dsa-javascript-python/ (GitHub Pages, served from `main` /docs)
+
 Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njha6185/dsa-javascript-python
 
 ## Every time questions are added or changed, before committing:
 
-1. Run `node scripts/update-readme.js` to regenerate the README index. Never hand-edit between the INDEX markers.
+1. Run `node scripts/update-readme.js`. It regenerates the README index and `docs/questions.json`, which the GitHub Pages site reads. Never hand-edit between the INDEX markers or in questions.json.
 2. Update `GUIDE.md`:
    - Add a progress-log row (date, topic, what was added) at the top of the log table.
    - Update the roadmap counts and status for the topic. Add a new roadmap row if the topic is new.
-   - Add any new pattern learned to "Key patterns learned".
+   - Add any new pattern learned to "Key patterns learned", and add it to the `PATTERNS` list in `docs/index.html` as well. Include only patterns actually used in the code.
 3. If a new topic folder was added, update the structure tree in `README.md`.
 4. Commit and push to `origin main`.
 

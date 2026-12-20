@@ -2,6 +2,8 @@
 
 My Data Structures & Algorithms practice: problems I have solved (mostly LeetCode-style), organised by topic, in **JavaScript** and **Python**. I keep adding new questions as I work through them.
 
+**🌐 Browse the solutions online: [njha6185.github.io/dsa-javascript-python](https://njha6185.github.io/dsa-javascript-python/)**. The site has search, problem statements and highlighted code.
+
 ## Repository structure
 
 ```
@@ -16,7 +18,8 @@ My Data Structures & Algorithms practice: problems I have solved (mostly LeetCod
 │   └── Stack_Queues/
 ├── Python/
 │   └── Basic_Question/
-├── scripts/update-readme.js   # regenerates the index below
+├── docs/                      # GitHub Pages site (index.html + generated questions.json)
+├── scripts/update-readme.js   # regenerates the README index and docs/questions.json
 ├── GUIDE.md                   # learning roadmap and progress log
 └── CONTRIBUTING.md            # conventions for adding a question
 ```

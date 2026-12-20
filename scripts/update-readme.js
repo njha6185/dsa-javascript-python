@@ -27,6 +27,7 @@ const title = (file) => {
 let out = '';
 let total = 0;
 const summary = [];
+const manifest = { generated: new Date().toISOString().slice(0, 10), languages: [] };
 
 for (const [dir, label] of Object.entries(LANGS)) {
   const langPath = path.join(ROOT, dir);
@@ -34,12 +35,19 @@ for (const [dir, label] of Object.entries(LANGS)) {
   const topics = fs.readdirSync(langPath).filter((t) => fs.statSync(path.join(langPath, t)).isDirectory()).sort();
   let langCount = 0;
   let section = '';
+  const langEntry = { dir, label, topics: [] };
+  manifest.languages.push(langEntry);
   for (const topic of topics) {
     const files = fs.readdirSync(path.join(langPath, topic))
       .filter((f) => !f.startsWith('.'))
       .sort((a, b) => num(a) - num(b) || a.localeCompare(b));
     if (!files.length) continue;
     langCount += files.length;
+    langEntry.topics.push({
+      dir: topic,
+      name: pretty(topic),
+      questions: files.map((f) => ({ file: f, title: title(f), path: `${dir}/${topic}/${f}` })),
+    });
     section += `\n<details>\n<summary><b>${pretty(topic)}</b> (${files.length})</summary>\n\n| # | Problem | Solution |\n|---|---------|----------|\n`;
     files.forEach((f, i) => {
       const link = encodeURI(`${dir}/${topic}/${f}`).replace(/'/g, '%27');
@@ -59,4 +67,8 @@ const readme = fs.readFileSync(readmePath, 'utf8');
 const re = new RegExp(`${START}[\\s\\S]*${END}`);
 if (!re.test(readme)) throw new Error('Index markers not found in README.md');
 fs.writeFileSync(readmePath, readme.replace(re, block));
-console.log(`README index updated: ${total} solutions.`);
+const docsDir = path.join(ROOT, 'docs');
+fs.mkdirSync(docsDir, { recursive: true });
+manifest.total = total;
+fs.writeFileSync(path.join(docsDir, 'questions.json'), JSON.stringify(manifest, null, 2) + '\n');
+console.log(`README index and docs/questions.json updated: ${total} solutions.`);
