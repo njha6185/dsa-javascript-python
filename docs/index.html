@@ -7,6 +7,12 @@
 <meta name="description" content="Data Structures & Algorithms solutions in JavaScript and Python, organised by topic.">
 <link rel="stylesheet" id="hl-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
 <style>
   :root {
     --bg: #0d1117; --panel: #161b22; --panel-2: #1c2230; --border: #30363d;
@@ -88,6 +94,27 @@
   .codebox { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
   .codebox pre { margin: 0; }
   .codebox code.hljs { padding: 16px 20px; font-size: 13.5px; line-height: 1.6; background: var(--code-bg); }
+  .runner { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .runbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--panel-2); }
+  .runbar .hint { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .btn.primary { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.1); border-color: var(--ok); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .runner .CodeMirror { height: 380px; font-size: 13.5px; line-height: 1.55; background: var(--code-bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .runner .CodeMirror-gutters { background: var(--panel-2); border-right: 1px solid var(--border); }
+  .runner .CodeMirror-linenumber { color: var(--muted); }
+  .runner .CodeMirror-cursor { border-left-color: var(--text); }
+  .runner .CodeMirror-selected, .runner .CodeMirror-focused .CodeMirror-selected { background: var(--accent-soft); }
+  .cm-s-default .cm-keyword { color: #ff7b72; } .cm-s-default .cm-def, .cm-s-default .cm-variable-2 { color: #79c0ff; }
+  .cm-s-default .cm-string { color: #a5d6ff; } .cm-s-default .cm-number, .cm-s-default .cm-atom { color: #79c0ff; }
+  .cm-s-default .cm-comment { color: #8b949e; font-style: italic; } .cm-s-default .cm-property { color: #d2a8ff; } .cm-s-default .cm-builtin { color: #ffa657; }
+  [data-theme="light"] .cm-s-default .cm-keyword { color: #cf222e; } [data-theme="light"] .cm-s-default .cm-def, [data-theme="light"] .cm-s-default .cm-variable-2 { color: #0550ae; }
+  [data-theme="light"] .cm-s-default .cm-string { color: #0a3069; } [data-theme="light"] .cm-s-default .cm-number, [data-theme="light"] .cm-s-default .cm-atom { color: #0550ae; }
+  [data-theme="light"] .cm-s-default .cm-comment { color: #6e7781; } [data-theme="light"] .cm-s-default .cm-property { color: #8250df; } [data-theme="light"] .cm-s-default .cm-builtin { color: #953800; }
+  .console-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; border-top: 1px solid var(--border); background: var(--panel-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .console { margin: 0; min-height: 90px; max-height: 320px; overflow: auto; padding: 10px 14px; background: var(--code-bg); font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+  .console .ln { padding: 1px 0; border-bottom: 1px dashed rgba(139,148,158,.15); }
+  .console .err { color: #f85149; } .console .warn { color: #d29922; } .console .sys { color: var(--muted); font-style: italic; }
   .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
   .pager a { flex: 1; max-width: 48%; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: var(--text); }
   .pager a:hover { border-color: var(--accent); text-decoration: none; }
@@ -260,15 +287,145 @@ async function question(path) {
     const src = codeCache[path] ??= await fetch(RAW + enc(path)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
     if (decodeURIComponent(location.hash.slice(4)) !== path) return;
     const isPy = path.endsWith('.py');
-    if (!src.trim()) { $('#qbody').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; return; }
+    if (!src.trim()) { $('#qbody').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; mountRunner(src, isPy); return; }
     const { problem, code } = splitProblem(src, isPy);
     $('#qbody').innerHTML = (problem ? `<div class="section-label">Problem</div><div class="problem">${esc(problem)}</div>` : '') +
       `<div class="section-label">Solution</div><div class="codebox"><pre><code class="language-${isPy ? 'python' : 'javascript'}">${esc(code)}</code></pre></div>`;
     hljs.highlightElement($('#qbody code'));
+    mountRunner(src, isPy);
     $('#copy').onclick = async () => { await navigator.clipboard.writeText(src); $('#copy').textContent = '✓ Copied'; setTimeout(() => $('#copy').textContent = '⧉ Copy code', 1500); };
   } catch (e) {
     $('#qbody').innerHTML = `<div class="error">Could not load the file (${esc(String(e.message))}). <a href="${BLOB + enc(path)}" target="_blank" rel="noopener">Open it on GitHub</a>.</div>`;
   }
+}
+
+// ---------- runner ----------
+const TIMEOUT_MS = 5000;
+const JS_WORKER = `
+const fmt = (v, d = 0, seen = new WeakSet()) => {
+  if (typeof v === 'string') return d ? JSON.stringify(v) : v;
+  if (typeof v === 'function') return '[Function: ' + (v.name || 'anonymous') + ']';
+  if (typeof v === 'bigint') return v + 'n';
+  if (typeof v === 'symbol') return v.toString();
+  if (v === null || typeof v !== 'object') return String(v);
+  if (seen.has(v)) return '[Circular]';
+  if (d > 4) return Array.isArray(v) ? '[Array]' : '[Object]';
+  seen.add(v);
+  let out;
+  if (Array.isArray(v)) out = v.length ? '[ ' + v.map((x) => fmt(x, d + 1, seen)).join(', ') + ' ]' : '[]';
+  else if (v instanceof Map) out = 'Map(' + v.size + ') { ' + [...v].map(([k, x]) => fmt(k, d + 1, seen) + ' => ' + fmt(x, d + 1, seen)).join(', ') + ' }';
+  else if (v instanceof Set) out = 'Set(' + v.size + ') { ' + [...v].map((x) => fmt(x, d + 1, seen)).join(', ') + ' }';
+  else if (v instanceof Error) out = v.stack || String(v);
+  else {
+    const name = v.constructor && v.constructor.name !== 'Object' ? v.constructor.name + ' ' : '';
+    const keys = Object.keys(v);
+    out = keys.length ? name + '{ ' + keys.map((k) => k + ': ' + fmt(v[k], d + 1, seen)).join(', ') + ' }' : name + '{}';
+  }
+  seen.delete(v);
+  return out;
+};
+const send = (kind, args) => postMessage({ kind, text: args.map((a) => fmt(a)).join(' ') });
+console.log = console.info = console.debug = (...a) => send('log', a);
+console.warn = (...a) => send('warn', a);
+console.error = (...a) => send('err', a);
+console.table = (...a) => send('log', a);
+onmessage = (e) => {
+  const t = performance.now();
+  try { (0, eval)(e.data); postMessage({ kind: 'done', ms: performance.now() - t }); }
+  catch (err) { postMessage({ kind: 'err', text: (err && err.name ? err.name + ': ' + err.message : String(err)) }); postMessage({ kind: 'done', ms: performance.now() - t, failed: true }); }
+};`;
+
+const PY_WORKER = `
+importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+let py;
+const ready = loadPyodide().then((p) => {
+  py = p;
+  py.setStdout({ batched: (s) => postMessage({ kind: 'log', text: s }) });
+  py.setStderr({ batched: (s) => postMessage({ kind: 'err', text: s }) });
+  postMessage({ kind: 'ready' });
+});
+onmessage = async (e) => {
+  await ready;
+  const t = performance.now();
+  try { await py.runPythonAsync(e.data); postMessage({ kind: 'done', ms: performance.now() - t }); }
+  catch (err) { postMessage({ kind: 'err', text: String(err.message || err) }); postMessage({ kind: 'done', ms: performance.now() - t, failed: true }); }
+};`;
+
+const workerUrl = { js: URL.createObjectURL(new Blob([JS_WORKER], { type: 'text/javascript' })), py: URL.createObjectURL(new Blob([PY_WORKER], { type: 'text/javascript' })) };
+let pyWorker = null, pyReady = false, activeWorker = null, runTimer = null;
+
+function mountRunner(src, isPy) {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="section-label">Run it</div>
+    <div class="runner">
+      <div class="runbar">
+        <button class="btn primary" id="run-btn">▶ Run</button>
+        <button class="btn" id="stop-btn" disabled>■ Stop</button>
+        <button class="btn" id="reset-btn">↺ Reset code</button>
+        <span class="hint">${isPy ? 'Python (Pyodide) · output from print()' : 'JavaScript · output from console.log()'} · Ctrl/⌘ + Enter to run</span>
+      </div>
+      <div id="editor"></div>
+      <div class="console-head"><span>Console</span><button class="btn" id="clear-btn" style="padding:2px 8px;font-size:11.5px">Clear</button></div>
+      <div class="console" id="console"><div class="ln sys">Click Run to execute the code. You can edit it first.</div></div>
+    </div>`;
+  $('#qbody').appendChild(wrap);
+  const cm = CodeMirror($('#editor'), {
+    value: src, mode: isPy ? 'python' : 'javascript', lineNumbers: true, indentUnit: 4, tabSize: 4,
+    matchBrackets: true, autoCloseBrackets: true, viewportMargin: Infinity,
+    extraKeys: { 'Ctrl-Enter': () => run(), 'Cmd-Enter': () => run() },
+  });
+  const out = $('#console');
+  const line = (kind, text) => {
+    const d = document.createElement('div');
+    d.className = 'ln ' + (kind === 'log' ? '' : kind);
+    d.textContent = text;
+    out.appendChild(d);
+    out.scrollTop = out.scrollHeight;
+  };
+  const setRunning = (on) => { $('#run-btn').disabled = on; $('#stop-btn').disabled = !on; };
+  const finish = (msg, kind = 'sys') => { clearTimeout(runTimer); runTimer = null; activeWorker = null; setRunning(false); if (msg) line(kind, msg); };
+
+  function kill(reason) {
+    if (!activeWorker) return;
+    activeWorker.terminate();
+    if (activeWorker === pyWorker) { pyWorker = null; pyReady = false; }
+    finish(reason, 'err');
+  }
+
+  function run() {
+    if (activeWorker) return;
+    out.innerHTML = '';
+    setRunning(true);
+    let w;
+    if (isPy) {
+      if (!pyWorker) { pyWorker = new Worker(workerUrl.py); pyReady = false; line('sys', 'Loading Python runtime (first run takes a few seconds)…'); }
+      w = pyWorker;
+    } else {
+      w = new Worker(workerUrl.js);
+    }
+    activeWorker = w;
+    const startTimer = () => { runTimer = setTimeout(() => kill(`Stopped: took longer than ${TIMEOUT_MS / 1000}s (possible infinite loop).`), TIMEOUT_MS); };
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.kind === 'ready') { pyReady = true; out.innerHTML = ''; startTimer(); return; }
+      if (m.kind === 'done') {
+        if (!isPy) w.terminate();
+        if (!out.querySelector('.ln:not(.sys)')) line('sys', `No output. This code only defines functions. Add a call such as ${isPy ? 'print(fn(...))' : 'console.log(fn(...))'} at the end and run again.`);
+        finish(`${m.failed ? 'Finished with an error' : 'Finished'} in ${m.ms.toFixed(1)} ms`);
+        return;
+      }
+      line(m.kind, m.text);
+    };
+    w.onerror = (e) => { e.preventDefault(); if (!isPy) w.terminate(); finish(e.message || 'Worker error', 'err'); };
+    if (!isPy || pyReady) startTimer();
+    w.postMessage(cm.getValue());
+  }
+
+  $('#run-btn').onclick = run;
+  $('#stop-btn').onclick = () => kill('Stopped by user.');
+  $('#reset-btn').onclick = () => cm.setValue(src);
+  $('#clear-btn').onclick = () => { out.innerHTML = ''; };
+  addEventListener('hashchange', () => kill(null), { once: true });
 }
 
 function route() {

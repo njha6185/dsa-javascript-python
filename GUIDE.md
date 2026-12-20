@@ -30,6 +30,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-20 | Site | Added an editable code runner with a console (JavaScript in a Web Worker, Python via Pyodide) |
 | 2026-12-20 | Site | Added a GitHub Pages site (docs/) for browsing the solutions, linked from the README |
 | 2026-12-20 | Guide | Marked Recursion and Stack & Queues done; removed topics not started yet |
 | 2026-12-20 | Setup | Initial push with 68 solutions across 7 JS topics and 1 Python topic. Added README, guide and index script. |
