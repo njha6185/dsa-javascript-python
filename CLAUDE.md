@@ -1,0 +1,24 @@
+# CLAUDE.md
+
+Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njha6185/dsa-javascript-python
+
+## Every time questions are added or changed, before committing:
+
+1. Run `node scripts/update-readme.js` to regenerate the README index. Never hand-edit between the INDEX markers.
+2. Update `GUIDE.md`:
+   - Add a progress-log row (date, topic, what was added) at the top of the log table.
+   - Update the roadmap counts and status for the topic. Add a new roadmap row if the topic is new.
+   - Add any new pattern learned to "Key patterns learned".
+3. If a new topic folder was added, update the structure tree in `README.md`.
+4. Commit and push to `origin main`.
+
+## Git / GitHub rules
+
+- Push as GitHub account **njha6185**. If `gh auth status` shows another active account, run `gh auth switch -u njha6185` before pushing, then switch back to `nitish429` afterwards.
+- The commit identity is set in the local repo config: `Nitish Kumar Jha <njha6185@gmail.com>`. Don't change it.
+- **Never add Claude or AI attribution** (no `Co-Authored-By: Claude`, no "Generated with Claude Code") to commits, PRs or files.
+- Commit message style: `Add <Topic>: <problem(s)>` or `Update <file>: <what>`.
+
+## Conventions
+
+File naming: `<n>_<camelCaseName>.<ext>`, with an optional `-<Approach>` suffix. Details are in CONTRIBUTING.md.

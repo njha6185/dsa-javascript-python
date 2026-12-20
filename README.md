@@ -1,0 +1,188 @@
+# DSA in JavaScript & Python
+
+My Data Structures & Algorithms practice: problems I have solved (mostly LeetCode-style), organised by topic, in **JavaScript** and **Python**. I keep adding new questions as I work through them.
+
+## Repository structure
+
+```
+.
+├── Javascript/
+│   ├── Basic_Question/
+│   ├── Array_Easy-Medium/
+│   ├── String-Easy_Medium/
+│   ├── Recursion/
+│   ├── SearchingAndSorting/
+│   ├── Linked_List/
+│   └── Stack_Queues/
+├── Python/
+│   └── Basic_Question/
+├── scripts/update-readme.js   # regenerates the index below
+├── GUIDE.md                   # learning roadmap and progress log
+└── CONTRIBUTING.md            # conventions for adding a question
+```
+
+Each file is one problem, named `<number>_<camelCaseName>.<ext>`, for example `4_validParenthesis.js`. Where there is more than one approach, the approach is added as a suffix: `4_linkedListCycle-HashTable.js` and `5_linkedListCycle-Floyd'sAlgorithum.js`. Most files start with the problem statement as a comment, followed by the solution.
+
+## Running a solution
+
+```bash
+# JavaScript (Node.js)
+node Javascript/Stack_Queues/11_rottingOranges.js
+
+# Python
+python3 Python/Basic_Question/searchElementInList.py
+```
+
+## Question index
+
+The section below is generated. Run `node scripts/update-readme.js` after adding questions.
+
+<!-- INDEX:START -->
+
+| Language | Topics | Solutions |
+|----------|--------|-----------|
+| JavaScript | 7 | 67 |
+| Python | 1 | 1 |
+| **Total** | | **68** |
+
+### JavaScript
+
+<details>
+<summary><b>Array Easy Medium</b> (9)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Remove Duplicate From Sort Array | [1_removeDuplicateFromSortArray.js](Javascript/Array_Easy-Medium/1_removeDuplicateFromSortArray.js) |
+| 2 | Remove Element | [2_removeElement.js](Javascript/Array_Easy-Medium/2_removeElement.js) |
+| 3 | Reverse String | [3_reverseString.js](Javascript/Array_Easy-Medium/3_reverseString.js) |
+| 4 | Best Time To Buy Sell Stock | [4_bestTimeToBuySellStock.js](Javascript/Array_Easy-Medium/4_bestTimeToBuySellStock.js) |
+| 5 | Merge Sorted Array | [5_mergeSortedArray.js](Javascript/Array_Easy-Medium/5_mergeSortedArray.js) |
+| 6 | Move Zeros | [6_moveZeros.js](Javascript/Array_Easy-Medium/6_moveZeros.js) |
+| 7 | Max Consecutive Ones | [7_maxConsecutiveOnes.js](Javascript/Array_Easy-Medium/7_maxConsecutiveOnes.js) |
+| 8 | Missing Number | [8_missingNumber.js](Javascript/Array_Easy-Medium/8_missingNumber.js) |
+| 9 | Single Number | [9_singleNumber.js](Javascript/Array_Easy-Medium/9_singleNumber.js) |
+
+</details>
+
+<details>
+<summary><b>Basic Question</b> (7)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Search Element In List | [1_searchElementInList.js](Javascript/Basic_Question/1_searchElementInList.js) |
+| 2 | Count Negative In List | [2_countNegativeInList.js](Javascript/Basic_Question/2_countNegativeInList.js) |
+| 3 | Largets Number In List | [3_largetsNumberInList.js](Javascript/Basic_Question/3_largetsNumberInList.js) |
+| 4 | Second Largest Number | [4_secondLargestNumber.js](Javascript/Basic_Question/4_secondLargestNumber.js) |
+| 5 | Star Patterns | [5_starPatterns.js](Javascript/Basic_Question/5_starPatterns.js) |
+| 6 | Count Digit | [6_countDigit.js](Javascript/Basic_Question/6_countDigit.js) |
+| 7 | Palindrone | [7_palindrone.js](Javascript/Basic_Question/7_palindrone.js) |
+
+</details>
+
+<details>
+<summary><b>Linked List</b> (17)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Linked list | [1_linked_list.js](Javascript/Linked_List/1_linked_list.js) |
+| 2 | Middle Of Linked List | [2_middleOfLinkedList.js](Javascript/Linked_List/2_middleOfLinkedList.js) |
+| 3 | Reverse Linked List | [3_reverseLinkedList](Javascript/Linked_List/3_reverseLinkedList) |
+| 4 | Linked List Cycle (Hash Table) | [4_linkedListCycle-HashTable.js](Javascript/Linked_List/4_linkedListCycle-HashTable.js) |
+| 5 | Linked List Cycle (Floyd's Algorithum) | [5_linkedListCycle-Floyd'sAlgorithum.js](Javascript/Linked_List/5_linkedListCycle-Floyd%27sAlgorithum.js) |
+| 6 | Palindrome Linked List | [6_palindromeLinkedList.js](Javascript/Linked_List/6_palindromeLinkedList.js) |
+| 7 | Intersection Of Two Linked List | [7_intersectionOfTwoLinkedList.js](Javascript/Linked_List/7_intersectionOfTwoLinkedList.js) |
+| 8 | Remove Linked List Element | [8_removeLinkedListElement.js](Javascript/Linked_List/8_removeLinkedListElement.js) |
+| 9 | Remove Nth Node (Two Pass) | [9_removeNthNode-twoPass.js](Javascript/Linked_List/9_removeNthNode-twoPass.js) |
+| 10 | Remove Nth Node (One Pass) | [10_removeNthNode-onePass.js](Javascript/Linked_List/10_removeNthNode-onePass.js) |
+| 11 | Remove Duplicate From Sorted List | [11_removeDuplicateFromSortedList.js](Javascript/Linked_List/11_removeDuplicateFromSortedList.js) |
+| 12 | Odd Even Linked List | [12_oddEvenLinkedList.js](Javascript/Linked_List/12_oddEvenLinkedList.js) |
+| 13 | Add Two Number | [13_addTwoNumber.js](Javascript/Linked_List/13_addTwoNumber.js) |
+| 14 | Mergetwo Sorted List | [14_mergetwoSortedList.js](Javascript/Linked_List/14_mergetwoSortedList.js) |
+| 15 | Rotate list | [15_rotate_list.js](Javascript/Linked_List/15_rotate_list.js) |
+| 16 | Swap Node In Pairs (Iterative Approach) | [16_swapNodeInPairs-IterativeApproach.js](Javascript/Linked_List/16_swapNodeInPairs-IterativeApproach.js) |
+| 17 | Swap Node In Pairs (Recusrive Approach) | [17_swapNodeInPairs-RecusriveApproach.js](Javascript/Linked_List/17_swapNodeInPairs-RecusriveApproach.js) |
+
+</details>
+
+<details>
+<summary><b>Recursion</b> (5)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Sum Of First NNumber | [1_sumOfFirstNNumber.js](Javascript/Recursion/1_sumOfFirstNNumber.js) |
+| 2 | Sum Of Number In Array | [2_sumOfNumberInArray.js](Javascript/Recursion/2_sumOfNumberInArray.js) |
+| 3 | Factorial | [3_factorial.js](Javascript/Recursion/3_factorial.js) |
+| 4 | Power Of Two | [4_powerOfTwo.js](Javascript/Recursion/4_powerOfTwo.js) |
+| 5 | Fibonacci Number | [5_fibonacciNumber.js](Javascript/Recursion/5_fibonacciNumber.js) |
+
+</details>
+
+<details>
+<summary><b>SearchingAndSorting</b> (6)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Liner Search | [1_linerSearch.js](Javascript/SearchingAndSorting/1_linerSearch.js) |
+| 2 | Binary Search | [2_binarySearch.js](Javascript/SearchingAndSorting/2_binarySearch.js) |
+| 3 | Bubble sort | [3_bubble_sort.js](Javascript/SearchingAndSorting/3_bubble_sort.js) |
+| 4 | Selection Sort | [4_selectionSort.js](Javascript/SearchingAndSorting/4_selectionSort.js) |
+| 5 | Insertion Sort | [5_insertionSort.js](Javascript/SearchingAndSorting/5_insertionSort.js) |
+| 6 | Merge Sort | [6_mergeSort.js](Javascript/SearchingAndSorting/6_mergeSort.js) |
+
+</details>
+
+<details>
+<summary><b>Stack Queues</b> (11)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Implement Stack Using2 Queues | [1_implementStackUsing2Queues.js](Javascript/Stack_Queues/1_implementStackUsing2Queues.js) |
+| 2 | Implement Stack Using1 Queues | [2_implementStackUsing1Queues.js](Javascript/Stack_Queues/2_implementStackUsing1Queues.js) |
+| 3 | Implement Queue Using Stack | [3_implementQueueUsingStack.js](Javascript/Stack_Queues/3_implementQueueUsingStack.js) |
+| 4 | Valid Parenthesis | [4_validParenthesis.js](Javascript/Stack_Queues/4_validParenthesis.js) |
+| 5 | Min Stack | [5_minStack.js](Javascript/Stack_Queues/5_minStack.js) |
+| 6 | Remove Outer Most Parenthesis | [6_removeOuterMostParenthesis.js](Javascript/Stack_Queues/6_removeOuterMostParenthesis.js) |
+| 7 | Evaluate Reverse Police Notation | [7_evaluateReversePoliceNotation.js](Javascript/Stack_Queues/7_evaluateReversePoliceNotation.js) |
+| 8 | Next Greater Element1 | [8_nextGreaterElement1.js](Javascript/Stack_Queues/8_nextGreaterElement1.js) |
+| 9 | Daily Temperature | [9_dailyTemperature.js](Javascript/Stack_Queues/9_dailyTemperature.js) |
+| 10 | Next Greater Element | [10_nextGreaterElement.js](Javascript/Stack_Queues/10_nextGreaterElement.js) |
+| 11 | Rotting Oranges | [11_rottingOranges.js](Javascript/Stack_Queues/11_rottingOranges.js) |
+
+</details>
+
+<details>
+<summary><b>String Easy Medium</b> (12)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Length Of Last Word (2loop) | [1_lengthOfLastWord-2loop.js](Javascript/String-Easy_Medium/1_lengthOfLastWord-2loop.js) |
+| 2 | Find Words Containing Character | [2_findWordsContainingCharacter.js](Javascript/String-Easy_Medium/2_findWordsContainingCharacter.js) |
+| 3 | Jewels And Stone | [3_jewelsAndStone.js](Javascript/String-Easy_Medium/3_jewelsAndStone.js) |
+| 4 | Mose Frequent Vowels And Consonant | [4_moseFrequentVowelsAndConsonant.js](Javascript/String-Easy_Medium/4_moseFrequentVowelsAndConsonant.js) |
+| 5 | Split String In Balanced String | [5_splitStringInBalancedString.js](Javascript/String-Easy_Medium/5_splitStringInBalancedString.js) |
+| 6 | Reverse String2 | [6_reverseString2.js](Javascript/String-Easy_Medium/6_reverseString2.js) |
+| 7 | Valid Plaindrome | [7_validPlaindrome.js](Javascript/String-Easy_Medium/7_validPlaindrome.js) |
+| 8 | Largest Odd No In AString | [8_largestOddNoInAString.js](Javascript/String-Easy_Medium/8_largestOddNoInAString.js) |
+| 9 | Longest Common Prefix | [9_longestCommonPrefix.js](Javascript/String-Easy_Medium/9_longestCommonPrefix.js) |
+| 10 | Valid Anagram | [10_validAnagram.js](Javascript/String-Easy_Medium/10_validAnagram.js) |
+| 11 | Iso Morphic String | [11_isoMorphicString.js](Javascript/String-Easy_Medium/11_isoMorphicString.js) |
+| 12 | Group Anagrams | [12_groupAnagrams.js](Javascript/String-Easy_Medium/12_groupAnagrams.js) |
+
+</details>
+
+### Python
+
+<details>
+<summary><b>Basic Question</b> (1)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Search Element In List | [searchElementInList.py](Python/Basic_Question/searchElementInList.py) |
+
+</details>
+
+<!-- INDEX:END -->
+
+## Progress and roadmap
+
+See [GUIDE.md](GUIDE.md) for the topic roadmap and progress log.
