@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA in JavaScript & Python — Solutions</title>
 <meta name="description" content="Data Structures & Algorithms solutions in JavaScript and Python, organised by topic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%237c8cff%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22monospace%22%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" id="hl-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
@@ -61,7 +64,7 @@
   .qlist a { display: block; padding: 4px 8px; border-radius: 5px; color: var(--muted); font-size: 13.5px; }
   .qlist a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
   .qlist a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .qlist .num { display: inline-block; min-width: 22px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .qlist .num { display: inline-block; min-width: 28px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .empty { color: var(--muted); font-size: 13px; padding: 8px; }
 
   h1 { font-size: 28px; margin: 0 0 6px; }
@@ -111,10 +114,35 @@
   [data-theme="light"] .cm-s-default .cm-keyword { color: #cf222e; } [data-theme="light"] .cm-s-default .cm-def, [data-theme="light"] .cm-s-default .cm-variable-2 { color: #0550ae; }
   [data-theme="light"] .cm-s-default .cm-string { color: #0a3069; } [data-theme="light"] .cm-s-default .cm-number, [data-theme="light"] .cm-s-default .cm-atom { color: #0550ae; }
   [data-theme="light"] .cm-s-default .cm-comment { color: #6e7781; } [data-theme="light"] .cm-s-default .cm-property { color: #8250df; } [data-theme="light"] .cm-s-default .cm-builtin { color: #953800; }
-  .console-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; border-top: 1px solid var(--border); background: var(--panel-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .console { margin: 0; min-height: 90px; max-height: 320px; overflow: auto; padding: 10px 14px; background: var(--code-bg); font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
   .console .ln { padding: 1px 0; border-bottom: 1px dashed rgba(139,148,158,.15); }
   .console .err { color: #f85149; } .console .warn { color: #d29922; } .console .sys { color: var(--muted); font-style: italic; }
+  .tabs { display: flex; align-items: center; gap: 4px; padding: 0 8px; border-top: 1px solid var(--border); background: var(--panel-2); }
+  .tab { padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-spacer { flex: 1; }
+  .btn.small { padding: 3px 9px; font-size: 12px; }
+  .summary { font-size: 13px; margin-right: 8px; color: var(--muted); }
+  .pass { color: var(--ok); font-weight: 600; } .fail { color: #f85149; font-weight: 600; }
+  .hidden { display: none !important; }
+  .tests-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .tests-bar select { margin-left: 6px; padding: 3px 6px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; font: inherit; }
+  .tests-help { padding: 8px 14px; color: var(--muted); font-size: 12.5px; border-bottom: 1px solid var(--border); }
+  .tests-help code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+  #tests { max-height: 560px; overflow-y: auto; padding: 10px 14px; background: var(--code-bg); }
+  .test { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: var(--panel); }
+  .test-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .test-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .test-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .test-grid textarea { resize: vertical; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .test-grid textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .result-badge { font-size: 12px; color: var(--muted); }
+  .result-badge.pass { color: var(--ok); } .result-badge.fail { color: #f85149; } .result-badge.ran { color: var(--accent); font-weight: 600; }
+  .test-result .kv { display: grid; grid-template-columns: 80px 1fr; gap: 8px; margin-top: 8px; font-size: 12.5px; }
+  .test-result .kv > span { color: var(--muted); font-weight: 600; padding-top: 4px; }
+  .test-result pre { margin: 0; padding: 5px 8px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+  .test-result pre.stdout { max-height: 160px; overflow: auto; }
+  @media (max-width: 820px) { .test-grid { grid-template-columns: 1fr; } }
   .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
   .pager a { flex: 1; max-width: 48%; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: var(--text); }
   .pager a:hover { border-color: var(--accent); text-decoration: none; }
@@ -132,12 +160,108 @@
     main { padding: 20px 16px 50px; }
     header .hide-sm { display: none; }
   }
+  /* ===== Modern refresh ===== */
+  :root {
+    --bg: #0a0d14; --panel: rgba(22,27,38,.78); --panel-solid: #141925; --panel-2: #1a2030; --border: rgba(148,163,184,.14);
+    --text: #e8ecf4; --muted: #8a94a8; --accent: #7c8cff; --accent-2: #22d3ee; --accent-soft: rgba(124,140,255,.14);
+    --ok: #34d399; --code-bg: #0b0f18; --grad: linear-gradient(135deg, #7c8cff 0%, #a78bfa 45%, #22d3ee 100%);
+    --shadow: 0 8px 30px rgba(0,0,0,.35); --radius: 14px;
+  }
+  [data-theme="light"] {
+    --bg: #f5f7fb; --panel: rgba(255,255,255,.85); --panel-solid: #ffffff; --panel-2: #eef1f8; --border: rgba(15,23,42,.10);
+    --text: #0f172a; --muted: #5b6478; --accent: #5b5bf0; --accent-2: #0891b2; --accent-soft: rgba(91,91,240,.10);
+    --ok: #059669; --code-bg: #f8fafc; --grad: linear-gradient(135deg, #5b5bf0 0%, #8b5cf6 45%, #0891b2 100%);
+    --shadow: 0 8px 24px rgba(15,23,42,.08);
+  }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:
+    radial-gradient(900px 500px at 85% -10%, rgba(124,140,255,.16), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(34,211,238,.10), transparent 60%), var(--bg); background-attachment: fixed; }
+  code, pre, .console, .runner .CodeMirror, .test-grid textarea, .qhead .file { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace !important; }
+  ::selection { background: rgba(124,140,255,.35); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: rgba(148,163,184,.25); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(148,163,184,.4); }
+
+  header { background: color-mix(in srgb, var(--panel-solid) 72%, transparent); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); }
+  header .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; }
+  header .brand .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; color: #fff; font-size: 14px; box-shadow: 0 4px 14px rgba(124,140,255,.45); }
+  header .brand span.g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn { border-radius: 9px; transition: all .15s ease; background: var(--panel-2); }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 4px 16px rgba(124,140,255,.35); }
+  .btn.primary:hover { filter: brightness(1.08); box-shadow: 0 6px 22px rgba(124,140,255,.5); }
+  .btn.primary.alt { background: linear-gradient(135deg, #10b981, #22d3ee); box-shadow: 0 4px 16px rgba(16,185,129,.3); }
+
+  aside { background: color-mix(in srgb, var(--panel-solid) 60%, transparent); backdrop-filter: blur(10px); }
+  .search { border-radius: 10px; padding: 10px 12px 10px 34px; background: var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a94a8' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center; }
+  .lang-tabs { background: var(--panel-2); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .lang-tabs button { border: 0; border-radius: 7px; }
+  .lang-tabs button.active { background: var(--grad); color: #fff; border: 0; box-shadow: 0 2px 10px rgba(124,140,255,.35); }
+  details.topic > summary { border-radius: 9px; padding: 8px 10px; }
+  .qlist { border-left: 1px solid var(--border); margin-left: 14px; padding-left: 8px; }
+  .qlist a { border-radius: 7px; transition: background .12s, color .12s, padding .12s; }
+  .qlist a:hover { padding-left: 12px; }
+  .qlist a.active { background: var(--accent-soft); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+
+  .hero { position: relative; overflow: hidden; border-radius: 20px; padding: 38px 36px; margin-bottom: 26px; border: 1px solid var(--border);
+    background: radial-gradient(600px 260px at 100% 0%, rgba(124,140,255,.28), transparent 60%), radial-gradient(500px 240px at 0% 100%, rgba(34,211,238,.18), transparent 60%), var(--panel); box-shadow: var(--shadow); }
+  .hero .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 12px; border-radius: 99px; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; margin: 0 0 12px; }
+  .hero h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { font-size: 16px; margin-bottom: 22px; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero .cta .btn { padding: 10px 18px; font-size: 14px; font-weight: 600; }
+  .stats { max-width: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .stat { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--panel); backdrop-filter: blur(8px); }
+  .stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--grad); }
+  .stat .v { font-size: 32px; font-weight: 800; letter-spacing: -.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 4px; height: 20px; border-radius: 4px; background: var(--grad); }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card { position: relative; border-radius: var(--radius); padding: 18px; background: var(--panel); backdrop-filter: blur(8px); transition: transform .18s ease, box-shadow .18s ease, border-color .18s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,.3); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .card .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 20px; background: var(--accent-soft); margin-bottom: 12px; }
+  .card .t { font-size: 15.5px; }
+  .card .bar { height: 4px; border-radius: 4px; background: var(--panel-2); margin-top: 12px; overflow: hidden; }
+  .card .bar i { display: block; height: 100%; background: var(--grad); border-radius: 4px; }
+  .pattern { border-radius: var(--radius); background: var(--panel); transition: border-color .15s; }
+  .pattern:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .chip { border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); transition: all .15s; }
+  .chip:hover { background: var(--accent); color: #fff; filter: none; }
+  .howto { border-radius: var(--radius); max-width: none; background: var(--panel); }
+
+  .qhead h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--accent); }
+  .section-label { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 12.5px; }
+  .section-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgba(124,140,255,.7); }
+  .problem { border-radius: var(--radius); background: var(--panel); border-left: 3px solid var(--accent); }
+  .codebox, .runner { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .runner { background: var(--panel-solid); }
+  .runbar { padding: 10px 12px; background: linear-gradient(180deg, var(--panel-2), color-mix(in srgb, var(--panel-2) 60%, transparent)); }
+  .runbar .dots { display: flex; gap: 6px; margin-right: 6px; } .runbar .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .tab { border-radius: 8px 8px 0 0; transition: color .15s; } .tab:hover { color: var(--text); }
+  .tab.active { border-bottom-color: transparent; background: linear-gradient(var(--code-bg), var(--code-bg)) padding-box, var(--grad) border-box; border-bottom: 2px solid transparent; box-shadow: inset 0 -2px 0 var(--accent); }
+  .console .ln { border-bottom-color: rgba(148,163,184,.08); }
+  .console .ln:not(.sys):not(.err):not(.warn)::before { content: "›"; color: var(--accent); margin-right: 8px; }
+  .test { border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+  .test.passed { border-color: color-mix(in srgb, var(--ok) 55%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 12%, transparent); }
+  .test.failed { border-color: rgba(248,81,73,.55); box-shadow: 0 0 0 3px rgba(248,81,73,.10); }
+  .result-badge.pass, .result-badge.fail, .result-badge.ran { padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+  .result-badge.pass { background: color-mix(in srgb, var(--ok) 15%, transparent); }
+  .result-badge.fail { background: rgba(248,81,73,.13); }
+  .result-badge.ran { background: var(--accent-soft); }
+  .summary .pass, .summary .fail { padding: 3px 10px; border-radius: 99px; }
+  .summary .pass { background: color-mix(in srgb, var(--ok) 15%, transparent); } .summary .fail { background: rgba(248,81,73,.13); }
+  .pager a { border-radius: var(--radius); background: var(--panel); transition: transform .15s, border-color .15s; }
+  .pager a:hover { transform: translateY(-2px); }
+  main > * { animation: rise .35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <header>
   <button class="btn" id="menu-btn" aria-label="Toggle question list">☰</button>
-  <a class="brand" href="#/">DSA <span>JS & Python</span></a>
+  <a class="brand" href="#/"><span class="logo">{ }</span><span>DSA <span class="g">JS &amp; Python</span></span></a>
   <div class="spacer"></div>
   <button class="btn" id="theme-btn" title="Toggle theme">◐ <span class="hide-sm">Theme</span></button>
   <a class="btn" href="https://github.com/njha6185/dsa-javascript-python" target="_blank" rel="noopener">★ <span class="hide-sm">View on GitHub</span></a>
@@ -230,16 +354,27 @@ document.addEventListener('keydown', (e) => {
 // ---------- views ----------
 function home() {
   const topics = data.languages.reduce((a, l) => a + l.topics.length, 0);
-  let html = `<h1>DSA in JavaScript & Python</h1>
-  <p class="lead">My Data Structures & Algorithms practice solutions, organised by topic. Pick a question on the left to read the problem and the solution code, or browse by topic and pattern below.</p>
+  const ICONS = { array: '🧮', string: '🔤', linked: '🔗', stack: '📚', queue: '📚', recursion: '🔁', search: '🔍', sort: '📊', basic: '🧩', tree: '🌳', graph: '🕸️', dp: '🧠', heap: '⛰️', hash: '#️⃣' };
+  const icon = (n) => { const k = Object.keys(ICONS).find((k) => n.toLowerCase().includes(k)); return k ? ICONS[k] : '📁'; };
+  const first = flat[0];
+  let html = `<section class="hero">
+    <div class="eyebrow">⚡ ${data.total} solutions · ${topics} topics</div>
+    <h1>Data Structures &amp; Algorithms<br>in <span class="g">JavaScript &amp; Python</span></h1>
+    <p class="lead">My DSA practice solutions, organised by topic. Read the problem, study the code, then edit it and run it in your browser with your own test cases.</p>
+    <div class="cta">
+      ${first ? `<a class="btn primary" href="${hashFor(first.path)}">Start browsing →</a>` : ''}
+      <a class="btn" href="https://github.com/${REPO}" target="_blank" rel="noopener">★ Star on GitHub</a>
+    </div>
+  </section>
   <div class="stats">
     <div class="stat"><div class="v">${data.total}</div><div class="l">Solutions</div></div>
     <div class="stat"><div class="v">${topics}</div><div class="l">Topics</div></div>
     ${data.languages.map((l) => `<div class="stat"><div class="v">${l.topics.reduce((a, t) => a + t.questions.length, 0)}</div><div class="l">${esc(l.label)}</div></div>`).join('')}
   </div>`;
   for (const l of data.languages) {
+    const max = Math.max(...l.topics.map((t) => t.questions.length));
     html += `<h2>${esc(l.label)} topics</h2><div class="cards">`;
-    html += l.topics.map((t) => `<a class="card" href="${hashFor(t.questions[0].path)}"><div class="t"><span>${esc(t.name)}</span></div><div class="s">${t.questions.length} question${t.questions.length > 1 ? 's' : ''} · starts with ${esc(t.questions[0].title)}</div></a>`).join('');
+    html += l.topics.map((t) => `<a class="card" href="${hashFor(t.questions[0].path)}"><div class="ico">${icon(t.name)}</div><div class="t"><span>${esc(t.name)}</span></div><div class="s">${t.questions.length} question${t.questions.length > 1 ? 's' : ''} · starts with ${esc(t.questions[0].title)}</div><div class="bar"><i style="width:${Math.round((t.questions.length / max) * 100)}%"></i></div></a>`).join('');
     html += '</div>';
   }
   html += '<h2>Patterns used</h2>';
@@ -267,7 +402,7 @@ function splitProblem(src, isPy) {
     if (!isPy && tr.startsWith('/*') && !tr.startsWith('/**')) { inBlock = !tr.endsWith('*/') || tr === '/*'; prob.push(tr.replace(/^\/\*\s?/, '').replace(/\*\/$/, '')); continue; }
     break;
   }
-  const text = prob.join('\n').trim();
+  const text = prob.join('\n').replace(/\n{3,}/g, '\n\n').trim();
   return text.length > 20 ? { problem: text, code: lines.slice(i).join('\n').replace(/^\n+/, '') } : { problem: '', code: src };
 }
 
@@ -287,12 +422,12 @@ async function question(path) {
     const src = codeCache[path] ??= await fetch(RAW + enc(path)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
     if (decodeURIComponent(location.hash.slice(4)) !== path) return;
     const isPy = path.endsWith('.py');
-    if (!src.trim()) { $('#qbody').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; mountRunner(src, isPy); return; }
+    if (!src.trim()) { $('#qbody').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; mountRunner(src, isPy, '', path); return; }
     const { problem, code } = splitProblem(src, isPy);
     $('#qbody').innerHTML = (problem ? `<div class="section-label">Problem</div><div class="problem">${esc(problem)}</div>` : '') +
       `<div class="section-label">Solution</div><div class="codebox"><pre><code class="language-${isPy ? 'python' : 'javascript'}">${esc(code)}</code></pre></div>`;
     hljs.highlightElement($('#qbody code'));
-    mountRunner(src, isPy);
+    mountRunner(src, isPy, problem, path);
     $('#copy').onclick = async () => { await navigator.clipboard.writeText(src); $('#copy').textContent = '✓ Copied'; setTimeout(() => $('#copy').textContent = '⧉ Copy code', 1500); };
   } catch (e) {
     $('#qbody').innerHTML = `<div class="error">Could not load the file (${esc(String(e.message))}). <a href="${BLOB + enc(path)}" target="_blank" rel="noopener">Open it on GitHub</a>.</div>`;
@@ -301,7 +436,9 @@ async function question(path) {
 
 // ---------- runner ----------
 const TIMEOUT_MS = 5000;
-const JS_WORKER = `
+
+// Shared by the JS worker: value formatting, deep compare, linked-list helpers.
+const JS_WORKER = String.raw`
 const fmt = (v, d = 0, seen = new WeakSet()) => {
   if (typeof v === 'string') return d ? JSON.stringify(v) : v;
   if (typeof v === 'function') return '[Function: ' + (v.name || 'anonymous') + ']';
@@ -324,18 +461,56 @@ const fmt = (v, d = 0, seen = new WeakSet()) => {
   seen.delete(v);
   return out;
 };
-const send = (kind, args) => postMessage({ kind, text: args.map((a) => fmt(a)).join(' ') });
-console.log = console.info = console.debug = (...a) => send('log', a);
+let __buf = null;
+const send = (kind, args) => {
+  const text = args.map((a) => fmt(a)).join(' ');
+  if (__buf) __buf.push(text); else postMessage({ kind, text });
+};
+console.log = console.info = console.debug = console.table = (...a) => send('log', a);
 console.warn = (...a) => send('warn', a);
 console.error = (...a) => send('err', a);
-console.table = (...a) => send('log', a);
+
+function __LN(val, next) { this.val = val === undefined ? 0 : val; this.next = next === undefined ? null : next; }
+const __toList = (arr) => { let h = null; for (let i = arr.length - 1; i >= 0; i--) h = new (self.ListNode || __LN)(arr[i], h); return h; };
+const __fromList = (h) => { const out = []; const seen = new Set(); while (h && typeof h === 'object' && 'val' in h && !seen.has(h)) { seen.add(h); out.push(h.val); h = h.next; } return out; };
+const __isNode = (v) => v && typeof v === 'object' && 'val' in v && 'next' in v;
+const __plain = (v) => { try { return JSON.parse(JSON.stringify(v === undefined ? null : v)); } catch { return fmt(v); } };
+
+self.__runTests = (fn, payload) => {
+  const { tests, linked } = payload;
+  if (typeof fn !== 'function') { postMessage({ kind: 'testsError', text: 'Function "' + payload.fn + '" was not found in the code.' }); return; }
+  for (const t of tests) {
+    __buf = [];
+    let got, error = null;
+    const t0 = performance.now();
+    try {
+      const args = structuredClone(t.args).map((a) => linked && Array.isArray(a) && a.every((x) => typeof x !== 'object') ? __toList(a) : a);
+      got = fn(...args);
+      if (linked && __isNode(got)) got = __fromList(got);
+      else if (linked && got === null) got = [];
+    } catch (e) { error = e && e.name ? e.name + ': ' + e.message : String(e); }
+    const ms = performance.now() - t0;
+    postMessage({ kind: 'testResult', id: t.id, got: error ? undefined : __plain(got), shown: error ? '' : fmt(got, 1), error, stdout: __buf.join('\n'), ms });
+    __buf = null;
+  }
+};
+
 onmessage = (e) => {
+  const { code, test } = e.data;
   const t = performance.now();
-  try { (0, eval)(e.data); postMessage({ kind: 'done', ms: performance.now() - t }); }
-  catch (err) { postMessage({ kind: 'err', text: (err && err.name ? err.name + ': ' + err.message : String(err)) }); postMessage({ kind: 'done', ms: performance.now() - t, failed: true }); }
+  try {
+    if (!test) { (0, eval)(code); postMessage({ kind: 'done', ms: performance.now() - t }); return; }
+    if (test.linked && typeof ListNode === 'undefined') self.ListNode = __LN;
+    const name = test.fn;
+    (0, eval)(code + '\n;self.__runTests(typeof ' + name + ' !== "undefined" ? ' + name + ' : undefined, ' + JSON.stringify(test) + ');');
+    postMessage({ kind: 'done', ms: performance.now() - t, tests: true });
+  } catch (err) {
+    postMessage({ kind: 'err', text: (err && err.name ? err.name + ': ' + err.message : String(err)) });
+    postMessage({ kind: 'done', ms: performance.now() - t, failed: true, tests: !!test });
+  }
 };`;
 
-const PY_WORKER = `
+const PY_WORKER = String.raw`
 importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
 let py;
 const ready = loadPyodide().then((p) => {
@@ -344,37 +519,227 @@ const ready = loadPyodide().then((p) => {
   py.setStderr({ batched: (s) => postMessage({ kind: 'err', text: s }) });
   postMessage({ kind: 'ready' });
 });
+const HARNESS = ` + '`' + String.raw`
+import json, io, time, contextlib, traceback
+def __run_tests(payload):
+    p = json.loads(payload)
+    g = globals()
+    name = p["fn"]
+    fn = g.get(name)
+    if fn is None and "Solution" in g and hasattr(g["Solution"], name):
+        fn = getattr(g["Solution"](), name)
+    if fn is None:
+        return json.dumps({"error": "Function '" + name + "' was not found in the code."})
+    out = []
+    for t in p["tests"]:
+        buf = io.StringIO()
+        got, err = None, None
+        t0 = time.perf_counter()
+        try:
+            with contextlib.redirect_stdout(buf):
+                got = fn(*json.loads(json.dumps(t["args"])))
+        except Exception as e:
+            err = type(e).__name__ + ": " + str(e)
+        ms = (time.perf_counter() - t0) * 1000
+        try:
+            plain = json.loads(json.dumps(got))
+        except Exception:
+            plain = repr(got)
+        out.append({"id": t["id"], "got": plain, "shown": repr(got) if err is None else "", "error": err, "stdout": buf.getvalue().rstrip(chr(10)), "ms": ms})
+    return json.dumps({"results": out})
+` + '`' + String.raw`;
 onmessage = async (e) => {
   await ready;
+  const { code, test } = e.data;
   const t = performance.now();
-  try { await py.runPythonAsync(e.data); postMessage({ kind: 'done', ms: performance.now() - t }); }
-  catch (err) { postMessage({ kind: 'err', text: String(err.message || err) }); postMessage({ kind: 'done', ms: performance.now() - t, failed: true }); }
+  try {
+    const ns = py.globals.get('dict')();
+    await py.runPythonAsync(code, { globals: ns });
+    if (test) {
+      py.runPython(HARNESS, { globals: ns });
+      const res = JSON.parse(ns.get('__run_tests')(JSON.stringify(test)));
+      if (res.error) postMessage({ kind: 'testsError', text: res.error });
+      else res.results.forEach((r) => postMessage({ kind: 'testResult', ...r }));
+    }
+    postMessage({ kind: 'done', ms: performance.now() - t, tests: !!test });
+  } catch (err) {
+    postMessage({ kind: 'err', text: String(err.message || err) });
+    postMessage({ kind: 'done', ms: performance.now() - t, failed: true, tests: !!test });
+  }
 };`;
 
 const workerUrl = { js: URL.createObjectURL(new Blob([JS_WORKER], { type: 'text/javascript' })), py: URL.createObjectURL(new Blob([PY_WORKER], { type: 'text/javascript' })) };
 let pyWorker = null, pyReady = false, activeWorker = null, runTimer = null;
 
-function mountRunner(src, isPy) {
+// ----- helpers for test cases -----
+function detectFunctions(code, isPy) {
+  const names = [];
+  const add = (n) => { if (n && !names.includes(n)) names.push(n); };
+  if (isPy) {
+    for (const m of code.matchAll(/^\s*def\s+([A-Za-z_]\w*)\s*\(/gm)) if (!m[1].startsWith('__')) add(m[1]);
+  } else {
+    const body = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    for (const m of body.matchAll(/(?:^|[;\s])function\s+([A-Za-z_$][\w$]*)\s*\(|(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/g)) add(m[1] || m[2]);
+  }
+  const lower = names.filter((n) => /^[a-z_$]/.test(n));
+  return { all: names, preferred: lower[0] || names[0] || '' };
+}
+
+// Split "a = [1,2], b = 3" (or "[1,2], 3") into top-level pieces.
+function splitTop(s) {
+  const parts = []; let depth = 0, cur = '', str = null;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (str) { cur += c; if (c === '\\') { cur += s[++i] ?? ''; continue; } if (c === str) str = null; continue; }
+    if (c === '"' || c === "'") { str = c; cur += c; continue; }
+    if ('[{('.includes(c)) depth++;
+    if (']})'.includes(c)) depth--;
+    if (c === ',' && depth === 0) { parts.push(cur); cur = ''; continue; }
+    cur += c;
+  }
+  if (cur.trim()) parts.push(cur);
+  return parts;
+}
+const pyToJson = (v) => v.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null').replace(/'/g, '"');
+function parseValue(v) {
+  v = v.trim();
+  if (v === '') throw new Error('empty value');
+  try { return JSON.parse(v); } catch {}
+  return JSON.parse(pyToJson(v));
+}
+function parseArgs(input) {
+  const s = input.trim();
+  if (!s) return [];
+  return splitTop(s).map((p) => parseValue(p.replace(/^\s*[A-Za-z_$][\w$]*\s*=(?!=)\s*/, '')));
+}
+
+// Pull "Input: ... / Output: ..." examples out of the problem statement.
+function extractExamples(problem) {
+  if (!problem) return [];
+  const lines = problem.split('\n');
+  const ex = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^\s*Input\s*:\s*(.+)$/i);
+    if (!m || !/[A-Za-z_]\w*\s*=/.test(m[1])) continue;
+    for (let j = i + 1; j < Math.min(lines.length, i + 6); j++) {
+      const o = lines[j].match(/^\s*Output\s*:\s*(.+)$/i);
+      if (o) {
+        try { parseArgs(m[1]); parseValue(o[1]); ex.push({ input: m[1].trim(), expected: o[1].trim() }); } catch {}
+        break;
+      }
+      if (/^\s*Input\s*:/i.test(lines[j])) break;
+    }
+  }
+  return ex;
+}
+
+function deepSort(v) {
+  if (!Array.isArray(v)) return v;
+  return v.map(deepSort).sort((a, b) => { const x = JSON.stringify(a), y = JSON.stringify(b); return x < y ? -1 : x > y ? 1 : 0; });
+}
+function deepEqual(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') return a === b || Math.abs(a - b) < 1e-6;
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => deepEqual(x, b[i]));
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const ka = Object.keys(a), kb = Object.keys(b);
+    return ka.length === kb.length && ka.every((k) => deepEqual(a[k], b[k]));
+  }
+  return a === b;
+}
+
+function mountRunner(src, isPy, problem, path) {
+  const storeKey = 'tests:' + path;
+  const linkedDefault = /ListNode/.test(src) || /linked_list/i.test(path);
   const wrap = document.createElement('div');
   wrap.innerHTML = `<div class="section-label">Run it</div>
     <div class="runner">
       <div class="runbar">
-        <button class="btn primary" id="run-btn">▶ Run</button>
+        <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        <button class="btn primary" id="run-btn">▶ Run code</button>
+        <button class="btn primary alt" id="runtests-btn">✓ Run tests</button>
         <button class="btn" id="stop-btn" disabled>■ Stop</button>
         <button class="btn" id="reset-btn">↺ Reset code</button>
-        <span class="hint">${isPy ? 'Python (Pyodide) · output from print()' : 'JavaScript · output from console.log()'} · Ctrl/⌘ + Enter to run</span>
+        <span class="hint">${isPy ? 'Python (Pyodide)' : 'JavaScript'} · Ctrl/⌘ + Enter runs code · Shift + Enter runs tests</span>
       </div>
       <div id="editor"></div>
-      <div class="console-head"><span>Console</span><button class="btn" id="clear-btn" style="padding:2px 8px;font-size:11.5px">Clear</button></div>
-      <div class="console" id="console"><div class="ln sys">Click Run to execute the code. You can edit it first.</div></div>
+      <div class="tabs"><button class="tab active" data-tab="console">Console</button><button class="tab" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button>
+        <span class="tab-spacer"></span><span id="test-summary" class="summary"></span><button class="btn small" id="clear-btn">Clear</button></div>
+      <div class="pane" data-pane="console"><div class="console" id="console"><div class="ln sys">Run code to see stdout here. Edit the code first if you like. Use the Test cases tab to check inputs against expected outputs.</div></div></div>
+      <div class="pane hidden" data-pane="tests">
+        <div class="tests-bar">
+          <label>Function <select id="fn-select"></select></label>
+          <label title="Sort arrays (recursively) before comparing, for answers that may be in any order"><input type="checkbox" id="opt-order"> Ignore order</label>
+          <label title="Pass arrays of numbers/strings as ListNode lists and turn a returned ListNode back into an array"><input type="checkbox" id="opt-linked" ${linkedDefault ? 'checked' : ''}> Linked list I/O</label>
+          <span class="tab-spacer"></span>
+          <button class="btn small" id="add-test">+ Add test</button>
+          <button class="btn small" id="load-examples">Load examples</button>
+          <button class="btn small" id="clear-tests">Remove all</button>
+        </div>
+        <div class="tests-help">Input: arguments separated by commas, as JSON or LeetCode style, e.g. <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code> or <code>[1,2,3], 2</code>. Expected: the return value as JSON. Leave Expected empty to just see the output.</div>
+        <div id="tests"></div>
+      </div>
     </div>`;
   $('#qbody').appendChild(wrap);
+
   const cm = CodeMirror($('#editor'), {
     value: src, mode: isPy ? 'python' : 'javascript', lineNumbers: true, indentUnit: 4, tabSize: 4,
     matchBrackets: true, autoCloseBrackets: true, viewportMargin: Infinity,
-    extraKeys: { 'Ctrl-Enter': () => run(), 'Cmd-Enter': () => run() },
+    extraKeys: { 'Ctrl-Enter': () => runCode(), 'Cmd-Enter': () => runCode(), 'Shift-Enter': () => runTests() },
   });
   const out = $('#console');
+  const examples = extractExamples(problem);
+
+  // ----- tabs -----
+  const showTab = (name) => {
+    wrap.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+    wrap.querySelectorAll('.pane').forEach((p) => p.classList.toggle('hidden', p.dataset.pane !== name));
+  };
+  wrap.querySelectorAll('.tab').forEach((t) => t.onclick = () => showTab(t.dataset.tab));
+
+  // ----- function picker -----
+  let fnChoice = null;
+  const refreshFns = () => {
+    const { all, preferred } = detectFunctions(cm.getValue(), isPy);
+    const sel = $('#fn-select');
+    const keep = fnChoice && all.includes(fnChoice) ? fnChoice : preferred;
+    sel.innerHTML = all.length ? all.map((n) => `<option ${n === keep ? 'selected' : ''}>${esc(n)}</option>`).join('') : '<option value="">(no function found)</option>';
+  };
+  $('#fn-select').onchange = (e) => { fnChoice = e.target.value; };
+  refreshFns();
+  let fnTimer; cm.on('change', () => { clearTimeout(fnTimer); fnTimer = setTimeout(refreshFns, 400); });
+
+  // ----- test list -----
+  let seq = 0;
+  let tests = (() => { try { return JSON.parse(localStorage.getItem(storeKey)) || null; } catch { return null; } })();
+  if (!tests) tests = examples.map((e) => ({ input: e.input, expected: e.expected }));
+  tests = tests.map((t) => ({ ...t, id: ++seq }));
+  const save = () => localStorage.setItem(storeKey, JSON.stringify(tests.map(({ input, expected }) => ({ input, expected }))));
+
+  function renderTests() {
+    $('#test-count').textContent = tests.length;
+    $('#load-examples').disabled = !examples.length;
+    $('#load-examples').title = examples.length ? `Add the ${examples.length} example(s) from the problem statement` : 'No Input/Output examples found in the problem statement';
+    if (!tests.length) { $('#tests').innerHTML = '<div class="empty">No test cases yet. Click “+ Add test”.</div>'; return; }
+    $('#tests').innerHTML = tests.map((t, i) => `
+      <div class="test" data-id="${t.id}">
+        <div class="test-head"><b>Case ${i + 1}</b><span class="result-badge" id="badge-${t.id}"></span><span class="tab-spacer"></span><button class="btn small" data-del="${t.id}" title="Remove">✕</button></div>
+        <div class="test-grid">
+          <label>Input<textarea rows="2" spellcheck="false" data-field="input" data-id="${t.id}">${esc(t.input)}</textarea></label>
+          <label>Expected<textarea rows="2" spellcheck="false" data-field="expected" data-id="${t.id}">${esc(t.expected)}</textarea></label>
+        </div>
+        <div class="test-result" id="res-${t.id}"></div>
+      </div>`).join('');
+    $('#tests').querySelectorAll('textarea').forEach((ta) => ta.oninput = () => {
+      const t = tests.find((x) => x.id === +ta.dataset.id); t[ta.dataset.field] = ta.value; save();
+    });
+    $('#tests').querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { tests = tests.filter((x) => x.id !== +b.dataset.del); save(); renderTests(); });
+  }
+  $('#add-test').onclick = () => { tests.push({ id: ++seq, input: '', expected: '' }); save(); renderTests(); $('#tests').querySelector('.test:last-child textarea')?.focus(); };
+  $('#load-examples').onclick = () => { examples.forEach((e) => tests.push({ id: ++seq, ...e })); save(); renderTests(); };
+  $('#clear-tests').onclick = () => { if (confirm('Remove all test cases for this question?')) { tests = []; save(); renderTests(); } };
+  renderTests();
+
+  // ----- console -----
   const line = (kind, text) => {
     const d = document.createElement('div');
     d.className = 'ln ' + (kind === 'log' ? '' : kind);
@@ -382,9 +747,10 @@ function mountRunner(src, isPy) {
     out.appendChild(d);
     out.scrollTop = out.scrollHeight;
   };
-  const setRunning = (on) => { $('#run-btn').disabled = on; $('#stop-btn').disabled = !on; };
-  const finish = (msg, kind = 'sys') => { clearTimeout(runTimer); runTimer = null; activeWorker = null; setRunning(false); if (msg) line(kind, msg); };
+  $('#clear-btn').onclick = () => { out.innerHTML = ''; $('#test-summary').textContent = ''; tests.forEach((t) => { const r = $('#res-' + t.id); if (r) r.innerHTML = ''; const b = $('#badge-' + t.id); if (b) { b.textContent = ''; b.className = 'result-badge'; } }); };
 
+  const setRunning = (on) => { $('#run-btn').disabled = on; $('#runtests-btn').disabled = on; $('#stop-btn').disabled = !on; };
+  const finish = (msg, kind = 'sys') => { clearTimeout(runTimer); runTimer = null; activeWorker = null; setRunning(false); if (msg) line(kind, msg); };
   function kill(reason) {
     if (!activeWorker) return;
     activeWorker.terminate();
@@ -392,39 +758,104 @@ function mountRunner(src, isPy) {
     finish(reason, 'err');
   }
 
-  function run() {
+  function start(payload, onMsg) {
     if (activeWorker) return;
-    out.innerHTML = '';
     setRunning(true);
     let w;
     if (isPy) {
       if (!pyWorker) { pyWorker = new Worker(workerUrl.py); pyReady = false; line('sys', 'Loading Python runtime (first run takes a few seconds)…'); }
       w = pyWorker;
-    } else {
-      w = new Worker(workerUrl.js);
-    }
+    } else w = new Worker(workerUrl.js);
     activeWorker = w;
     const startTimer = () => { runTimer = setTimeout(() => kill(`Stopped: took longer than ${TIMEOUT_MS / 1000}s (possible infinite loop).`), TIMEOUT_MS); };
     w.onmessage = (e) => {
       const m = e.data;
-      if (m.kind === 'ready') { pyReady = true; out.innerHTML = ''; startTimer(); return; }
-      if (m.kind === 'done') {
-        if (!isPy) w.terminate();
-        if (!out.querySelector('.ln:not(.sys)')) line('sys', `No output. This code only defines functions. Add a call such as ${isPy ? 'print(fn(...))' : 'console.log(fn(...))'} at the end and run again.`);
-        finish(`${m.failed ? 'Finished with an error' : 'Finished'} in ${m.ms.toFixed(1)} ms`);
-        return;
-      }
-      line(m.kind, m.text);
+      if (m.kind === 'ready') { pyReady = true; startTimer(); return; }
+      if (m.kind === 'done' && !isPy) w.terminate();
+      onMsg(m);
     };
     w.onerror = (e) => { e.preventDefault(); if (!isPy) w.terminate(); finish(e.message || 'Worker error', 'err'); };
     if (!isPy || pyReady) startTimer();
-    w.postMessage(cm.getValue());
+    w.postMessage(payload);
   }
 
-  $('#run-btn').onclick = run;
+  function runCode() {
+    showTab('console');
+    out.innerHTML = '';
+    start({ code: cm.getValue() }, (m) => {
+      if (m.kind === 'done') {
+        if (!out.querySelector('.ln:not(.sys)')) line('sys', `No output. This code only defines functions. Add a call such as ${isPy ? 'print(fn(...))' : 'console.log(fn(...))'} at the end, or use the Test cases tab.`);
+        finish(`${m.failed ? 'Finished with an error' : 'Finished'} in ${m.ms.toFixed(1)} ms`);
+      } else line(m.kind, m.text);
+    });
+  }
+
+  function runTests() {
+    showTab('tests');
+    out.innerHTML = '';
+    $('#test-summary').textContent = '';
+    const fn = $('#fn-select').value;
+    if (!fn) { $('#test-summary').innerHTML = '<span class="fail">No function found to test.</span>'; return; }
+    if (!tests.length) { $('#test-summary').innerHTML = '<span class="fail">Add a test case first.</span>'; return; }
+    const prepared = [];
+    let bad = 0;
+    for (const t of tests) {
+      const res = $('#res-' + t.id), badge = $('#badge-' + t.id);
+      res.innerHTML = ''; badge.className = 'result-badge'; badge.textContent = '';
+      try {
+        const args = parseArgs(t.input);
+        const hasExp = t.expected.trim() !== '';
+        const expected = hasExp ? parseValue(t.expected) : undefined;
+        prepared.push({ id: t.id, args, expected, hasExp });
+        badge.textContent = 'running…';
+      } catch (e) {
+        bad++;
+        badge.className = 'result-badge fail'; badge.textContent = 'Invalid';
+        res.innerHTML = `<div class="kv"><span>Error</span><pre class="fail">Could not parse input/expected: ${esc(e.message)}</pre></div>`;
+      }
+    }
+    if (!prepared.length) return;
+    const byId = Object.fromEntries(prepared.map((p) => [p.id, p]));
+    const ignoreOrder = $('#opt-order').checked;
+    let pass = 0, fail = 0, shown = 0;
+    start({ code: cm.getValue(), test: { fn, linked: $('#opt-linked').checked, tests: prepared.map(({ id, args }) => ({ id, args })) } }, (m) => {
+      if (m.kind === 'testResult') {
+        const p = byId[m.id];
+        const res = $('#res-' + m.id), badge = $('#badge-' + m.id);
+        let status;
+        if (m.error) status = 'error';
+        else if (!p.hasExp) status = 'ran';
+        else status = deepEqual(ignoreOrder ? deepSort(m.got) : m.got, ignoreOrder ? deepSort(p.expected) : p.expected) ? 'pass' : 'fail';
+        if (status === 'pass') pass++; else if (status === 'ran') shown++; else fail++;
+        res.closest('.test').classList.remove('passed', 'failed'); res.closest('.test').classList.add(status === 'pass' ? 'passed' : status === 'ran' ? 'x' : 'failed');
+        badge.className = 'result-badge ' + (status === 'pass' ? 'pass' : status === 'ran' ? 'ran' : 'fail');
+        badge.textContent = { pass: '✓ Passed', fail: '✗ Failed', error: '✗ Error', ran: 'Ran' }[status] + ` · ${m.ms.toFixed(2)} ms`;
+        res.innerHTML =
+          (m.error ? `<div class="kv"><span>Error</span><pre class="fail">${esc(m.error)}</pre></div>` : `<div class="kv"><span>Output</span><pre>${esc(JSON.stringify(m.got))}</pre></div>`) +
+          (p.hasExp ? `<div class="kv"><span>Expected</span><pre>${esc(JSON.stringify(p.expected))}</pre></div>` : '') +
+          (m.stdout ? `<div class="kv"><span>Stdout</span><pre class="stdout">${esc(m.stdout)}</pre></div>` : '');
+      } else if (m.kind === 'testsError') {
+        $('#test-summary').innerHTML = `<span class="fail">${esc(m.text)}</span>`;
+      } else if (m.kind === 'done') {
+        finish(null);
+        if (m.failed) {
+          $('#test-summary').innerHTML = '<span class="fail">The code threw an error before the tests ran. See Console.</span>';
+          prepared.forEach((p) => { const b = $('#badge-' + p.id); if (b.textContent === 'running…') { b.textContent = ''; } });
+          showTab('console');
+          return;
+        }
+        if (!$('#test-summary').textContent) {
+          const total = pass + fail + shown + bad;
+          $('#test-summary').innerHTML = `<span class="${fail + bad ? 'fail' : 'pass'}">${pass}/${pass + fail + bad} passed</span>${shown ? ` · ${shown} without expected` : ''} · ${total} case${total > 1 ? 's' : ''}`;
+        }
+      } else line(m.kind, m.text); // top-level stdout (outside the tested function)
+    });
+  }
+
+  $('#run-btn').onclick = runCode;
+  $('#runtests-btn').onclick = runTests;
   $('#stop-btn').onclick = () => kill('Stopped by user.');
-  $('#reset-btn').onclick = () => cm.setValue(src);
-  $('#clear-btn').onclick = () => { out.innerHTML = ''; };
+  $('#reset-btn').onclick = () => { cm.setValue(src); };
   addEventListener('hashchange', () => kill(null), { once: true });
 }
 

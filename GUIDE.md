@@ -30,6 +30,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-20 | Site | Added test cases (input / expected / stdout per case, pre-filled from problem examples) and a refreshed modern UI |
 | 2026-12-20 | Site | Added an editable code runner with a console (JavaScript in a Web Worker, Python via Pyodide) |
 | 2026-12-20 | Site | Added a GitHub Pages site (docs/) for browsing the solutions, linked from the README |
 | 2026-12-20 | Guide | Marked Recursion and Stack & Queues done; removed topics not started yet |
