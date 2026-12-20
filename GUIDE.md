@@ -30,6 +30,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-20 | Statements | Added problem statements to 23 JS files: 8 from LeetCode (26, 27, 203, 19, 231, 509, 704, 225) and 15 custom ones (Basic, Recursion, Searching & Sorting) |
 | 2026-12-20 | Site | Added test cases (input / expected / stdout per case, pre-filled from problem examples) and a refreshed modern UI |
 | 2026-12-20 | Site | Added an editable code runner with a console (JavaScript in a Web Worker, Python via Pyodide) |
 | 2026-12-20 | Site | Added a GitHub Pages site (docs/) for browsing the solutions, linked from the README |

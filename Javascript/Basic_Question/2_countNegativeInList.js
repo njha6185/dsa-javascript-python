@@ -1,3 +1,23 @@
+// Given an array of integers arr, return the number of negative numbers in it.
+
+ 
+
+// Example 1:
+
+// Input: arr = [4,-2,0,-10,8]
+// Output: 2
+// Example 2:
+
+// Input: arr = [1,2,3]
+// Output: 0
+ 
+
+// Constraints:
+
+// 0 <= arr.length <= 10^4
+// 0 is not a negative number.
+
+
 const arr = [4,2,0,-10,8,-30,5,6,-7,9,1,3, -10, 11, 12, 13, 14, 15];
 
 function countNegative(arr){

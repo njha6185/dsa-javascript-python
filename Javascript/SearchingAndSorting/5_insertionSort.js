@@ -1,3 +1,25 @@
+// Given an array of integers arr, sort it in ascending order in-place using insertion sort.
+
+// Take each element and insert it into its correct position in the already-sorted part on its left, shifting larger elements one step right.
+
+ 
+
+// Example 1:
+
+// Input: arr = [7,1,5,4,3,2,23]
+// Output: arr = [1,2,3,4,5,7,23]
+// Example 2:
+
+// Input: arr = [5,1,4,2,8]
+// Output: arr = [1,2,4,5,8]
+ 
+
+// Constraints:
+
+// 0 <= arr.length <= 10^4
+// Time complexity: O(n^2), O(n) if the array is already sorted
+
+
 function insertionSort(arr){
     for(let i=1; i<arr.length; i++){
         let val=arr[i]

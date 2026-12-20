@@ -1,3 +1,25 @@
+// Given an array of integers arr, return a new array with the elements sorted in ascending order using merge sort.
+
+// Split the array into two halves, sort each half recursively, then merge the two sorted halves into one sorted array.
+
+ 
+
+// Example 1:
+
+// Input: arr = [8,4,5,6,9,1,3,16]
+// Output: [1,3,4,5,6,8,9,16]
+// Example 2:
+
+// Input: arr = []
+// Output: []
+ 
+
+// Constraints:
+
+// 0 <= arr.length <= 10^5
+// Time complexity: O(n log n), extra space: O(n)
+
+
 const arr=[8,4,5,6,9,1,3,16]
 
 function merge2SortedArray(arr1,arr2){

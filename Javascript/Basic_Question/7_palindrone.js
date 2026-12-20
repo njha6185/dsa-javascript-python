@@ -1,3 +1,27 @@
+// Given a non-negative integer num, return true if num is a palindrome, and false otherwise.
+// A number is a palindrome when it reads the same forward and backward. Solve it by reversing the digits mathematically (without converting to a string).
+
+ 
+
+// Example 1:
+
+// Input: num = 101
+// Output: true
+// Example 2:
+
+// Input: num = 123
+// Output: false
+// Example 3:
+
+// Input: num = 1221
+// Output: true
+ 
+
+// Constraints:
+
+// 0 <= num <= 2^31 - 1
+
+
 const nnumber=101;
 
 function reverseNumber(num){

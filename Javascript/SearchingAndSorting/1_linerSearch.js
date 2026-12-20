@@ -1,3 +1,23 @@
+// Given an array of integers arr and an integer target, return the index of target using linear search (check each element one by one). If target is not present, return -1.
+
+ 
+
+// Example 1:
+
+// Input: arr = [4,9,1,0,2], target = 1
+// Output: 2
+// Example 2:
+
+// Input: arr = [4,9,1,0,2], target = 10
+// Output: -1
+ 
+
+// Constraints:
+
+// 0 <= arr.length <= 10^4
+// Time complexity: O(n)
+
+
 function linerSearch(arr,target){
     for(let i=0; i<arr.length; i++){
         if(arr[i]===target) return i

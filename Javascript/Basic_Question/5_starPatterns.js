@@ -1,3 +1,25 @@
+// Print the following patterns using nested loops (n = 4 rows for patterns 1 and 2, 5 rows for pattern 3).
+
+// Pattern 1: square of stars
+// *  *  *  *
+// *  *  *  *
+// *  *  *  *
+// *  *  *  *
+
+// Pattern 2: right-angled triangle of stars
+// *
+// *  *
+// *  *  *
+// *  *  *  *
+
+// Pattern 3: right-angled triangle of numbers
+// 1
+// 1  2
+// 1  2  3
+// 1  2  3  4
+// 1  2  3  4  5
+
+
 /**
  
 * * * *
