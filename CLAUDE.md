@@ -12,6 +12,11 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 3. If a new topic folder was added, update the structure tree in `README.md`.
 4. Commit and push to `origin main`.
 
+## Content rules
+
+- Don't add anything based on assumptions or future plans. Record only what the files show or what the user says.
+- Don't add roadmap rows for topics that haven't started, and don't guess statuses. If something is unclear, ask.
+
 ## Git / GitHub rules
 
 - Push as GitHub account **njha6185**. If `gh auth status` shows another active account, run `gh auth switch -u njha6185` before pushing, then switch back to `nitish429` afterwards.
