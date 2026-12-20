@@ -280,6 +280,12 @@
 const REPO = 'njha6185/dsa-javascript-python';
 const BRANCH = 'main';
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
+// raw.githubusercontent.com caches /main/ URLs for ~5 min, so fetch code pinned to the latest commit instead.
+let codeBase = RAW;
+const commitReady = fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH}`, { headers: { Accept: 'application/vnd.github.sha' } })
+  .then((r) => r.ok ? r.text() : Promise.reject())
+  .then((sha) => { if (/^[0-9a-f]{40}$/.test(sha.trim())) codeBase = `https://raw.githubusercontent.com/${REPO}/${sha.trim()}/`; })
+  .catch(() => {});
 const BLOB = `https://github.com/${REPO}/blob/${BRANCH}/`;
 
 // Patterns used in the existing solutions (kept in sync with GUIDE.md "Key patterns learned").
@@ -419,7 +425,8 @@ async function question(path) {
     <div class="pager">${prev ? `<a href="${hashFor(prev.path)}"><span class="dir">← Previous</span>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="next" href="${hashFor(next.path)}"><span class="dir">Next →</span>${esc(next.title)}</a>` : ''}</div>`;
   $('#main').scrollTop = 0;
   try {
-    const src = codeCache[path] ??= await fetch(RAW + enc(path)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    await commitReady;
+    const src = codeCache[path] ??= await fetch(codeBase + enc(path)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
     if (decodeURIComponent(location.hash.slice(4)) !== path) return;
     const isPy = path.endsWith('.py');
     if (!src.trim()) { $('#qbody').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; mountRunner(src, isPy, '', path); return; }
