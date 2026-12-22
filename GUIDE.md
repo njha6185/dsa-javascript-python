@@ -27,12 +27,33 @@ Status key: 🟡 In progress · ✅ Done. Add a new row when you start a topic.
 - **Binary search on a rotated sorted array** (check which half is sorted): search in rotated sorted array, find minimum in rotated sorted array
 - **Binary search for a boundary** (`while (l < r)`, shrink to the first/last valid index): first bad version, first and last position, find peak element, peak index in mountain array, single element in a sorted array, K closest elements
 
+## Binary search: `while (l <= r)` vs `while (l < r)`
+
+| | `while (l <= r)` | `while (l < r)` |
+|---|---|---|
+| **Use it when** | You are looking for an **exact target** that may not exist | You are looking for a **position/boundary** that always exists (first true, peak, minimum) |
+| **Search space** | `[l, r]`, which becomes empty when `l > r` | `[l, r]`, which shrinks to one element when `l === r` |
+| **Updates** | `l = m + 1` and `r = m - 1` (m is already checked, so drop it) | One side keeps `m`: `r = m` or `l = m` (m could still be the answer) |
+| **Answer** | Return `m` inside the loop when found; after the loop it is "not found" (`-1`) or a value taken from `l`/`r` | After the loop, `l === r` is the answer |
+| **In this repo** | `2_binarySearch`, `1_squareRootOfX` (returns `end` after the loop), `2_guessNumberHighOrLow`, `3_searchInRotatedSortedArray`, `6_findMinInRotatedSortedArray` | `4_firstBadVersion`, `5_findPeakElement`, `7_findFirstAndLastPosInSortedArray` (first version), `8_findIndexInMountainArray`, `9_singleElementInSortedArray`, `10_findKClosestElement` |
+
+**Rules of thumb**
+
+1. Ask whether you can stop as soon as you hit the target. If you can, use `l <= r` with `m ± 1`. If you need the first or last position where a condition holds, use `l < r`.
+2. With `l < r`, match the rounding of `m` to the side that keeps `m`:
+   - `r = m` → `m = l + Math.floor((r - l) / 2)` (rounds down)
+   - `l = m` → `m = l + Math.ceil((r - l) / 2)` (rounds up). Rounding down here would loop forever when `r = l + 1`, because `m === l`. See the last-position loop in `7_findFirstAndLastPosInSortedArray` and `8_findIndexInMountainArray`.
+3. With `l < r`, `m` is always less than `r`, so reading `nums[m + 1]` is safe (`5_findPeakElement`, `9_singleElementInSortedArray`). With `l <= r`, `m` can equal `r`, so `nums[m + 1]` can go out of bounds.
+4. Write `m = l + Math.floor((r - l) / 2)` instead of `(l + r) / 2` to avoid overflow in languages with fixed-size integers. In JavaScript both work.
+5. If the answer must exist but the loop can end without returning (`l <= r` style), decide what `l` and `r` mean after the loop. In `1_squareRootOfX`, `end` is the largest number whose square is at most `x`.
+
 ## Progress log
 
 Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-22 | Guide | Added notes on when to use `while (l <= r)` vs `while (l < r)` in binary search |
 | 2026-12-22 | Binary Search | Added 10 questions: sqrt(x), guess number, search in rotated sorted array, first bad version, find peak element, find min in rotated sorted array, first and last position, peak index in mountain array, single element in sorted array, find K closest elements |
 | 2026-12-20 | Site | Fixed stale code after a push: the site now loads code pinned to the latest commit |
 | 2026-12-20 | Statements | Added problem statements to 23 JS files: 8 from LeetCode (26, 27, 203, 19, 231, 509, 704, 225) and 15 custom ones (Basic, Recursion, Searching & Sorting) |
