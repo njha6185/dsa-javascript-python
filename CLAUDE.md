@@ -11,7 +11,7 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
    - Add a progress-log row (date, topic, what was added) at the top of the log table.
    - Update the roadmap counts and status for the topic. Add a new roadmap row if the topic is new.
    - Add any new pattern learned to "Key patterns learned", and add it to the `PATTERNS` list in `docs/index.html` as well. Include only patterns actually used in the code.
-3. If a new topic folder was added, update the structure tree in `README.md`.
+3. If a new topic folder was added, update the structure tree in `README.md` and, if needed, the topic `ICONS` map and any `PATTERNS` paths in `docs/index.html`. If folders are renamed, update the `PATTERNS` paths too.
 4. Commit and push to `origin main`.
 
 ## Content rules
@@ -28,4 +28,5 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 
 ## Conventions
 
+Topic folders: `<n>_<Topic_Name>`, numbered in the user's course order (1_Warm_Up … 8_Binary_Search_Algorithum; next is 9_Two_Pointers_And_Sliding_Window). The same topic uses the same number in Javascript/ and Python/.
 File naming: `<n>_<camelCaseName>.<ext>`, with an optional `-<Approach>` suffix. Details are in CONTRIBUTING.md.

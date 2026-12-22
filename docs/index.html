@@ -289,25 +289,25 @@ const commitReady = fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH
 const BLOB = `https://github.com/${REPO}/blob/${BRANCH}/`;
 
 // Patterns used in the existing solutions (kept in sync with GUIDE.md "Key patterns learned").
-const BS = 'Javascript/Binary_Search_Algorithum/';
+const BS = 'Javascript/8_Binary_Search_Algorithum/';
 const PATTERNS = [
   { name: 'Two pointers', paths: [
-    'Javascript/Array_Easy-Medium/1_removeDuplicateFromSortArray.js',
-    'Javascript/Array_Easy-Medium/6_moveZeros.js',
-    'Javascript/String-Easy_Medium/7_validPlaindrome.js'] },
+    'Javascript/2_Array_Easy-Medium/1_removeDuplicateFromSortArray.js',
+    'Javascript/2_Array_Easy-Medium/6_moveZeros.js',
+    'Javascript/6_String-Easy_Medium/7_validPlaindrome.js'] },
   { name: 'Fast and slow pointers (Floyd)', paths: [
-    "Javascript/Linked_List/5_linkedListCycle-Floyd'sAlgorithum.js",
-    'Javascript/Linked_List/2_middleOfLinkedList.js'] },
+    "Javascript/5_Linked_List/5_linkedListCycle-Floyd'sAlgorithum.js",
+    'Javascript/5_Linked_List/2_middleOfLinkedList.js'] },
   { name: 'Dummy (sentinel) node', paths: [
-    'Javascript/Linked_List/8_removeLinkedListElement.js',
-    'Javascript/Linked_List/14_mergetwoSortedList.js',
-    'Javascript/Linked_List/13_addTwoNumber.js'] },
+    'Javascript/5_Linked_List/8_removeLinkedListElement.js',
+    'Javascript/5_Linked_List/14_mergetwoSortedList.js',
+    'Javascript/5_Linked_List/13_addTwoNumber.js'] },
   { name: 'Monotonic stack', paths: [
-    'Javascript/Stack_Queues/8_nextGreaterElement1.js',
-    'Javascript/Stack_Queues/10_nextGreaterElement.js',
-    'Javascript/Stack_Queues/9_dailyTemperature.js'] },
+    'Javascript/7_Stack_Queues/8_nextGreaterElement1.js',
+    'Javascript/7_Stack_Queues/10_nextGreaterElement.js',
+    'Javascript/7_Stack_Queues/9_dailyTemperature.js'] },
   { name: 'Multi-source BFS with a queue', paths: [
-    'Javascript/Stack_Queues/11_rottingOranges.js'] },
+    'Javascript/7_Stack_Queues/11_rottingOranges.js'] },
   { name: 'Binary search on a rotated sorted array', paths: [
     BS + '3_searchInRotatedSortedArray.js', BS + '6_findMinInRotatedSortedArray.js'] },
   { name: 'Binary search for a boundary', paths: [
@@ -366,7 +366,7 @@ document.addEventListener('keydown', (e) => {
 // ---------- views ----------
 function home() {
   const topics = data.languages.reduce((a, l) => a + l.topics.length, 0);
-  const ICONS = { binary: '🎯', array: '🧮', string: '🔤', linked: '🔗', stack: '📚', queue: '📚', recursion: '🔁', search: '🔍', sort: '📊', basic: '🧩', tree: '🌳', graph: '🕸️', dp: '🧠', heap: '⛰️', hash: '#️⃣' };
+  const ICONS = { binary: '🎯', array: '🧮', string: '🔤', linked: '🔗', stack: '📚', queue: '📚', recursion: '🔁', search: '🔍', sort: '📊', basic: '🧩', warm: '🔥', pointer: '👉', window: '👉', tree: '🌳', graph: '🕸️', dp: '🧠', heap: '⛰️', hash: '#️⃣' };
   const icon = (n) => { const k = Object.keys(ICONS).find((k) => n.toLowerCase().includes(k)); return k ? ICONS[k] : '📁'; };
   const first = flat[0];
   let html = `<section class="hero">
@@ -394,8 +394,8 @@ function home() {
   html += `<h2>Run a solution locally</h2><div class="howto">Clone the repo, then run any file:
   <pre>git clone https://github.com/${REPO}.git
 cd dsa-javascript-python
-node Javascript/Stack_Queues/11_rottingOranges.js
-python3 Python/Basic_Question/searchElementInList.py</pre></div>
+node Javascript/7_Stack_Queues/11_rottingOranges.js
+python3 Python/1_Warm_Up/searchElementInList.py</pre></div>
   <footer>Index generated ${esc(data.generated)} from the repository · <a href="https://github.com/${REPO}" target="_blank" rel="noopener">github.com/${REPO}</a></footer>`;
   $('#main').innerHTML = html;
 }

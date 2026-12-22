@@ -10,7 +10,8 @@ const START = '<!-- INDEX:START -->';
 const END = '<!-- INDEX:END -->';
 
 const num = (f) => parseInt(f, 10) || 0;
-const pretty = (s) => s.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+// "1_Warm_Up" -> "1. Warm Up"
+const pretty = (s) => s.replace(/^(\d+)_/, '$1. ').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
 // "4_linkedListCycle-HashTable.js" -> "Linked List Cycle (Hash Table)"
 const title = (file) => {
   const base = file.replace(/\.(js|py)$/, '').replace(/^\d+_/, '');
@@ -32,7 +33,7 @@ const manifest = { generated: new Date().toISOString().slice(0, 10), languages: 
 for (const [dir, label] of Object.entries(LANGS)) {
   const langPath = path.join(ROOT, dir);
   if (!fs.existsSync(langPath)) continue;
-  const topics = fs.readdirSync(langPath).filter((t) => fs.statSync(path.join(langPath, t)).isDirectory()).sort();
+  const topics = fs.readdirSync(langPath).filter((t) => fs.statSync(path.join(langPath, t)).isDirectory()).sort((a, b) => num(a) - num(b) || a.localeCompare(b));
   let langCount = 0;
   let section = '';
   const langEntry = { dir, label, topics: [] };
@@ -56,7 +57,7 @@ for (const [dir, label] of Object.entries(LANGS)) {
     section += `\n</details>\n`;
   }
   total += langCount;
-  summary.push(`| ${label} | ${topics.length} | ${langCount} |`);
+  summary.push(`| ${label} | ${langEntry.topics.length} | ${langCount} |`);
   out += `\n### ${label}\n${section}`;
 }
 

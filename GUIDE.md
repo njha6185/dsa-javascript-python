@@ -6,16 +6,16 @@ A roadmap and progress log for this repo. Update it with every push.
 
 | # | Topic | JavaScript | Python | Status |
 |---|-------|-----------|--------|--------|
-| 1 | Basics (loops, patterns, digits) | 7 | 1 | ✅ Done (JS) |
-| 2 | Searching & Sorting | 6 | 0 | ✅ Done (JS) |
-| 3 | Arrays (Easy–Medium) | 9 | 0 | ✅ Done (JS) |
-| 4 | Strings (Easy–Medium) | 12 | 0 | ✅ Done (JS) |
-| 5 | Recursion | 5 | 0 | ✅ Done (JS) |
-| 6 | Linked List | 17 | 0 | ✅ Done (JS) |
+| 1 | Warm Up (loops, patterns, digits) | 7 | 1 | ✅ Done (JS) |
+| 2 | Arrays (Easy–Medium) | 9 | 0 | ✅ Done (JS) |
+| 3 | Recursion | 5 | 0 | ✅ Done (JS) |
+| 4 | Searching & Sorting | 6 | 0 | ✅ Done (JS) |
+| 5 | Linked List | 17 | 0 | ✅ Done (JS) |
+| 6 | Strings (Easy–Medium) | 12 | 0 | ✅ Done (JS) |
 | 7 | Stack & Queues | 11 | 0 | ✅ Done (JS) |
 | 8 | Binary Search | 10 | 0 | ✅ Done (JS) |
 
-Status key: 🟡 In progress · ✅ Done. Add a new row when you start a topic.
+Status key: 🟡 In progress · ✅ Done. Add a new row when you start a topic. The # matches the folder's number prefix.
 
 ## Key patterns learned
 
@@ -53,6 +53,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-22 | Structure | Numbered topic folders in course order (1_Warm_Up … 8_Binary_Search_Algorithum); renamed Basic_Question to Warm_Up |
 | 2026-12-22 | Guide | Added notes on when to use `while (l <= r)` vs `while (l < r)` in binary search |
 | 2026-12-22 | Binary Search | Added 10 questions: sqrt(x), guess number, search in rotated sorted array, first bad version, find peak element, find min in rotated sorted array, first and last position, peak index in mountain array, single element in sorted array, find K closest elements |
 | 2026-12-20 | Site | Fixed stale code after a push: the site now loads code pinned to the latest commit |
