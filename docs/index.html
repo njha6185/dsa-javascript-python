@@ -289,6 +289,7 @@ const commitReady = fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH
 const BLOB = `https://github.com/${REPO}/blob/${BRANCH}/`;
 
 // Patterns used in the existing solutions (kept in sync with GUIDE.md "Key patterns learned").
+const BS = 'Javascript/Binary_Search_Algorithum/';
 const PATTERNS = [
   { name: 'Two pointers', paths: [
     'Javascript/Array_Easy-Medium/1_removeDuplicateFromSortArray.js',
@@ -307,6 +308,11 @@ const PATTERNS = [
     'Javascript/Stack_Queues/9_dailyTemperature.js'] },
   { name: 'Multi-source BFS with a queue', paths: [
     'Javascript/Stack_Queues/11_rottingOranges.js'] },
+  { name: 'Binary search on a rotated sorted array', paths: [
+    BS + '3_searchInRotatedSortedArray.js', BS + '6_findMinInRotatedSortedArray.js'] },
+  { name: 'Binary search for a boundary', paths: [
+    BS + '4_firstBadVersion.js', BS + '7_findFirstAndLastPosInSortedArray.js', BS + '5_findPeakElement.js',
+    BS + '8_findIndexInMountainArray.js', BS + '9_singleElementInSortedArray.js', BS + '10_findKClosestElement.js'] },
 ];
 
 const $ = (s) => document.querySelector(s);
@@ -360,7 +366,7 @@ document.addEventListener('keydown', (e) => {
 // ---------- views ----------
 function home() {
   const topics = data.languages.reduce((a, l) => a + l.topics.length, 0);
-  const ICONS = { array: '🧮', string: '🔤', linked: '🔗', stack: '📚', queue: '📚', recursion: '🔁', search: '🔍', sort: '📊', basic: '🧩', tree: '🌳', graph: '🕸️', dp: '🧠', heap: '⛰️', hash: '#️⃣' };
+  const ICONS = { binary: '🎯', array: '🧮', string: '🔤', linked: '🔗', stack: '📚', queue: '📚', recursion: '🔁', search: '🔍', sort: '📊', basic: '🧩', tree: '🌳', graph: '🕸️', dp: '🧠', heap: '⛰️', hash: '#️⃣' };
   const icon = (n) => { const k = Object.keys(ICONS).find((k) => n.toLowerCase().includes(k)); return k ? ICONS[k] : '📁'; };
   const first = flat[0];
   let html = `<section class="hero">

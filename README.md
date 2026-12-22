@@ -15,7 +15,8 @@ My Data Structures & Algorithms practice: problems I have solved (mostly LeetCod
 │   ├── Recursion/
 │   ├── SearchingAndSorting/
 │   ├── Linked_List/
-│   └── Stack_Queues/
+│   ├── Stack_Queues/
+│   └── Binary_Search_Algorithum/
 ├── Python/
 │   └── Basic_Question/
 ├── docs/                      # GitHub Pages site (index.html + generated questions.json)
@@ -44,9 +45,9 @@ The section below is generated. Run `node scripts/update-readme.js` after adding
 
 | Language | Topics | Solutions |
 |----------|--------|-----------|
-| JavaScript | 7 | 67 |
+| JavaScript | 8 | 77 |
 | Python | 1 | 1 |
-| **Total** | | **68** |
+| **Total** | | **78** |
 
 ### JavaScript
 
@@ -79,6 +80,24 @@ The section below is generated. Run `node scripts/update-readme.js` after adding
 | 5 | Star Patterns | [5_starPatterns.js](Javascript/Basic_Question/5_starPatterns.js) |
 | 6 | Count Digit | [6_countDigit.js](Javascript/Basic_Question/6_countDigit.js) |
 | 7 | Palindrone | [7_palindrone.js](Javascript/Basic_Question/7_palindrone.js) |
+
+</details>
+
+<details>
+<summary><b>Binary Search Algorithum</b> (10)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Square Root Of X | [1_squareRootOfX.js](Javascript/Binary_Search_Algorithum/1_squareRootOfX.js) |
+| 2 | Guess Number High Or Low | [2_guessNumberHighOrLow.js](Javascript/Binary_Search_Algorithum/2_guessNumberHighOrLow.js) |
+| 3 | Search In Rotated Sorted Array | [3_searchInRotatedSortedArray.js](Javascript/Binary_Search_Algorithum/3_searchInRotatedSortedArray.js) |
+| 4 | First Bad Version | [4_firstBadVersion.js](Javascript/Binary_Search_Algorithum/4_firstBadVersion.js) |
+| 5 | Find Peak Element | [5_findPeakElement.js](Javascript/Binary_Search_Algorithum/5_findPeakElement.js) |
+| 6 | Find Min In Rotated Sorted Array | [6_findMinInRotatedSortedArray.js](Javascript/Binary_Search_Algorithum/6_findMinInRotatedSortedArray.js) |
+| 7 | Find First And Last Pos In Sorted Array | [7_findFirstAndLastPosInSortedArray.js](Javascript/Binary_Search_Algorithum/7_findFirstAndLastPosInSortedArray.js) |
+| 8 | Find Index In Mountain Array | [8_findIndexInMountainArray.js](Javascript/Binary_Search_Algorithum/8_findIndexInMountainArray.js) |
+| 9 | Single Element In Sorted Array | [9_singleElementInSortedArray.js](Javascript/Binary_Search_Algorithum/9_singleElementInSortedArray.js) |
+| 10 | Find KClosest Element | [10_findKClosestElement.js](Javascript/Binary_Search_Algorithum/10_findKClosestElement.js) |
 
 </details>
 

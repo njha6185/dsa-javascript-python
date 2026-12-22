@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-22",
   "languages": [
     {
       "dir": "Javascript",
@@ -94,6 +94,62 @@
               "file": "7_palindrone.js",
               "title": "Palindrone",
               "path": "Javascript/Basic_Question/7_palindrone.js"
+            }
+          ]
+        },
+        {
+          "dir": "Binary_Search_Algorithum",
+          "name": "Binary Search Algorithum",
+          "questions": [
+            {
+              "file": "1_squareRootOfX.js",
+              "title": "Square Root Of X",
+              "path": "Javascript/Binary_Search_Algorithum/1_squareRootOfX.js"
+            },
+            {
+              "file": "2_guessNumberHighOrLow.js",
+              "title": "Guess Number High Or Low",
+              "path": "Javascript/Binary_Search_Algorithum/2_guessNumberHighOrLow.js"
+            },
+            {
+              "file": "3_searchInRotatedSortedArray.js",
+              "title": "Search In Rotated Sorted Array",
+              "path": "Javascript/Binary_Search_Algorithum/3_searchInRotatedSortedArray.js"
+            },
+            {
+              "file": "4_firstBadVersion.js",
+              "title": "First Bad Version",
+              "path": "Javascript/Binary_Search_Algorithum/4_firstBadVersion.js"
+            },
+            {
+              "file": "5_findPeakElement.js",
+              "title": "Find Peak Element",
+              "path": "Javascript/Binary_Search_Algorithum/5_findPeakElement.js"
+            },
+            {
+              "file": "6_findMinInRotatedSortedArray.js",
+              "title": "Find Min In Rotated Sorted Array",
+              "path": "Javascript/Binary_Search_Algorithum/6_findMinInRotatedSortedArray.js"
+            },
+            {
+              "file": "7_findFirstAndLastPosInSortedArray.js",
+              "title": "Find First And Last Pos In Sorted Array",
+              "path": "Javascript/Binary_Search_Algorithum/7_findFirstAndLastPosInSortedArray.js"
+            },
+            {
+              "file": "8_findIndexInMountainArray.js",
+              "title": "Find Index In Mountain Array",
+              "path": "Javascript/Binary_Search_Algorithum/8_findIndexInMountainArray.js"
+            },
+            {
+              "file": "9_singleElementInSortedArray.js",
+              "title": "Single Element In Sorted Array",
+              "path": "Javascript/Binary_Search_Algorithum/9_singleElementInSortedArray.js"
+            },
+            {
+              "file": "10_findKClosestElement.js",
+              "title": "Find KClosest Element",
+              "path": "Javascript/Binary_Search_Algorithum/10_findKClosestElement.js"
             }
           ]
         },
@@ -402,5 +458,5 @@
       ]
     }
   ],
-  "total": 68
+  "total": 78
 }
