@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="visualizer.css">
+<script src="setups.js"></script>
 <script src="visualizer.js"></script>
 <link rel="stylesheet" id="hl-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -503,18 +504,46 @@ const __fromList = (h) => { const out = []; const seen = new Set(); while (h && 
 const __isNode = (v) => v && typeof v === 'object' && 'val' in v && 'next' in v;
 const __plain = (v) => { try { return JSON.parse(JSON.stringify(v === undefined ? null : v)); } catch { return fmt(v); } };
 
-self.__runTests = (fn, payload) => {
-  const { tests, linked } = payload;
-  if (typeof fn !== 'function') { postMessage({ kind: 'testsError', text: 'Function "' + payload.fn + '" was not found in the code.' }); return; }
+// LeetCode design format: ["MinStack","push",...] + [[],[-2],...]
+const __isDesign = (a) => a.length === 2 && Array.isArray(a[0]) && a[0].length > 0 && a[0].every((x) => typeof x === 'string') && /^[A-Za-z_$][\w$]*$/.test(a[0][0]) &&
+  Array.isArray(a[1]) && a[1].length === a[0].length && a[1].every(Array.isArray);
+const __runDesign = (C, ops, argsList, voids) => {
+  const out = []; let obj;
+  ops.forEach((op, i) => {
+    if (i === 0) { obj = new C(...argsList[0]); out.push(null); return; }
+    if (typeof obj[op] !== 'function') throw new Error('Method "' + op + '" was not found on ' + ops[0]);
+    const r = obj[op](...argsList[i]);
+    out.push(r === undefined || (voids || []).includes(op) ? null : r);
+  });
+  return out;
+};
+const __find = (n) => (/^[A-Za-z_$][\w$]*$/.test(n) && self.__resolve ? self.__resolve(n) : undefined);
+
+self.__runTests = (payload) => {
+  const { tests, linked, setup } = payload;
+  const setupRun = setup ? (0, eval)('(' + setup.run + ')') : null;
+  const fnName = setup ? setup.fn : payload.fn;
+  const fn = __find(fnName);
+  const needsFn = tests.some((t) => !__isDesign(t.args));
+  if (needsFn && typeof fn !== 'function') { postMessage({ kind: 'testsError', text: 'Function "' + fnName + '" was not found in the code.' }); return; }
   for (const t of tests) {
     __buf = [];
     let got, error = null;
     const t0 = performance.now();
     try {
-      const args = structuredClone(t.args).map((a) => linked && Array.isArray(a) && a.every((x) => typeof x !== 'object') ? __toList(a) : a);
-      got = fn(...args);
-      if (linked && __isNode(got)) got = __fromList(got);
-      else if (linked && got === null) got = [];
+      const raw = structuredClone(t.args);
+      if (__isDesign(raw)) {
+        const C = __find(raw[0][0]);
+        if (typeof C !== 'function') throw new Error('Class "' + raw[0][0] + '" was not found in the code.');
+        got = __runDesign(C, raw[0], raw[1], payload.voidMethods);
+      } else if (setupRun) {
+        got = setupRun(fn, raw, { toList: __toList });
+      } else {
+        const args = raw.map((a) => linked && Array.isArray(a) && a.every((x) => typeof x !== 'object') ? __toList(a) : a);
+        got = fn(...args);
+        if (linked && __isNode(got)) got = __fromList(got);
+        else if (linked && got === null) got = [];
+      }
     } catch (e) { error = e && e.name ? e.name + ': ' + e.message : String(e); }
     const ms = performance.now() - t0;
     postMessage({ kind: 'testResult', id: t.id, got: error ? undefined : __plain(got), shown: error ? '' : fmt(got, 1), error, stdout: __buf.join('\n'), ms });
@@ -527,9 +556,9 @@ onmessage = (e) => {
   const t = performance.now();
   try {
     if (!test) { (0, eval)(code); postMessage({ kind: 'done', ms: performance.now() - t }); return; }
-    if (test.linked && typeof ListNode === 'undefined') self.ListNode = __LN;
-    const name = test.fn;
-    (0, eval)(code + '\n;self.__runTests(typeof ' + name + ' !== "undefined" ? ' + name + ' : undefined, ' + JSON.stringify(test) + ');');
+    if ((test.linked || test.setup) && typeof ListNode === 'undefined') self.ListNode = __LN;
+    // __resolve uses a direct eval so it can see the code's top-level let/const/class names
+    (0, eval)(code + '\n;self.__resolve = (n) => { try { return eval(n); } catch (e) { return undefined; } };\nself.__runTests(' + JSON.stringify(test) + ');');
     postMessage({ kind: 'done', ms: performance.now() - t, tests: true });
   } catch (err) {
     postMessage({ kind: 'err', text: (err && err.name ? err.name + ': ' + err.message : String(err)) });
@@ -555,7 +584,22 @@ def __run_tests(payload):
     fn = g.get(name)
     if fn is None and "Solution" in g and hasattr(g["Solution"], name):
         fn = getattr(g["Solution"](), name)
-    if fn is None:
+    def is_design(a):
+        return len(a) == 2 and isinstance(a[0], list) and len(a[0]) > 0 and all(isinstance(x, str) for x in a[0]) and isinstance(a[1], list) and len(a[1]) == len(a[0]) and all(isinstance(x, list) for x in a[1])
+    def run_design(ops, args_list):
+        C = g.get(ops[0])
+        if C is None:
+            raise NameError("Class '" + ops[0] + "' was not found in the code.")
+        out, obj = [], None
+        for i, op in enumerate(ops):
+            if i == 0:
+                obj = C(*args_list[0])
+                out.append(None)
+            else:
+                r = getattr(obj, op)(*args_list[i])
+                out.append(None if op in p.get("voidMethods", []) else r)
+        return out
+    if fn is None and any(not is_design(t["args"]) for t in p["tests"]):
         return json.dumps({"error": "Function '" + name + "' was not found in the code."})
     out = []
     for t in p["tests"]:
@@ -564,7 +608,8 @@ def __run_tests(payload):
         t0 = time.perf_counter()
         try:
             with contextlib.redirect_stdout(buf):
-                got = fn(*json.loads(json.dumps(t["args"])))
+                a = json.loads(json.dumps(t["args"]))
+                got = run_design(a[0], a[1]) if is_design(a) else fn(*a)
         except Exception as e:
             err = type(e).__name__ + ": " + str(e)
         ms = (time.perf_counter() - t0) * 1000
@@ -621,7 +666,7 @@ function splitTop(s) {
     if (c === '"' || c === "'") { str = c; cur += c; continue; }
     if ('[{('.includes(c)) depth++;
     if (']})'.includes(c)) depth--;
-    if (c === ',' && depth === 0) { parts.push(cur); cur = ''; continue; }
+    if ((c === ',' || c === '\n') && depth === 0) { if (c === ',' || cur.trim()) { parts.push(cur); cur = ''; } continue; }
     cur += c;
   }
   if (cur.trim()) parts.push(cur);
@@ -641,17 +686,35 @@ function parseArgs(input) {
 }
 
 // Pull "Input: ... / Output: ..." examples out of the problem statement.
-function extractExamples(problem) {
+// setup (optional, from setups.js) may convert LeetCode's Output text, e.g. "Intersected at '8'" -> 8
+function extractExamples(problem, setup) {
   if (!problem) return [];
   const lines = problem.split('\n');
   const ex = [];
+  const toExpected = (text) => {
+    if (setup && setup.expected) { const v = setup.expected(text); if (v !== undefined) return JSON.stringify(v); }
+    parseValue(text);
+    return text.trim();
+  };
   for (let i = 0; i < lines.length; i++) {
+    // Design problems: "Input" on its own line, then ["Class","method",...] and [[],[1],...], then "Output" and [null,...]
+    if (/^\s*Input\s*:?\s*$/i.test(lines[i])) {
+      const vals = []; let j = i + 1;
+      for (; j < lines.length && vals.length < 2 && !/^\s*Output\b/i.test(lines[j]); j++) if (lines[j].trim()) vals.push(lines[j].trim());
+      while (j < lines.length && !/^\s*Output\b/i.test(lines[j])) j++;
+      let out = null;
+      for (let k = j + 1; k < lines.length && k < j + 4; k++) if (lines[k].trim()) { out = lines[k].trim(); break; }
+      if (vals.length === 2 && out) {
+        try { const a = parseArgs(vals.join('\n')); if (a.length === 2) ex.push({ input: vals.join('\n'), expected: toExpected(out) }); } catch {}
+      }
+      continue;
+    }
     const m = lines[i].match(/^\s*Input\s*:\s*(.+)$/i);
     if (!m || !/[A-Za-z_]\w*\s*=/.test(m[1])) continue;
     for (let j = i + 1; j < Math.min(lines.length, i + 6); j++) {
       const o = lines[j].match(/^\s*Output\s*:\s*(.+)$/i);
       if (o) {
-        try { parseArgs(m[1]); parseValue(o[1]); ex.push({ input: m[1].trim(), expected: o[1].trim() }); } catch {}
+        try { parseArgs(m[1]); ex.push({ input: m[1].trim(), expected: toExpected(o[1]) }); } catch {}
         break;
       }
       if (/^\s*Input\s*:/i.test(lines[j])) break;
@@ -659,6 +722,14 @@ function extractExamples(problem) {
   }
   return ex;
 }
+// Methods LeetCode treats as void (it shows null for them, whatever they return)
+function voidMethods(code, isPy) {
+  const out = [];
+  if (isPy) for (const m of code.matchAll(/def\s+([A-Za-z_]\w*)\s*\([^)]*\)\s*->\s*None/g)) out.push(m[1]);
+  else for (const m of code.matchAll(/@returns?\s*\{\s*void\s*\}[\s\S]*?\*\/\s*(?:[\w$]+\.prototype\.([\w$]+)\s*=|([\w$]+)\s*\([^)]*\)\s*\{)/g)) out.push(m[1] || m[2]);
+  return out;
+}
+const findSetup = (code, isPy) => (!isPy && window.DSA_SETUPS ? window.DSA_SETUPS.find((x) => x.match(code)) : null) || null;
 
 function deepSort(v) {
   if (!Array.isArray(v)) return v;
@@ -703,7 +774,8 @@ function mountRunner(src, isPy, problem, path) {
           <button class="btn small" id="load-examples">Load examples</button>
           <button class="btn small" id="clear-tests">Remove all</button>
         </div>
-        <div class="tests-help">Input: arguments separated by commas, as JSON or LeetCode style, e.g. <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code> or <code>[1,2,3], 2</code>. Expected: the return value as JSON. Leave Expected empty to just see the output.</div>
+        <div class="tests-help">Input: arguments separated by commas, as JSON or LeetCode style, e.g. <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code> or <code>[1,2,3], 2</code>. Expected: the return value as JSON. Leave Expected empty to just see the output.
+          For design problems, use LeetCode's two lines: <code>["MinStack","push","getMin"]</code> then <code>[[],[-2],[]]</code>.<span id="setup-note"></span></div>
         <div id="tests"></div>
       </div>
       <div class="pane hidden" data-pane="viz"><div id="viz"></div></div>
@@ -716,7 +788,8 @@ function mountRunner(src, isPy, problem, path) {
     extraKeys: { 'Ctrl-Enter': () => runCode(), 'Cmd-Enter': () => runCode(), 'Shift-Enter': () => runTests() },
   });
   const out = $('#console');
-  const examples = extractExamples(problem);
+  const setupAtLoad = findSetup(src, isPy);
+  const examples = extractExamples(problem, setupAtLoad);
 
   // ----- tabs -----
   const showTab = (name) => {
@@ -769,6 +842,7 @@ function mountRunner(src, isPy, problem, path) {
   $('#load-examples').onclick = () => { examples.forEach((e) => tests.push({ id: ++seq, ...e })); save(); renderTests(); };
   $('#clear-tests').onclick = () => { if (confirm('Remove all test cases for this question?')) { tests = []; save(); renderTests(); } };
   renderTests();
+  if (setupAtLoad) $('#setup-note').innerHTML = '<br><b>LeetCode setup:</b> ' + esc(setupAtLoad.name) + '. Type the input as LeetCode shows it: <code>' + esc(setupAtLoad.params.map((p) => p + ' = …').join(', ')) + '</code>.';
 
   // ----- step-by-step visualizer (visualizer.js) -----
   if (window.Visualizer) {
@@ -777,6 +851,8 @@ function mountRunner(src, isPy, problem, path) {
       getInputs: () => ({
         fn: $('#fn-select').value,
         linked: $('#opt-linked').checked,
+        setup: (() => { const x = findSetup(cm.getValue(), isPy); return x ? { fn: x.fn, run: x.run.toString() } : null; })(),
+        voidMethods: voidMethods(cm.getValue(), isPy),
         cases: tests.map((t, i) => {
           const label = 'Case ' + (i + 1) + ': ' + (t.input.length > 46 ? t.input.slice(0, 46) + '…' : t.input || '(empty)');
           try { return { label, args: parseArgs(t.input) }; } catch (e) { return { label, error: e.message }; }
@@ -869,7 +945,8 @@ function mountRunner(src, isPy, problem, path) {
     const byId = Object.fromEntries(prepared.map((p) => [p.id, p]));
     const ignoreOrder = $('#opt-order').checked;
     let pass = 0, fail = 0, shown = 0;
-    start({ code: cm.getValue(), test: { fn, linked: $('#opt-linked').checked, tests: prepared.map(({ id, args }) => ({ id, args })) } }, (m) => {
+    const setup = findSetup(cm.getValue(), isPy);
+    start({ code: cm.getValue(), test: { fn, linked: $('#opt-linked').checked, setup: setup ? { fn: setup.fn, run: setup.run.toString() } : null, voidMethods: voidMethods(cm.getValue(), isPy), tests: prepared.map(({ id, args }) => ({ id, args })) } }, (m) => {
       if (m.kind === 'testResult') {
         const p = byId[m.id];
         const res = $('#res-' + m.id), badge = $('#badge-' + m.id);

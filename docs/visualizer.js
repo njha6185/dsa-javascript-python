@@ -61,12 +61,14 @@
       const ins = [];
       const add = (pos, prio, text) => ins.push({ pos, prio, text, seq: ins.length });
       const scopes = [declNames(ast)];
+      const hasThis = [false];
       const visible = () => {
         const s = new Set();
         (scopes.length > 1 ? scopes.slice(1) : scopes).forEach((x) => x.forEach((n) => s.add(n)));
         return [...s].filter((n) => !n.startsWith('__'));
       };
-      const snap = () => '()=>{const o={};' + visible().map((n) => 'try{o[' + J(n) + ']=' + n + '}catch(e){}').join('') + 'return o}';
+      const snap = () => '()=>{const o={};' + (hasThis[hasThis.length - 1] ? 'try{if(this!=null&&this!==self&&typeof this==="object")o["this"]=this}catch(e){}' : '') +
+        visible().map((n) => 'try{o[' + J(n) + ']=' + n + '}catch(e){}').join('') + 'return o}';
       const SLOT = { IfStatement: ['consequent', 'alternate'], ForStatement: ['body'], ForInStatement: ['body'], ForOfStatement: ['body'], WhileStatement: ['body'], DoWhileStatement: ['body'], LabeledStatement: ['body'] };
       const LIST = { Program: 'body', BlockStatement: 'body', StaticBlock: 'body', SwitchCase: 'consequent' };
 
@@ -87,6 +89,7 @@
         if (!n || typeof n.type !== 'string') return;
         if (/Function/.test(n.type)) {
           scopes.push(declNames(n));
+          hasThis.push(n.type === 'ArrowFunctionExpression' ? hasThis[hasThis.length - 1] : true);
           if (n.body.type === 'BlockStatement') {
             const ids = new Set(); n.params.forEach((p) => patNames(p, ids));
             const args = '{' + [...ids].map((x) => J(x) + ':' + x).join(',') + '}';
@@ -95,6 +98,7 @@
             walk(n.body, n);
           }
           scopes.pop();
+          hasThis.pop();
           return;
         }
         if (n.type === 'ReturnStatement' && n.argument) {
@@ -162,7 +166,11 @@
     }
     function short(v) {
       try {
-        if (isNode(v)) { const a = []; let c = v, n = 0; while (isNode(c) && n++ < 8) { a.push(c.val); c = c.next; } return '[' + a.join('→') + (isNode(c) ? '…' : '') + ']'; }
+        if (isNode(v)) {
+          const a = [], seen = new Set(); let c = v;
+          while (isNode(c) && !seen.has(c) && a.length < 8) { seen.add(c); a.push(c.val); c = c.next; }
+          return '[' + a.join('→') + (isNode(c) ? (seen.has(c) ? '→↺' + c.val : '…') : '') + ']';
+        }
         const s = typeof v === 'string' ? J(v) : typeof v === 'function' ? 'ƒ' : J(v);
         return s && s.length > 40 ? s.slice(0, 40) + '…' : String(s);
       } catch (e) { return String(v); }
@@ -182,11 +190,40 @@
     function LN(val, next) { this.val = val === undefined ? 0 : val; this.next = next === undefined ? null : next; }
     const toList = (arr) => { let h = null; const C = self.ListNode || LN; for (let i = arr.length - 1; i >= 0; i--) h = new C(arr[i], h); return h; };
 
-    self.__callTarget = (fn, payload) => {
-      if (typeof fn !== 'function') throw new Error('Function "' + payload.fn + '" was not found in the code.');
-      const args = structuredClone(payload.args).map((a) => payload.linked && Array.isArray(a) && a.every((x) => typeof x !== 'object') ? toList(a) : a);
-      recording = true;
-      const r = fn(...args);
+    const isDesign = (a) => a.length === 2 && Array.isArray(a[0]) && a[0].length > 0 && a[0].every((x) => typeof x === 'string') && /^[A-Za-z_$][\w$]*$/.test(a[0][0]) &&
+      Array.isArray(a[1]) && a[1].length === a[0].length && a[1].every(Array.isArray);
+    const find = (n) => (/^[A-Za-z_$][\w$]*$/.test(n) && self.__resolve ? self.__resolve(n) : undefined);
+
+    self.__callTarget = (payload) => {
+      const raw = structuredClone(payload.args);
+      let r;
+      if (isDesign(raw)) {
+        // LeetCode design format: create the object, then call each method in order
+        const C = find(raw[0][0]);
+        if (typeof C !== 'function') throw new Error('Class "' + raw[0][0] + '" was not found in the code.');
+        const out = []; let obj;
+        recording = true;
+        raw[0].forEach((op, i) => {
+          if (i === 0) { obj = new C(...raw[1][0]); out.push(null); return; }
+          if (typeof obj[op] !== 'function') throw new Error('Method "' + op + '" was not found on ' + raw[0][0]);
+          const v = obj[op](...raw[1][i]);
+          out.push(v === undefined || (payload.voidMethods || []).includes(op) ? null : v);
+        });
+        r = out;
+      } else {
+        const fnName = payload.setup ? payload.setup.fn : payload.fn;
+        const fn = find(fnName);
+        if (typeof fn !== 'function') throw new Error('Function "' + fnName + '" was not found in the code.');
+        if (payload.setup) {
+          const run = (0, eval)('(' + payload.setup.run + ')');
+          recording = true;
+          r = run(fn, raw, { toList });
+        } else {
+          const args = raw.map((a) => payload.linked && Array.isArray(a) && a.every((x) => typeof x !== 'object') ? toList(a) : a);
+          recording = true;
+          r = fn(...args);
+        }
+      }
       record(null, {}, { final: true, retRaw: r });
     };
 
@@ -197,8 +234,8 @@
       catch (err) { postMessage({ kind: 'trace', steps: [], logs: [], error: 'Could not parse the code: ' + err.message }); return; }
       try {
         if (input) recording = false;
-        if (input && input.linked && typeof ListNode === 'undefined') self.ListNode = LN;
-        const tail = input ? '\n;__callTarget(typeof ' + input.fn + ' !== "undefined" ? ' + input.fn + ' : undefined, ' + J(input) + ');' : '';
+        if (input && (input.linked || input.setup) && typeof ListNode === 'undefined') self.ListNode = LN;
+        const tail = input ? '\n;self.__resolve = (n) => { try { return eval(n); } catch (e) { return undefined; } };\n__callTarget(' + J(input) + ');' : '';
         (0, eval)(inst + tail);
       } catch (err) {
         if (err === LIMIT) truncated = true;
@@ -306,7 +343,25 @@
     '        if not p.get("fn"):',
     '            sys.settrace(tr)',
     '        exec(compile(code, "<user>", "exec"), ns)',
-    '        if p.get("fn"):',
+    '        a0 = p.get("args") or []',
+    '        design = p.get("fn") is not None and len(a0) == 2 and isinstance(a0[0], list) and len(a0[0]) > 0 and all(isinstance(x, str) for x in a0[0]) and isinstance(a0[1], list) and len(a0[1]) == len(a0[0])',
+    '        if design:',
+    '            C = ns.get(a0[0][0])',
+    '            if C is None:',
+    '                raise NameError("Class \'" + a0[0][0] + "\' was not found in the code.")',
+    '            logs.clear()',
+    '            sys.settrace(tr)',
+    '            out, obj = [], None',
+    '            for i, op in enumerate(a0[0]):',
+    '                if i == 0:',
+    '                    obj = C(*a0[1][0])',
+    '                    out.append(None)',
+    '                else:',
+    '                    rv = getattr(obj, op)(*a0[1][i])',
+    '                    out.append(None if op in (p.get("voidMethods") or []) else rv)',
+    '            sys.settrace(None)',
+    '            record(None, {"final": True, "ret": ser(out)})',
+    '        elif p.get("fn"):',
     '            name = p["fn"]',
     '            fn = ns.get(name)',
     '            if fn is None and "Solution" in ns and hasattr(ns["Solution"], name):',
@@ -444,26 +499,28 @@
     const done = new Set();
     const chains = [];
     const walk = (start) => {
-      const chain = []; let cur = start, cycleTo = null;
+      const chain = []; let cur = start, cycleTo = null, joinTo = null;
       while (cur != null && nodes[cur] && chain.length < 40) {
-        if (done.has(cur)) { cycleTo = cur; break; }
+        if (chain.includes(cur)) { cycleTo = cur; break; }      // loops back into itself
+        if (done.has(cur)) { joinTo = cur; break; }             // merges into a list drawn above
         done.add(cur); chain.push(cur); cur = nodes[cur].next;
       }
-      chains.push({ chain, cycleTo, endNull: cur == null });
+      chains.push({ chain, cycleTo, joinTo, endNull: cur == null });
     };
     roots.forEach(walk);
     ids.filter((id) => !done.has(id)).forEach(walk); // cycles without a root
     const label = {};
     refs.forEach(([name, id]) => { (label[id] = label[id] || []).push(name); });
     let h = '';
-    chains.forEach(({ chain, cycleTo, endNull }) => {
+    chains.forEach(({ chain, cycleTo, joinTo, endNull }) => {
       if (!chain.length) return;
       h += '<div class="vz-list">';
       chain.forEach((id, k) => {
         h += '<div class="vz-node"><div class="vz-ptrs top">' + (label[id] || []).map((p) => '<span class="vz-ptr">' + esc(p) + '</span>').join('') + '</div><div class="vz-nbox">' + esc(primText(nodes[id].val)) + '</div></div>';
-        if (k < chain.length - 1 || endNull || cycleTo != null) h += '<div class="vz-arrow">→</div>';
+        if (k < chain.length - 1 || endNull || cycleTo != null || joinTo != null) h += '<div class="vz-arrow">→</div>';
       });
-      if (cycleTo != null) h += '<div class="vz-null">↺ ' + esc(primText(nodes[cycleTo].val)) + '</div>';
+      if (cycleTo != null) h += '<div class="vz-null vz-cycle">↺ back to ' + esc(primText(nodes[cycleTo].val)) + ' (cycle)</div>';
+      else if (joinTo != null) h += '<div class="vz-null vz-join">joins the list above at ' + esc(primText(nodes[joinTo].val)) + '</div>';
       else if (endNull) h += '<div class="vz-null">null</div>';
       h += '</div>';
     });
@@ -627,8 +684,8 @@
         const c = inp.cases[+sel];
         if (!c) return;
         if (c.error) { body.innerHTML = '<div class="vz-note err">This test case has an invalid input: ' + esc(c.error) + '</div>'; return; }
-        if (!inp.fn) { body.innerHTML = '<div class="vz-note err">No function found to call. Pick “Whole file”, or add a function.</div>'; return; }
-        input = { fn: inp.fn, args: c.args, linked: inp.linked };
+        if (!inp.fn && !inp.setup) { body.innerHTML = '<div class="vz-note err">No function found to call. Pick “Whole file”, or add a function.</div>'; return; }
+        input = { fn: inp.fn || '', args: c.args, linked: inp.linked, setup: inp.setup || null, voidMethods: inp.voidMethods || [] };
       }
       codeAtRun = cm.getValue();
       setBusy(true);

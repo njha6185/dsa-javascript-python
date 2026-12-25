@@ -18,6 +18,8 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 
 - `docs/index.html`: page, runner, test cases.
 - `docs/visualizer.js` + `docs/visualizer.css`: step-by-step visualizer, a separate module mounted from index.html (`Visualizer.mount`). Change visualizer behaviour there, not in index.html.
+- `docs/setups.js`: LeetCode setups for questions whose input LeetCode prepares before calling the solution (cycle from `pos`, hidden `guess()` / `isBadVersion()`, intersecting lists). Each setup matches on the code, not the file path. When a new question needs such a setup, add one here.
+- Design problems (a class plus method calls) use LeetCode's two-line input, `["Class","method",...]` then `[[],[args],...]`. Methods documented `@return {void}` (or `-> None`) report `null`, as on LeetCode.
 
 ## Content rules
 

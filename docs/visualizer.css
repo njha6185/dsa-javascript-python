@@ -79,3 +79,5 @@
 .vz-out { margin: 0; padding: 8px 10px; border-radius: 7px; background: var(--panel); border: 1px solid var(--border); font-size: 12.5px; white-space: pre-wrap; max-height: 160px; overflow: auto; }
 
 .CodeMirror .vz-line { background: rgba(245, 158, 11, .20) !important; box-shadow: inset 3px 0 0 #f59e0b; }
+.vz-null.vz-cycle { color: #f59e0b; font-weight: 600; }
+.vz-null.vz-join { color: var(--accent); font-weight: 600; }
