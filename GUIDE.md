@@ -62,6 +62,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-26 | Site | "Measure growth": estimates time and space complexity from runs on growing inputs (docs/growth.js) and compares it with the Complexity line; the default test function is now the main one (matched to the example's argument names, else the one no other function calls) |
 | 2026-12-26 | Site | Complexity line in every JS solution (shown on the site and in the README index), compare approaches, practice mode, share-a-step links, pattern pages, conditional breakpoints, lines that never ran, Python preloading; tests for in-place problems (`arr = [...]`, `2, nums = [1,2,_]`), auto "Ignore order", LeetCode examples added to 9 statements |
 | 2026-12-26 | Site | Visualizer: side-by-side view next to the code, collapsible sidebar, plain-English explanation of each step (conditions shown with real values), animated pointers, colour legend, Advanced panel (line counts, value history, raw data), debugger (breakpoints, continue / step over / into / out, watch expressions, hover a variable to see its value) |
 | 2026-12-26 | Site | Tests and visualizer now support LeetCode design problems (MyStack, MyQueue, MinStack) and LeetCode setups in docs/setups.js (linked list cycle, intersection, guess number, first bad version) |

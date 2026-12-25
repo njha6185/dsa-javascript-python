@@ -201,3 +201,25 @@
 .vz-sw.cold { background: repeating-linear-gradient(135deg, rgba(148,163,184,.35) 0 4px, transparent 4px 8px); }
 .vz-cold-list { display: grid; gap: 3px; margin-bottom: 10px; font-size: 12.5px; }
 .vz-cold-list > div { display: flex; gap: 10px; align-items: baseline; }
+
+/* ---- Measure growth (growth.js) ---- */
+.gr { margin-top: 10px; }
+.gr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.gr-hint { color: var(--muted); font-size: 12.5px; }
+.gr-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.gr-card { border: 1px solid var(--border); border-radius: 12px; background: var(--panel); padding: 10px 12px; }
+.gr-t { font-size: 13.5px; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.gr-cls { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--accent); }
+.gr-diff { color: #d97706; font-weight: 600; font-size: 12.5px; }
+.gr-sub { color: var(--muted); }
+.gr-chart { width: 100%; height: auto; display: block; }
+.gr-chart .ax { stroke: var(--border); stroke-width: 1; }
+.gr-chart .tx { fill: var(--muted); font-size: 9px; font-family: inherit; }
+.gr-chart .meas { fill: none; stroke-width: 2; }
+.gr-chart .fitc { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .8; }
+.gr-table { border-collapse: collapse; font-size: 12px; margin-top: 10px; display: block; overflow-x: auto; }
+.gr-table th, .gr-table td { padding: 4px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.gr-table td:first-child, .gr-table th:first-child { text-align: left; color: var(--muted); }
+.gr-note { color: var(--muted); font-size: 12.5px; margin-top: 8px; line-height: 1.5; }
+.gr-case { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.gr-sel { max-width: 260px; padding: 3px 6px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; font: inherit; }

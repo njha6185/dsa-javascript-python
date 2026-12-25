@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="visualizer.css">
 <script src="setups.js"></script>
 <script src="visualizer.js"></script>
+<script src="growth.js"></script>
 <link rel="stylesheet" id="hl-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
@@ -536,7 +537,7 @@ async function question(path, params) {
     const pats = patternsOf(path), alts = approaches(q);
     $('#qbody').innerHTML = (problem ? `<div class="section-label">Problem</div><div class="problem">${esc(problem)}</div>` : '') +
       `<div id="spoilers">` +
-      (cx ? `<div class="section-label">Complexity <span class="sub">(of this code)</span></div>${cxHTML(cx)}` : '') +
+      `<div class="section-label">Complexity <span class="sub">(of this code)</span></div>${cx ? cxHTML(cx) : '<div class="cx-note">No complexity line in this file yet.</div>'}<div id="growth"></div>` +
       (pats.length ? `<div class="section-label">Pattern</div><div class="chips">${pats.map((p) => `<a class="chip" href="${patternHash(p)}">${esc(p.name)}</a>`).join('')}</div>` : '') +
       (alts.length ? `<div class="section-label">Other approaches</div>${alts.map((a) => `<div class="alt-row"><div><a href="${hashFor(a.path)}"><b>${esc(a.title)}</b></a>${cxHTML(cxOf(a), true)}</div><a class="btn" href="#/compare/${enc(path)}?with=${encodeURIComponent(a.path)}">⇆ Compare side by side</a></div>`).join('')}` : '') +
       `<div class="section-label">Solution</div><div class="codebox"><pre><code class="language-${isPy ? 'python' : 'javascript'}">${esc(code)}</code></pre></div></div>` +
@@ -839,7 +840,31 @@ function detectFunctions(code, isPy) {
     for (const m of code.matchAll(/^\s*def\s+([A-Za-z_]\w*)\s*\(/gm)) if (!m[1].startsWith('__')) add(m[1]);
   } else {
     const body = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-    for (const m of body.matchAll(/(?:^|[;\s])function\s+([A-Za-z_$][\w$]*)\s*\(|(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/g)) add(m[1] || m[2]);
+    const defs = [];
+    for (const m of body.matchAll(/(?:^|[;\s])function\s+([A-Za-z_$][\w$]*)\s*\(|(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/g)) {
+      const name = m[1] || m[2];
+      add(name);
+      // the function's body: from its first "{" to the matching "}"
+      const open = body.indexOf('{', m.index);
+      let end = -1;
+      if (open >= 0) { let d = 0, q = null; for (let i = open; i < body.length; i++) { const c = body[i]; if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; } if (c === '"' || c === "'" || c === '`') q = c; else if (c === '{') d++; else if (c === '}' && --d === 0) { end = i; break; } } }
+      defs.push({ name, start: m.index, end: end < 0 ? body.length : end });
+    }
+    // The main function is the one no other function calls (helpers are called by it): merge() vs mergeSort()
+    const lower = names.filter((n) => /^[a-z_$]/.test(n));
+    const calledByOthers = (n) => defs.some((d) => d.name !== n && new RegExp('(^|[^\\w$.])' + n.replace(/\$/g, '\\$') + '\\s*\\(').test(body.slice(d.start, d.end + 1)));
+    const roots = lower.filter((n) => !calledByOthers(n));
+    // among several, prefer one the file calls at the top level, e.g. console.log(fib(9))
+    let top = body; defs.slice().sort((x, y) => y.start - x.start).forEach((d) => { top = top.slice(0, d.start) + top.slice(d.end + 1); });
+    const called = roots.filter((n) => new RegExp('(^|[^\\w$.])' + n.replace(/\$/g, '\\$') + '\\s*\\(').test(top));
+    // strongest signal: the example's argument names ("Input: arr = [...], n = 6") match the parameters
+    const inLine = (code.match(/^\s*\/\/\s*Input\s*:\s*(.+)$/m) || [])[1] || '';
+    const inNames = [...inLine.matchAll(/(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g)].map((m) => m[1]);
+    const paramsOf = (n) => { const d = defs.find((x) => x.name === n); const m = d && body.slice(d.start).match(/\(([^)]*)\)/); return m ? m[1].split(',').map((x) => x.trim().replace(/\s*=.*$/, '')).filter(Boolean) : []; };
+    const score = (n) => { const ps = paramsOf(n); return inNames.length && ps.length === inNames.length && inNames.every((x) => ps.includes(x)) ? 2 : 0; };
+    const best = lower.length > 1 && inNames.length ? lower.filter((n) => score(n) === 2) : [];
+    const pick = best.length === 1 ? best[0] : (lower.length > 1 ? (best.length ? best.find((n) => roots.includes(n)) : null) || called[0] || roots[0] : null);
+    return { all: names, preferred: pick || lower[0] || names[0] || '' };
   }
   const lower = names.filter((n) => /^[a-z_$]/.test(n));
   return { all: names, preferred: lower[0] || names[0] || '' };
@@ -1170,6 +1195,21 @@ function mountRunner(src, isPy, problem, path, params) {
   } else {
     $('#viz-btn').remove();
     wrap.querySelector('.tab[data-tab="viz"]').remove();
+  }
+
+  // ----- measure growth (growth.js) -----
+  if (window.Growth && window.Visualizer && $('#growth')) {
+    const isDesignArgs = (a) => a.length === 2 && Array.isArray(a[0]) && a[0].length > 0 && a[0].every((x) => typeof x === 'string') && Array.isArray(a[1]) && a[1].every(Array.isArray);
+    Growth.mount($('#growth'), {
+      cases: () => tests.map((t, i) => 'test case ' + (i + 1) + ': ' + (t.input.length > 40 ? t.input.slice(0, 40) + '…' : t.input)),
+      get: (pick) => {
+        let args = null, caseNo = 0;
+        const order = tests.map((t, i) => i).sort((a, b) => (a === pick ? -1 : b === pick ? 1 : a - b));
+        for (const i of order) { try { const a = parseArgs(tests[i].input); if (a.length) { args = a; caseNo = i + 1; break; } } catch (e) {} }
+        const st = findSetup(cm.getValue(), isPy);
+        return { code: cm.getValue(), isPy, fn: $('#fn-select').value, linked: $('#opt-linked').checked, setup: st ? { fn: st.fn, run: st.run.toString() } : null, args, caseNo, design: !!(args && isDesignArgs(args)), cx: cxOf(byPath[path]) };
+      },
+    });
   }
 
   // ----- practice mode -----

@@ -2,7 +2,7 @@
 
 My Data Structures & Algorithms practice: problems I have solved (mostly LeetCode-style), organised by topic, in **JavaScript** and **Python**. I keep adding new questions as I work through them.
 
-**🌐 Browse the solutions online: [njha6185.github.io/dsa-javascript-python](https://njha6185.github.io/dsa-javascript-python/)**. The site has search, problem statements, highlighted code, an editor where you can run the code and see the output in a console, test cases where you can check your own inputs against expected outputs, and a step-by-step visualizer that shows how the code runs, line by line, with plain-English explanations, a side-by-side view and a debugger (breakpoints, step over / into / out, watch expressions). Each question shows the time and space complexity of its code, questions with several approaches can be compared side by side, practice mode hides the solution so you can write it yourself, and pattern pages group questions by technique.
+**🌐 Browse the solutions online: [njha6185.github.io/dsa-javascript-python](https://njha6185.github.io/dsa-javascript-python/)**. The site has search, problem statements, highlighted code, an editor where you can run the code and see the output in a console, test cases where you can check your own inputs against expected outputs, and a step-by-step visualizer that shows how the code runs, line by line, with plain-English explanations, a side-by-side view and a debugger (breakpoints, step over / into / out, watch expressions). Each question shows the time and space complexity of its code, questions with several approaches can be compared side by side, practice mode hides the solution so you can write it yourself, and pattern pages group questions by technique. "Measure growth" runs the code on bigger and bigger inputs and estimates the complexity from the real runs, to compare with the stated one.
 
 ## Repository structure
 
@@ -20,7 +20,7 @@ My Data Structures & Algorithms practice: problems I have solved (mostly LeetCod
 │   └── 9_Two_Pointers_And_Sliding_Window/
 ├── Python/
 │   └── 1_Warm_Up/
-├── docs/                      # GitHub Pages site: index.html, visualizer.js/.css, setups.js, generated questions.json
+├── docs/                      # GitHub Pages site: index.html, visualizer.js/.css, growth.js, setups.js, generated questions.json
 ├── scripts/update-readme.js   # regenerates the README index and docs/questions.json
 ├── GUIDE.md                   # learning roadmap and progress log
 └── CONTRIBUTING.md            # conventions for adding a question

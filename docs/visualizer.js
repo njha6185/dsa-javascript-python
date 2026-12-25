@@ -156,6 +156,31 @@
 
     // ---- recording ----
     let steps = [], logs = [], stack = [], ids = new WeakMap(), nextId = 1, nodes = {}, recording = true;
+    // count-only mode ("Measure growth"): no snapshots, just how many steps ran, the deepest call stack,
+    // and (sampled) how much extra memory the variables hold
+    let countOnly = false, count = 0, maxDepth = 0, peak = 0, inputObjs = new Set(), inputStrs = new Set();
+    const COUNT_CAP = 4000000;
+    const sizeOf = (v, d) => {
+      if (v == null || d > 2) return 0;
+      if (typeof v === 'string') return inputStrs.has(v) ? 0 : v.length;
+      if (typeof v !== 'object' || inputObjs.has(v)) return 0;
+      if (Array.isArray(v)) { let n = v.length; if (d < 2) for (let i = 0; i < v.length && i < 64; i++) if (v[i] && typeof v[i] === 'object') n += sizeOf(v[i], d + 1) * (v.length / Math.min(v.length, 64)); return n; }
+      if (v instanceof Map || v instanceof Set) return v.size;
+      if ('val' in v && 'next' in v) { // count the new nodes reachable from here (not the input's own nodes)
+        let c = 0, cur = v; const seen = new Set();
+        while (cur && typeof cur === 'object' && 'next' in cur && !seen.has(cur) && c < 200000) { seen.add(cur); if (!inputObjs.has(cur)) c++; cur = cur.next; }
+        return c;
+      }
+      return Object.keys(v).length;
+    };
+    const tick = (snap) => {
+      if (++count > COUNT_CAP) throw LIMIT;
+      if ((count & 31) === 0 && snap) {
+        const o = snap(); let t = 0, nodeMax = 0;
+        for (const k in o) { if (k === 'this') continue; const v = o[k]; const sz = sizeOf(v, 0); if (v && typeof v === 'object' && 'next' in v && 'val' in v) nodeMax = Math.max(nodeMax, sz); else t += sz; }
+        t += nodeMax; if (t > peak) peak = t;
+      }
+    };
     const oid = (o) => { if (!ids.has(o)) ids.set(o, nextId++); return ids.get(o); };
     const isNode = (v) => v && typeof v === 'object' && !Array.isArray(v) && 'val' in v && 'next' in v;
     function ser(v, d) {
@@ -204,18 +229,19 @@
         return s && s.length > 40 ? s.slice(0, 40) + '…' : String(s);
       } catch (e) { return String(v); }
     }
-    self.__t = (line, kind, snap) => { if (recording) record(line, snap(), { kind }); };
-    self.__cond = (line, kind, text, snap, v) => { if (recording) record(line, snap(), { kind, cond: { text, value: !!v } }); return v; };
+    self.__t = (line, kind, snap) => { if (!recording) return; if (countOnly) return tick(snap); record(line, snap(), { kind }); };
+    self.__cond = (line, kind, text, snap, v) => { if (!recording) return v; if (countOnly) { tick(snap); return v; } record(line, snap(), { kind, cond: { text, value: !!v } }); return v; };
     self.__enter = (name, line, args) => {
+      if (countOnly) { stack.push(null); if (recording) { if (stack.length > maxDepth) maxDepth = stack.length; tick(null); } return; }
       if (!recording) { stack.push(null); return; }
       stack.push({ name, argText: Object.keys(args).map((k) => k + ' = ' + short(args[k])).join(', ') });
       record(line, args, { call: name, kind: 'call' });
     };
     self.__exit = () => { stack.pop(); };
-    self.__ret = (line, snap, v) => { if (recording) record(line, snap(), { retRaw: v }); return v; };
+    self.__ret = (line, snap, v) => { if (!recording) return v; if (countOnly) { tick(snap); return v; } record(line, snap(), { retRaw: v }); return v; };
 
     const fmt = (a) => { try { return typeof a === 'string' ? a : J(a) ?? String(a); } catch (e) { return String(a); } };
-    console.log = console.info = console.warn = console.error = console.debug = (...a) => { if (recording) logs.push({ step: steps.length, text: a.map(fmt).join(' ') + '\n' }); };
+    console.log = console.info = console.warn = console.error = console.debug = (...a) => { if (countOnly) return; if (recording) logs.push({ step: steps.length, text: a.map(fmt).join(' ') + '\n' }); };
 
     function LN(val, next) { this.val = val === undefined ? 0 : val; this.next = next === undefined ? null : next; }
     const toList = (arr) => { let h = null; const C = self.ListNode || LN; for (let i = arr.length - 1; i >= 0; i--) h = new C(arr[i], h); return h; };
@@ -246,15 +272,25 @@
         if (typeof fn !== 'function') throw new Error('Function "' + fnName + '" was not found in the code.');
         if (payload.setup) {
           const run = (0, eval)('(' + payload.setup.run + ')');
+          // lists the setup builds are part of the input (not extra space)
+          const toListIn = (arr) => { const h = toList(arr); let c = h, k = 0; while (c && !inputObjs.has(c) && k++ < 1e6) { inputObjs.add(c); c = c.next; } return h; };
           recording = true;
-          r = run(fn, raw, { toList });
+          r = run(fn, raw, { toList: countOnly ? toListIn : toList });
         } else {
           const args = raw.map((a) => payload.linked && Array.isArray(a) && a.every((x) => typeof x !== 'object') ? toList(a) : a);
+          args.forEach((a) => {
+            if (typeof a === 'string') inputStrs.add(a);
+            else if (a && typeof a === 'object') {
+              inputObjs.add(a);
+              if (Array.isArray(a)) a.forEach((x) => { if (x && typeof x === 'object') inputObjs.add(x); });
+              if ('next' in a) { let c = a.next, k = 0; while (c && typeof c === 'object' && !inputObjs.has(c) && k++ < 1e6) { inputObjs.add(c); c = c.next; } }
+            }
+          });
           recording = true;
           r = fn(...args);
         }
       }
-      record(null, {}, { final: true, retRaw: r });
+      if (!countOnly) record(null, {}, { final: true, retRaw: r });
     };
 
     onmessage = (e) => {
@@ -262,6 +298,7 @@
       let inst, error = null, truncated = false;
       try { inst = instrument(code); }
       catch (err) { postMessage({ kind: 'trace', steps: [], logs: [], error: 'Could not parse the code: ' + err.message }); return; }
+      countOnly = !!(input && input.countOnly);
       try {
         if (input) recording = false;
         if (input && (input.linked || input.setup) && typeof ListNode === 'undefined') self.ListNode = LN;
@@ -271,6 +308,7 @@
         if (err === LIMIT) truncated = true;
         else error = err && err.name ? err.name + ': ' + err.message : String(err);
       }
+      if (countOnly) { postMessage({ kind: 'trace', steps: [], logs: [], count, maxDepth, peak, error, truncated }); return; }
       postMessage({ kind: 'trace', steps, logs, error, truncated, exec: instrument.exec || [] });
     };
   }
@@ -280,6 +318,72 @@
   // ---------------------------------------------------------------------------
   const PY_TRACE = [
     'import sys, json',
+    'def __viz_count(code, payload):',
+    '    p = json.loads(payload)',
+    '    st = {"n": 0, "depth": 0, "max": 0, "peak": 0}',
+    '    CAP = 400000',
+    '    ns = {"__name__": "__main__"}',
+    '    inputs = set()',
+    '    def size(v):',
+    '        if isinstance(v, str):',
+    '            return 0 if id(v) in inputs else len(v)',
+    '        if isinstance(v, (list, tuple, dict, set)) and id(v) not in inputs:',
+    '            return len(v)',
+    '        return 0',
+    '    class Cap(Exception):',
+    '        pass',
+    '    def tr(frame, event, arg):',
+    '        if frame.f_code.co_filename != "<user>":',
+    '            return None',
+    '        st["n"] += 1',
+    '        if st["n"] > CAP:',
+    '            raise Cap()',
+    '        if event == "call":',
+    '            st["depth"] += 1',
+    '            st["max"] = max(st["max"], st["depth"])',
+    '        elif event == "return":',
+    '            st["depth"] -= 1',
+    '        if st["n"] % 32 == 0:',
+    '            t = sum(size(x) for x in frame.f_locals.values())',
+    '            st["peak"] = max(st["peak"], t)',
+    '        return tr',
+    '    error, truncated = None, False',
+    '    old = sys.stdout',
+    '    sys.stdout = None',
+    '    try:',
+    '        exec(compile(code, "<user>", "exec"), ns)',
+    '        name = p["fn"]',
+    '        fn = ns.get(name)',
+    '        if fn is None and "Solution" in ns and hasattr(ns["Solution"], name):',
+    '            fn = getattr(ns["Solution"](), name)',
+    '        if fn is None:',
+    '            raise NameError("Function \'" + name + "\' was not found in the code.")',
+    '        args = json.loads(json.dumps(p["args"]))',
+    '        if p.get("linked"):',
+    '            LN = ns.get("ListNode")',
+    '            if LN is None:',
+    '                class LN:',
+    '                    def __init__(self, val=0, next=None):',
+    '                        self.val = val',
+    '                        self.next = next',
+    '            def to_list(a):',
+    '                h = None',
+    '                for x in reversed(a):',
+    '                    h = LN(x, h)',
+    '                return h',
+    '            args = [to_list(a) if isinstance(a, list) and all(not isinstance(x, (list, dict)) for x in a) else a for a in args]',
+    '        for a in args:',
+    '            inputs.add(id(a))',
+    '        sys.settrace(tr)',
+    '        fn(*args)',
+    '    except Cap:',
+    '        truncated = True',
+    '    except Exception as e:',
+    '        error = type(e).__name__ + ": " + str(e)',
+    '    finally:',
+    '        sys.settrace(None)',
+    '        sys.stdout = old',
+    '    return json.dumps({"steps": [], "logs": [], "count": st["n"], "maxDepth": st["max"], "peak": st["peak"], "error": error, "truncated": truncated})',
     'def __viz_run(code, payload, MAX):',
     '    p = json.loads(payload)',
     '    steps, logs, stack, ids = [], [], [], {}',
@@ -446,7 +550,7 @@
       const py = await ready;
       const { code, input } = e.data;
       try {
-        const res = JSON.parse(py.globals.get('__viz_run')(code, JSON.stringify(input || {}), MAX_STEPS));
+        const res = JSON.parse(input && input.countOnly ? py.globals.get('__viz_count')(code, JSON.stringify(input)) : py.globals.get('__viz_run')(code, JSON.stringify(input || {}), MAX_STEPS));
         postMessage({ kind: 'trace', ...res });
       } catch (err) {
         postMessage({ kind: 'trace', steps: [], logs: [], error: String(err.message || err) });
