@@ -148,17 +148,9 @@
 .vz-raw summary { cursor: pointer; color: var(--muted); }
 .vz-raw pre { max-height: 240px; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; }
 
-/* ---- side-by-side (split) layout, set up by index.html ---- */
-.split-wrap { display: block; }
-.runner.split .split-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.runner.split .split-side { border-left: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; height: calc(100vh - 128px); }
-.runner.split .split-side .vz-root { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.runner.split .split-side .vz-body { flex: 1; max-height: none; min-height: 0; }
-.runner.split .split-side .vz-bar { gap: 6px 8px; }
-.runner.split .CodeMirror { height: calc(100vh - 128px); }
-.split-side:empty { display: none !important; }
+/* debugger controls are shown only with "Debug tools" on */
+.vz-root:not(.dbg-on) .vz-dbg, .vz-root:not(.dbg-on) .vz-debug { display: none; }
 .vz-moved { color: var(--muted); font-size: 13px; padding: 14px; }
-@media (max-width: 900px) { .runner.split .split-wrap { display: block; } .runner.split .split-side { height: auto; border-left: 0; } .runner.split .CodeMirror { height: 380px; } }
 
 /* ---- debugger: breakpoints, watches, hover values ---- */
 .CodeMirror .vz-bp-gutter { width: 16px; cursor: pointer; }
@@ -174,7 +166,7 @@
 .vz-bpchip code { color: var(--muted); font-size: 11.5px; }
 .vz-wform { display: flex; gap: 6px; }
 .vz-winput { flex: 1; min-width: 0; padding: 5px 9px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px; font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
-.vz-winput:focus { outline: none; border-color: var(--accent); }
+.vz-winput:focus { border-color: var(--accent); }
 .vz-wlist:empty { display: none; }
 .vz-wlist { display: grid; gap: 4px; }
 .vz-wrow { display: flex; align-items: baseline; gap: 8px; padding: 4px 8px; background: var(--panel-2); border-radius: 6px; }

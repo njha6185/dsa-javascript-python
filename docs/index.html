@@ -21,16 +21,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
 <style>
-  :root {
-    --bg: #0d1117; --panel: #161b22; --panel-2: #1c2230; --border: #30363d;
-    --text: #e6edf3; --muted: #8b949e; --accent: #4f9cf9; --accent-soft: rgba(79,156,249,.14);
-    --ok: #3fb950; --code-bg: #0d1117; --shadow: 0 1px 3px rgba(0,0,0,.4);
-  }
-  [data-theme="light"] {
-    --bg: #f6f8fa; --panel: #ffffff; --panel-2: #f3f5f8; --border: #d0d7de;
-    --text: #1f2328; --muted: #59636e; --accent: #0969da; --accent-soft: rgba(9,105,218,.10);
-    --ok: #1a7f37; --code-bg: #f6f8fa; --shadow: 0 1px 3px rgba(31,35,40,.12);
-  }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body { font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); }
@@ -135,6 +125,8 @@
   .tests-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
   .tests-bar select { margin-left: 6px; padding: 3px 6px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; font: inherit; }
   .tests-help { padding: 8px 14px; color: var(--muted); font-size: 12.5px; border-bottom: 1px solid var(--border); }
+  details.tests-help > summary { cursor: pointer; color: var(--text); font-weight: 600; }
+  details.tests-help[open] > summary { margin-bottom: 6px; }
   .tests-help code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
   #tests { max-height: 560px; overflow-y: auto; padding: 10px 14px; background: var(--code-bg); }
   .test { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: var(--panel); }
@@ -273,7 +265,7 @@
   .alt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); margin-bottom: 8px; }
   .alt-row .cx.sm { margin-top: 6px; }
   .spoiler-note { display: none; padding: 12px 16px; margin-top: 18px; border-radius: var(--radius); border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); color: var(--muted); font-size: 13.5px; }
-  body.practicing:not(.revealed) #spoilers { display: none; }
+  body.practicing:not(.revealed) .ws-tab.spoiler, body.practicing:not(.revealed) .ws-panel.spoiler { display: none !important; }
   body.practicing:not(.revealed) .spoiler-note { display: block; }
   .practice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; background: color-mix(in srgb, var(--accent) 12%, transparent); border-bottom: 1px solid var(--border); }
   .btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
@@ -303,6 +295,117 @@
   main > * { animation: rise .35s ease both; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* ===== Workspace redesign: calmer surfaces, solid primary, accessible focus ===== */
+  :root { --primary: #4f46e5; --primary-h: #4338ca; --danger: #dc2626; }
+  [data-theme="light"] { --primary: #4f46e5; --primary-h: #4338ca; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn:focus-visible, .tab:focus-visible, .ws-tab:focus-visible { outline-offset: 1px; }
+  .btn:hover { transform: none; box-shadow: none; }
+  .btn.primary, .btn.primary.alt, .btn.primary.viz { background: var(--primary); color: #fff; border: 1px solid var(--primary); box-shadow: none; font-weight: 600; }
+  .btn.primary:hover { background: var(--primary-h); border-color: var(--primary-h); filter: none; box-shadow: none; }
+  .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+  .btn.ghost:hover { color: var(--text); background: var(--panel-2); border-color: var(--border); }
+  .btn.ghost.active { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .btn.icon { padding: 6px 9px; min-width: 32px; justify-content: center; font-size: 15px; line-height: 1; }
+  .lang-tabs button.active { background: var(--primary); box-shadow: none; }
+  .lang-pill { font-size: 12px; color: var(--muted); padding: 2px 8px; border: 1px solid var(--border); border-radius: 99px; }
+  .muted { color: var(--muted); }
+  [hidden] { display: none !important; }
+  body.dragging, body.dragging * { cursor: inherit !important; user-select: none !important; }
+
+  /* question header */
+  .qtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .qtitle { min-width: 0; }
+  .qtop h1 { font-size: 24px; font-weight: 700; letter-spacing: -.015em; margin: 0; line-height: 1.25; }
+  .qtop .crumbs { margin-bottom: 2px; }
+  .qnav { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  details.menu { position: relative; }
+  details.menu > summary { list-style: none; } details.menu > summary::-webkit-details-marker { display: none; }
+  .menu-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 230px; padding: 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-solid); box-shadow: var(--shadow); display: grid; }
+  .menu-pop > button, .menu-pop > a { display: block; text-align: left; padding: 7px 10px; border: 0; border-radius: 7px; background: none; color: var(--text); font: inherit; font-size: 13.5px; cursor: pointer; }
+  .menu-pop > button:hover, .menu-pop > a:hover { background: var(--panel-2); text-decoration: none; }
+  .menu-file { padding: 6px 10px 4px; margin-top: 4px; border-top: 1px solid var(--border); color: var(--muted); font: 11.5px "JetBrains Mono", ui-monospace, monospace; word-break: break-all; }
+
+  /* two panes */
+  .ws { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .ws-left, .ws-right { min-width: 0; }
+  .ws-left { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-solid); display: flex; flex-direction: column; overflow: hidden; }
+  .ws-tabs { display: flex; gap: 2px; padding: 0 8px; border-bottom: 1px solid var(--border); background: var(--panel-2); overflow-x: auto; flex-shrink: 0; }
+  .ws-tab { padding: 10px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .ws-tab:hover { color: var(--text); }
+  .ws-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .ws-panels { flex: 1; min-height: 0; overflow: auto; }
+  .ws-panel { padding: 18px 20px 24px; }
+  .ws-panel.vz-dock { padding: 0; }
+  .ws-panel .codebox { box-shadow: none; }
+  .ws-gutter { display: none; }
+
+  /* problem statement */
+  .pb { font-size: 14.5px; line-height: 1.65; }
+  .pb p { margin: 0 0 12px; }
+  .pb code, .callout code { font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); }
+  .pb ul { margin: 0 0 12px; padding-left: 20px; }
+  .pb-h { font-size: 13px; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+  .pb-h:first-child { margin-top: 0; }
+  .ex { border: 1px solid var(--border); border-radius: 10px; margin: 14px 0; overflow: hidden; background: var(--panel-2); }
+  .ex-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 12px; font-weight: 700; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .ex-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 12px; align-items: baseline; }
+  .ex-row + .ex-row { border-top: 1px dashed var(--border); }
+  .ex-row > span { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .ex-row pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 13px; background: none; }
+  .ex-row.why p { margin: 0; font-size: 13.5px; color: var(--muted); white-space: pre-line; }
+  ul.cons { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+  ul.cons li code { display: inline-block; }
+  ul.cons sup { font-size: .75em; }
+  .callout { margin: 14px 0; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font-size: 14px; }
+  pre.art { margin: 0 0 12px; font-size: 13px; line-height: 1.3; }
+  .spoiler-note { margin-top: 14px; }
+  .ws-panel .pager { margin-top: 28px; }
+
+  /* runner */
+  .runner { display: flex; flex-direction: column; }
+  .runbar { gap: 6px; padding: 8px 10px; background: var(--panel-2); }
+  .tab.active { background: none; box-shadow: none; border-bottom: 2px solid var(--accent); border-radius: 0; }
+  .tab { border-radius: 0; white-space: nowrap; }
+  .rbottom { display: flex; flex-direction: column; min-height: 0; }
+  .vz-moved { padding: 18px; color: var(--muted); font-size: 13.5px; }
+
+  /* desktop: a fixed-height workspace where each pane scrolls on its own */
+  @media (min-width: 1100px) {
+    main.q-mode { display: flex; flex-direction: column; overflow: hidden; padding: 16px 20px 16px; }
+    main.q-mode > * { animation: none; }
+    main.q-mode .ws { flex: 1; min-height: 0; grid-template-columns: var(--ws-left, 44%) 8px minmax(0, 1fr); gap: 0; }
+    .ws-gutter { display: block; position: relative; cursor: col-resize; touch-action: none; }
+    .ws-gutter::after { content: ""; position: absolute; inset: 0 3px; border-radius: 2px; transition: background .15s; }
+    .ws-gutter:hover::after, .ws-gutter:focus-visible::after, body.dragging .ws-gutter::after { background: var(--accent); }
+    .ws-gutter.h { cursor: row-resize; height: 8px; flex-shrink: 0; }
+    .ws-gutter.h::after { inset: 3px 0; }
+    main.q-mode .ws-right { display: flex; flex-direction: column; min-height: 0; }
+    main.q-mode .runner-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    main.q-mode .runner { flex: 1; min-height: 0; }
+    main.q-mode .split-wrap { flex: 1; min-height: 120px; display: flex; flex-direction: column; }
+    main.q-mode #editor { flex: 1; min-height: 0; }
+    main.q-mode .runner .CodeMirror { height: 100%; }
+    main.q-mode .rbottom { height: var(--rb, 38%); flex-shrink: 0; }
+    main.q-mode .rbottom .tabs { border-top: 1px solid var(--border); flex-shrink: 0; }
+    main.q-mode .rbottom .pane:not(.hidden) { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+    main.q-mode .rbottom .console { max-height: none; flex: 1; }
+    main.q-mode #tests { max-height: none; flex: 1; }
+    main.q-mode .runner > .practice-bar { flex-shrink: 0; }
+  }
+  @media (max-width: 1099px) {
+    .ws-left { max-height: none; }
+    .ws-tab[data-lt="visualize"] { display: none; }
+    .qtop { flex-wrap: wrap; align-items: flex-start; }
+  }
+  @media (max-width: 820px) {
+    .qtop h1 { font-size: 21px; }
+    .ws-panel { padding: 14px 14px 18px; }
+    .ex-row { grid-template-columns: 1fr; gap: 2px; }
+    .runbar .lang-pill { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -512,43 +615,180 @@ function splitProblem(src, isPy) {
   return text.length > 20 ? { problem: text, code: lines.slice(i).join('\n').replace(/^\n+/, '') } : { problem: '', code: src };
 }
 
+// ---------- problem statement -> structured HTML (examples as cards, constraints as a list) ----------
+function formatProblem(text, isPy) {
+  const lines = text.split('\n').map((l) => l.replace(/\s+$/, ''));
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const supify = (s) => s
+    .replace(/(\d+)\s*\^\s*(-?\d+)/g, '$1<sup>$2</sup>')
+    // LeetCode text copied without its superscripts: 10^4 shows as "104", 2^31 as "231"
+    .replace(/\b10([4-9])\b/g, '10<sup>$1</sup>').replace(/\b2(31|32|63|64)\b/g, '2<sup>$1</sup>');
+  const isHead = (l) => /^Example\s*\d*\s*(\([^)]*\))?\s*:?\s*$/i.test(l) || /^Constraints\s*:?\s*$/i.test(l) || /^(Follow[- ]?up|Note)\b/i.test(l);
+  const isKey = (l) => /^(Input|Output|Explanation)\b\s*:?/i.test(l);
+  let html = '', para = [], exN = 0, i = 0;
+  const flush = () => { if (para.length) { html += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } };
+  const example = (title) => {
+    const rows = [];
+    let sawBlank = false;
+    for (; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (!l) { sawBlank = true; continue; }
+      if (isHead(l)) break;
+      if (sawBlank && !isKey(l) && rows.some((r) => r[0] === 'Output')) break;
+      sawBlank = false;
+      const m = l.match(/^(Input|Output|Explanation)\b\s*:?\s*(.*)$/i);
+      if (m) rows.push([m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), m[2]]);
+      else if (rows.length) rows[rows.length - 1][1] += (rows[rows.length - 1][1] ? '\n' : '') + l;
+      else para.push(l);
+    }
+    if (!rows.length) return;
+    exN++;
+    const inp = (rows.find((r) => r[0] === 'Input') || [])[1];
+    html += `<div class="ex"><div class="ex-h"><span>${esc(title || 'Example ' + exN)}</span>${inp ? `<button class="btn small ghost ex-try" data-input="${esc(inp)}" title="Run the visualizer on this example">◉ Visualize this example</button>` : ''}</div>` +
+      rows.map(([k, v]) => k === 'Explanation' ? `<div class="ex-row why"><span>${k}</span><p>${inline(v)}</p></div>` : `<div class="ex-row"><span>${k}</span><pre>${esc(v)}</pre></div>`).join('') + '</div>';
+  };
+  while (i < lines.length) {
+    const l = lines[i].trim();
+    if (!l) { flush(); i++; continue; }
+    let m;
+    if ((m = l.match(/^(Example\s*\d*)\s*(\([^)]*\))?\s*:?\s*$/i))) { flush(); i++; example((m[1] + (m[2] ? ' ' + m[2] : '')).trim()); continue; }
+    if (isKey(l) && /^Input\b/i.test(l)) { flush(); example(''); continue; }
+    if (/^Constraints\s*:?\s*$/i.test(l)) {
+      flush(); i++;
+      const items = [];
+      for (; i < lines.length; i++) { const c = lines[i].trim(); if (!c) { if (items.length && i + 1 < lines.length && isHead(lines[i + 1].trim())) break; continue; } if (isHead(c)) break; items.push(c); }
+      html += `<div class="pb-h">Constraints</div><ul class="cons">${items.map((c) => `<li><code>${supify(esc(c))}</code></li>`).join('')}</ul>`;
+      continue;
+    }
+    if ((m = l.match(/^(Follow[- ]?up|Note)\b\s*:?\s*(.*)$/i))) { flush(); html += `<div class="callout"><b>${esc(m[1].replace(/-/, ' ').replace(/^./, (c) => c.toUpperCase()))}:</b> ${inline(m[2])}</div>`; i++; continue; }
+    if (/^[-•*]\s+/.test(l)) {
+      flush(); const items = [];
+      while (i < lines.length && /^[-•*]\s+/.test(lines[i].trim())) items.push(lines[i++].trim().replace(/^[-•*]\s+/, ''));
+      html += '<ul>' + items.map((x) => '<li>' + inline(x) + '</li>').join('') + '</ul>';
+      continue;
+    }
+    // a short line made of symbols (star patterns, ASCII drawings): keep it monospace
+    if (/^[*#\s|/\\_.-]+$/.test(l) && /[*#]/.test(l)) { flush(); const art = []; while (i < lines.length && lines[i].trim() && /^[*#\s|/\\_.-]+$/.test(lines[i].trim())) art.push(lines[i++]); html += '<pre class="art">' + esc(art.join('\n')) + '</pre>'; continue; }
+    para.push(l); i++;
+  }
+  flush();
+  return html;
+}
+
 async function question(path, params) {
   params = params || new URLSearchParams();
   const q = byPath[path];
   if (!q) { $('#main').innerHTML = '<div class="error">Question not found.</div>'; return; }
   if (currentLang !== q.lang) { currentLang = q.lang; renderTabs(); }
   renderNav();
+  document.title = q.title + ' · DSA in JavaScript & Python';
+  $('#main').classList.add('q-mode');
   const idx = flat.indexOf(q), prev = flat[idx - 1], next = flat[idx + 1];
-  $('#main').innerHTML = `<div class="crumbs"><a href="#/">Home</a> / ${esc(q.langLabel)} / ${esc(q.topic)}</div>
-    <div class="qhead"><div><h1>${esc(q.title)}</h1><div class="file">${esc(path)}</div></div>
-    <div class="actions"><button class="btn" id="copy">⧉ Copy code</button><a class="btn" href="${BLOB + enc(path)}" target="_blank" rel="noopener">↗ Open on GitHub</a><a class="btn" href="${RAW + enc(path)}" target="_blank" rel="noopener">Raw</a></div></div>
-    <div id="qbody"><div class="loading">Loading code…</div></div>
-    <div class="pager">${prev ? `<a href="${hashFor(prev.path)}"><span class="dir">← Previous</span>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="next" href="${hashFor(next.path)}"><span class="dir">Next →</span>${esc(next.title)}</a>` : ''}</div>`;
+  const alts = approaches(q);
+  const tab = (id, label, spoiler, hidden) => `<button class="ws-tab${spoiler ? ' spoiler' : ''}" role="tab" id="lt-${id}" data-lt="${id}" aria-selected="false" aria-controls="lp-${id}" tabindex="-1"${hidden ? ' hidden' : ''}>${label}</button>`;
+  $('#main').innerHTML = `
+    <div class="qtop">
+      <div class="qtitle">
+        <div class="crumbs"><a href="#/">Home</a> / ${esc(q.langLabel)} / ${esc(q.topic)}</div>
+        <h1>${esc(q.title)}</h1>
+      </div>
+      <div class="qnav">
+        ${prev ? `<a class="btn icon" href="${hashFor(prev.path)}" title="Previous: ${esc(prev.title)}" aria-label="Previous question: ${esc(prev.title)}">‹</a>` : ''}
+        ${next ? `<a class="btn icon" href="${hashFor(next.path)}" title="Next: ${esc(next.title)}" aria-label="Next question: ${esc(next.title)}">›</a>` : ''}
+        <details class="menu"><summary class="btn icon" aria-label="More actions" title="More actions">⋯</summary>
+          <div class="menu-pop" role="menu">
+            <button role="menuitem" id="copy">⧉ Copy code</button>
+            <a role="menuitem" href="${BLOB + enc(path)}" target="_blank" rel="noopener">↗ Open on GitHub</a>
+            <a role="menuitem" href="${RAW + enc(path)}" target="_blank" rel="noopener">⎘ View raw file</a>
+            <div class="menu-file">${esc(path)}</div>
+          </div></details>
+      </div>
+    </div>
+    <div class="ws" id="ws">
+      <section class="ws-left" aria-label="Problem and solution">
+        <div class="ws-tabs" role="tablist" aria-label="Question sections">
+          ${tab('problem', 'Problem')}${tab('solution', 'Solution', true)}${tab('complexity', 'Complexity', true)}${alts.length ? tab('approaches', 'Approaches', true) : ''}${tab('visualize', '◉ Visualizer', false, true)}
+        </div>
+        <div class="ws-panels">
+          <div class="ws-panel" role="tabpanel" id="lp-problem" data-lp="problem" aria-labelledby="lt-problem"><div class="loading">Loading…</div></div>
+          <div class="ws-panel spoiler" role="tabpanel" id="lp-solution" data-lp="solution" aria-labelledby="lt-solution" hidden></div>
+          <div class="ws-panel spoiler" role="tabpanel" id="lp-complexity" data-lp="complexity" aria-labelledby="lt-complexity" hidden></div>
+          ${alts.length ? `<div class="ws-panel spoiler" role="tabpanel" id="lp-approaches" data-lp="approaches" aria-labelledby="lt-approaches" hidden></div>` : ''}
+          <div class="ws-panel vz-dock" role="tabpanel" id="lp-visualize" data-lp="visualize" aria-labelledby="lt-visualize" hidden></div>
+        </div>
+      </section>
+      <div class="ws-gutter v" role="separator" aria-orientation="vertical" aria-label="Resize panels" tabindex="0"></div>
+      <section class="ws-right" id="qbody" aria-label="Code editor"></section>
+    </div>`;
   $('#main').scrollTop = 0;
+  setupWorkspace();
   try {
     await commitReady;
     const src = await loadSrc(path);
     { const h = parseHash(); if (h.view !== 'q' || h.path !== path) return; }
     const isPy = path.endsWith('.py');
-    if (!src.trim()) { $('#qbody').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; mountRunner(src, isPy, '', path, params); return; }
+    if (!src.trim()) { $('#lp-problem').innerHTML = '<div class="empty">This file is empty in the repository.</div>'; mountRunner(src, isPy, '', path, params); return; }
     const split0 = splitProblem(src, isPy);
     const { problem, cx } = takeComplexity(split0.problem);
     const code = split0.code;
-    const pats = patternsOf(path), alts = approaches(q);
-    $('#qbody').innerHTML = (problem ? `<div class="section-label">Problem</div><div class="problem">${esc(problem)}</div>` : '') +
-      `<div id="spoilers">` +
-      `<div class="section-label">Complexity <span class="sub">(of this code)</span></div>${cx ? cxHTML(cx) : '<div class="cx-note">No complexity line in this file yet.</div>'}<div id="growth"></div>` +
-      (pats.length ? `<div class="section-label">Pattern</div><div class="chips">${pats.map((p) => `<a class="chip" href="${patternHash(p)}">${esc(p.name)}</a>`).join('')}</div>` : '') +
-      (alts.length ? `<div class="section-label">Other approaches</div>${alts.map((a) => `<div class="alt-row"><div><a href="${hashFor(a.path)}"><b>${esc(a.title)}</b></a>${cxHTML(cxOf(a), true)}</div><a class="btn" href="#/compare/${enc(path)}?with=${encodeURIComponent(a.path)}">⇆ Compare side by side</a></div>`).join('')}` : '') +
-      `<div class="section-label">Solution</div><div class="codebox"><pre><code class="language-${isPy ? 'python' : 'javascript'}">${esc(code)}</code></pre></div></div>` +
-      `<div id="spoiler-note" class="spoiler-note">🎯 Practice mode: the complexity, pattern and solution are hidden. Use “👀 Show solution” in the runner when you are done.</div>`;
-    hljs.highlightElement($('#qbody .codebox code'));
-    mountRunner(src, isPy, problem, path, params);
-    $('#copy').onclick = async () => { await navigator.clipboard.writeText(src); $('#copy').textContent = '✓ Copied'; setTimeout(() => $('#copy').textContent = '⧉ Copy code', 1500); };
+    const pats = patternsOf(path);
+    const pager = `<div class="pager">${prev ? `<a href="${hashFor(prev.path)}"><span class="dir">← Previous</span>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="next" href="${hashFor(next.path)}"><span class="dir">Next →</span>${esc(next.title)}</a>` : ''}</div>`;
+    $('#lp-problem').innerHTML = `<div class="pb">${problem ? formatProblem(problem, isPy) : '<p class="muted">No problem statement in this file.</p>'}</div>` +
+      `<div class="spoiler-note">🎯 <b>Practice mode.</b> The solution, complexity and approaches are hidden. Press “Show solution” above the editor when you are done.</div>` + pager;
+    $('#lp-solution').innerHTML = `<div class="codebox"><pre><code class="language-${isPy ? 'python' : 'javascript'}">${esc(code)}</code></pre></div>`;
+    $('#lp-complexity').innerHTML =
+      `<div class="pb-h">Time and space <span class="muted">(of this code)</span></div>${cx ? cxHTML(cx) : '<p class="muted">No complexity line in this file yet.</p>'}` +
+      `<div class="pb-h">Check it by running</div><div id="growth"></div>` +
+      (pats.length ? `<div class="pb-h">Pattern</div><div class="chips">${pats.map((p) => `<a class="chip" href="${patternHash(p)}">${esc(p.name)}</a>`).join('')}</div>` : '');
+    if (alts.length) $('#lp-approaches').innerHTML = `<p class="muted">Other solutions to the same problem in this repo.</p>` + alts.map((a) => `<div class="alt-row"><div><a href="${hashFor(a.path)}"><b>${esc(a.title)}</b></a>${cxHTML(cxOf(a), true)}</div><a class="btn" href="#/compare/${enc(path)}?with=${encodeURIComponent(a.path)}">⇆ Compare side by side</a></div>`).join('');
+    hljs.highlightElement($('#lp-solution code'));
+    mountRunner(src, isPy, problem, path, params, code);
+    $('#copy').onclick = async () => { await navigator.clipboard.writeText(src); $('#copy').textContent = '✓ Copied'; setTimeout(() => { $('#copy').textContent = '⧉ Copy code'; }, 1500); };
   } catch (e) {
-    $('#qbody').innerHTML = `<div class="error">Could not load the file (${esc(String(e.message))}). <a href="${BLOB + enc(path)}" target="_blank" rel="noopener">Open it on GitHub</a>.</div>`;
+    $('#lp-problem').innerHTML = `<div class="error">Could not load the file (${esc(String(e.message))}). <a href="${BLOB + enc(path)}" target="_blank" rel="noopener">Open it on GitHub</a>.</div>`;
   }
 }
+
+// Left-pane tabs, and the draggable dividers between the panes
+function showLeft(name) {
+  document.querySelectorAll('.ws-tab').forEach((t) => { const on = t.dataset.lt === name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; t.classList.toggle('active', on); });
+  document.querySelectorAll('.ws-panel').forEach((p) => { p.hidden = p.dataset.lp !== name; });
+}
+function setupWorkspace() {
+  showLeft('problem');
+  const tabs = () => [...document.querySelectorAll('.ws-tab')].filter((t) => !t.hidden && getComputedStyle(t).display !== 'none');
+  document.querySelectorAll('.ws-tab').forEach((t) => {
+    t.onclick = () => showLeft(t.dataset.lt);
+    t.onkeydown = (e) => {
+      const list = tabs(), i = list.indexOf(t);
+      const go = (j) => { const n = list[(j + list.length) % list.length]; showLeft(n.dataset.lt); n.focus(); e.preventDefault(); };
+      if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(list.length - 1);
+    };
+  });
+  const ws = $('#ws'), g = ws.querySelector('.ws-gutter.v');
+  const saved = +localStorage.getItem('ws-left');
+  if (saved) ws.style.setProperty('--ws-left', saved + '%');
+  dragSplit(g, 'x', (pos) => {
+    const r = ws.getBoundingClientRect();
+    const pct = Math.min(70, Math.max(28, ((pos - r.left) / r.width) * 100));
+    ws.style.setProperty('--ws-left', pct + '%');
+    try { localStorage.setItem('ws-left', pct.toFixed(1)); } catch (e) {}
+  }, (d) => { const cur = parseFloat(getComputedStyle(ws).getPropertyValue('--ws-left')) || 44; const pct = Math.min(70, Math.max(28, cur + d)); ws.style.setProperty('--ws-left', pct + '%'); try { localStorage.setItem('ws-left', pct.toFixed(1)); } catch (e) {} });
+}
+// pointer drag on a divider; keyboard arrows nudge it (for accessibility)
+function dragSplit(handle, axis, onMove, onNudge) {
+  handle.onpointerdown = (e) => {
+    e.preventDefault(); handle.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
+    const move = (ev) => { onMove(axis === 'x' ? ev.clientX : ev.clientY); refreshEditors(); };
+    const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); document.body.classList.remove('dragging'); refreshEditors(); };
+    handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up);
+  };
+  handle.onkeydown = (e) => {
+    const d = { ArrowLeft: -2, ArrowUp: -2, ArrowRight: 2, ArrowDown: 2 }[e.key];
+    if (d && onNudge) { e.preventDefault(); onNudge(d); refreshEditors(); }
+  };
+}
+const refreshEditors = () => document.querySelectorAll('.CodeMirror').forEach((el) => el.CodeMirror && el.CodeMirror.refresh());
 
 // ---------- pattern pages ----------
 function patternView(slug) {
@@ -833,7 +1073,7 @@ const workerUrl = { js: URL.createObjectURL(new Blob([JS_WORKER], { type: 'text/
 let pyWorker = null, pyReady = false, activeWorker = null, runTimer = null;
 
 // ----- helpers for test cases -----
-function detectFunctions(code, isPy) {
+function detectFunctions(code, isPy, hint) {
   const names = [];
   const add = (n) => { if (n && !names.includes(n)) names.push(n); };
   if (isPy) {
@@ -858,7 +1098,8 @@ function detectFunctions(code, isPy) {
     let top = body; defs.slice().sort((x, y) => y.start - x.start).forEach((d) => { top = top.slice(0, d.start) + top.slice(d.end + 1); });
     const called = roots.filter((n) => new RegExp('(^|[^\\w$.])' + n.replace(/\$/g, '\\$') + '\\s*\\(').test(top));
     // strongest signal: the example's argument names ("Input: arr = [...], n = 6") match the parameters
-    const inLine = (code.match(/^\s*\/\/\s*Input\s*:\s*(.+)$/m) || [])[1] || '';
+    // the statement may sit in the editor (comments) or be passed in as hint once it is shown apart
+    const inLine = (code.match(/^\s*\/\/\s*Input\s*:\s*(.+)$/m) || (hint || '').match(/^\s*(?:\/\/)?\s*Input\s*:\s*(.+)$/m) || [])[1] || '';
     const inNames = [...inLine.matchAll(/(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g)].map((m) => m[1]);
     const paramsOf = (n) => { const d = defs.find((x) => x.name === n); const m = d && body.slice(d.start).match(/\(([^)]*)\)/); return m ? m[1].split(',').map((x) => x.trim().replace(/\s*=.*$/, '')).filter(Boolean) : []; };
     const score = (n) => { const ps = paramsOf(n); return inNames.length && ps.length === inNames.length && inNames.every((x) => ps.includes(x)) ? 2 : 0; };
@@ -1033,31 +1274,38 @@ async function makeStub(src, isPy, mainFn) {
   try { return stubJS(src, mainFn); } catch (e) { return dropComplexity(splitProblem(src, false).problem ? src.slice(0, src.indexOf(splitProblem(src, false).code)) : '') + '\n// Write your solution here\n'; }
 }
 
-function mountRunner(src, isPy, problem, path, params) {
+function mountRunner(src, isPy, problem, path, params, code) {
   params = params || new URLSearchParams();
+  // the editor holds just the code: the problem statement is shown on the left
+  const startCode = code != null && code.trim() ? code : src;
+  const stripHeader = (t) => { const sp = splitProblem(t, isPy); return sp.problem ? sp.code : t; };
   const storeKey = 'tests:' + path;
   const linkedDefault = /ListNode/.test(src) || /linked_list/i.test(path);
   // the statement says the answer's order doesn't matter, e.g. "return the answer in any order"
   const anyOrder = /\bin any order\b|\border\b[^.\n]{0,80}\b(may be changed|does not matter|doesn't matter)/i.test(problem || '');
   const wrap = document.createElement('div');
-  wrap.innerHTML = `<div class="section-label">Run it</div>
+  wrap.className = 'runner-wrap';
+  wrap.innerHTML = `
     <div class="runner">
       <div class="runbar">
-        <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
-        <button class="btn primary" id="run-btn">▶ Run code</button>
-        <button class="btn primary alt" id="runtests-btn">✓ Run tests</button>
-        <button class="btn primary viz" id="viz-btn">◉ Visualize</button>
-        <button class="btn" id="stop-btn" disabled>■ Stop</button>
-        <button class="btn" id="reset-btn">↺ Reset code</button>
-        <button class="btn" id="practice-btn" title="Hide the solution and write it yourself">🎯 Practice</button>
-        <span class="hint">${isPy ? 'Python (Pyodide)' : 'JavaScript'} · Ctrl/⌘ + Enter runs code · Shift + Enter runs tests · ← → step in Visualize</span>
+        <button class="btn primary" id="run-btn" title="Run the code and show its output (Ctrl/⌘ + Enter)">▶ Run</button>
+        <button class="btn danger" id="stop-btn" hidden title="Stop the running code">■ Stop</button>
+        <button class="btn" id="runtests-btn" title="Check the test cases (Shift + Enter)">✓ Run tests</button>
+        <button class="btn" id="viz-btn" title="Step through the code line by line and watch the variables change">◉ Visualize</button>
+        <span class="tab-spacer"></span>
+        <span class="lang-pill">${isPy ? 'Python' : 'JavaScript'}</span>
+        <button class="btn ghost" id="practice-btn" title="Hide the solution and write it yourself">🎯 Practice</button>
+        <button class="btn ghost icon" id="reset-btn" title="Reset the code" aria-label="Reset the code">↺</button>
+        <button class="btn ghost icon" id="keys-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts: Ctrl/⌘ + Enter runs the code · Shift + Enter runs the tests · ← → step through the visualizer · F8 / F10 / F11 debugger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 15h6"/></svg></button>
       </div>
       <div class="practice-bar hidden" id="practice-bar">🎯 <b>Practice mode</b>: write your own solution, then press <b>✓ Run tests</b>. Your attempt is saved in this browser.
         <span class="tab-spacer"></span><button class="btn small" id="pr-show">👀 Show solution</button><button class="btn small" id="pr-reset">↺ Start over</button><button class="btn small" id="pr-exit">✕ Exit practice</button></div>
-      <div class="split-wrap"><div id="editor"></div><div class="split-side"></div></div>
-      <div class="tabs"><button class="tab active" data-tab="console">Console</button><button class="tab" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button><button class="tab" data-tab="viz">Visualize</button>
-        <span class="tab-spacer"></span><span id="test-summary" class="summary"></span><button class="btn small" id="clear-btn">Clear</button></div>
-      <div class="pane" data-pane="console"><div class="console" id="console"><div class="ln sys">Run code to see stdout here. Edit the code first if you like. Use the Test cases tab to check inputs against expected outputs.</div></div></div>
+      <div class="split-wrap"><div id="editor"></div></div>
+      <div class="ws-gutter h" role="separator" aria-orientation="horizontal" aria-label="Resize the output panel" tabindex="0"></div>
+      <div class="rbottom">
+      <div class="tabs" role="tablist" aria-label="Output"><button class="tab active" role="tab" aria-selected="true" data-tab="console">Console</button><button class="tab" role="tab" aria-selected="false" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button><button class="tab" role="tab" aria-selected="false" data-tab="viz">Visualizer</button>
+        <span class="tab-spacer"></span><span id="test-summary" class="summary" aria-live="polite"></span><button class="btn small ghost" id="clear-btn">Clear</button></div>
+      <div class="pane" data-pane="console"><div class="console" id="console" aria-live="polite"><div class="ln sys">Press ▶ Run to see the output here. You can edit the code first.</div></div></div>
       <div class="pane hidden" data-pane="tests">
         <div class="tests-bar">
           <label>Function <select id="fn-select"></select></label>
@@ -1068,16 +1316,17 @@ function mountRunner(src, isPy, problem, path, params) {
           <button class="btn small" id="load-examples">Load examples</button>
           <button class="btn small" id="clear-tests">Remove all</button>
         </div>
-        <div class="tests-help">Input: arguments separated by commas, as JSON or LeetCode style, e.g. <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code> or <code>[1,2,3], 2</code>. Expected: the return value as JSON. Leave Expected empty to just see the output. For in-place problems, name the argument to check: <code>arr = [1,2,3]</code>, or <code>2, nums = [1,2,_]</code> (return value, then the argument; <code>_</code> = any value).
-          For design problems, use LeetCode's two lines: <code>["MinStack","push","getMin"]</code> then <code>[[],[-2],[]]</code>.<span id="setup-note"></span></div>
+        <details class="tests-help"><summary>How to write inputs and expected values</summary>Input: arguments separated by commas, as JSON or LeetCode style, e.g. <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code> or <code>[1,2,3], 2</code>. Expected: the return value as JSON. Leave Expected empty to just see the output. For in-place problems, name the argument to check: <code>arr = [1,2,3]</code>, or <code>2, nums = [1,2,_]</code> (return value, then the argument; <code>_</code> = any value).
+          For design problems, use LeetCode's two lines: <code>["MinStack","push","getMin"]</code> then <code>[[],[-2],[]]</code>.<span id="setup-note"></span></details>
         <div id="tests"></div>
       </div>
       <div class="pane hidden" data-pane="viz"><div id="viz"></div></div>
+      </div>
     </div>`;
   $('#qbody').appendChild(wrap);
 
   const cm = CodeMirror($('#editor'), {
-    value: src, mode: isPy ? 'python' : 'javascript', lineNumbers: true, indentUnit: 4, tabSize: 4,
+    value: startCode, mode: isPy ? 'python' : 'javascript', lineNumbers: true, indentUnit: 4, tabSize: 4,
     matchBrackets: true, autoCloseBrackets: true, viewportMargin: Infinity,
     extraKeys: { 'Ctrl-Enter': () => runCode(), 'Cmd-Enter': () => runCode(), 'Shift-Enter': () => runTests() },
   });
@@ -1087,7 +1336,7 @@ function mountRunner(src, isPy, problem, path, params) {
 
   // ----- tabs -----
   const showTab = (name) => {
-    wrap.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+    wrap.querySelectorAll('.tab').forEach((t) => { t.classList.toggle('active', t.dataset.tab === name); t.setAttribute('aria-selected', t.dataset.tab === name); });
     wrap.querySelectorAll('.pane').forEach((p) => p.classList.toggle('hidden', p.dataset.pane !== name));
     if (name === 'viz' && viz) viz.refreshInputs();
   };
@@ -1097,7 +1346,7 @@ function mountRunner(src, isPy, problem, path, params) {
   // ----- function picker -----
   let fnChoice = null;
   const refreshFns = () => {
-    const { all, preferred } = detectFunctions(cm.getValue(), isPy);
+    const { all, preferred } = detectFunctions(cm.getValue(), isPy, problem);
     const sel = $('#fn-select');
     const keep = fnChoice && all.includes(fnChoice) ? fnChoice : preferred;
     sel.innerHTML = all.length ? all.map((n) => `<option ${n === keep ? 'selected' : ''}>${esc(n)}</option>`).join('') : '<option value="">(no function found)</option>';
@@ -1136,27 +1385,36 @@ function mountRunner(src, isPy, problem, path, params) {
   $('#load-examples').onclick = () => { examples.forEach((e) => tests.push({ id: ++seq, ...e })); save(); renderTests(); };
   $('#clear-tests').onclick = () => { if (confirm('Remove all test cases for this question?')) { tests = []; save(); renderTests(); } };
   renderTests();
+  if (setupAtLoad) $('.tests-help').open = true;
   if (setupAtLoad) $('#setup-note').innerHTML = '<br><b>LeetCode setup:</b> ' + esc(setupAtLoad.name) + '. Type the input as LeetCode shows it: <code>' + esc(setupAtLoad.params.map((p) => p + ' = …').join(', ')) + '</code>.';
 
   // ----- step-by-step visualizer (visualizer.js) -----
   if (window.Visualizer) {
-    const runnerEl = wrap.querySelector('.runner'), side = wrap.querySelector('.split-side'), vizPane = $('#viz');
+    const vizPane = $('#viz'), dock = $('#lp-visualize');
+    let docked = false;
+    const wide = () => !!dock && matchMedia('(min-width: 1100px)').matches;
+    // "Beside the code": the visualizer opens in the left panel, next to the editor
     const split = {
-      isOn: () => runnerEl.classList.contains('split'),
+      isOn: () => docked,
+      available: wide,
       enter(root) {
-        side.appendChild(root);
-        vizPane.innerHTML = '<div class="vz-moved">The visualizer is open on the right of the code. Use “⇵ Below the code” to bring it back here.</div>';
-        runnerEl.classList.add('split');
-        showTab('viz');
+        if (!dock) return;
+        dock.appendChild(root); docked = true;
+        vizPane.innerHTML = '<div class="vz-moved">The visualizer is open in the left panel, next to the code. Use “⬓ Below the code” to bring it back here.</div>';
+        $('#lt-visualize').hidden = false; showLeft('visualize');
+        if (document.querySelector('.tab.active')?.dataset.tab === 'viz') showTab('console');
         cm.refresh();
-        runnerEl.scrollIntoView({ block: 'start' });
       },
       exit(root) {
+        docked = false;
+        if (!wrap.isConnected) return; // the page changed: nothing to move back
         vizPane.innerHTML = ''; vizPane.appendChild(root);
-        runnerEl.classList.remove('split');
+        if (dock) { $('#lt-visualize').hidden = true; if (!dock.hidden) showLeft('problem'); }
+        showTab('viz');
         cm.refresh();
       },
     };
+    const vizBeside = () => wide() && localStorage.getItem('vz:split') !== '0';
     viz = Visualizer.mount({
       container: $('#viz'), cm, isPy, split,
       shareUrl: (st) => {
@@ -1177,7 +1435,15 @@ function mountRunner(src, isPy, problem, path, params) {
         }),
       }),
     });
-    $('#viz-btn').onclick = () => { showTab('viz'); viz.run(); };
+    $('#viz-btn').onclick = () => { if (!vizBeside()) showTab('viz'); viz.run(); };
+    // "Visualize this example" buttons in the problem statement
+    const tryExample = (inText) => {
+      let i = tests.findIndex((t) => t.input.trim() === inText.trim());
+      if (i < 0) { tests.push({ id: ++seq, input: inText, expected: '' }); save(); renderTests(); i = tests.length - 1; }
+      if (!vizBeside()) showTab('viz');
+      viz.restore({ input: i, step: 0, bps: [] });
+    };
+    document.querySelectorAll('.ex-try').forEach((b) => { b.onclick = () => tryExample(b.dataset.input); });
     addEventListener('hashchange', () => viz.destroy(), { once: true });
     // opened from a shared link: #/q/<path>?in=<input>&step=17&bp=41
     if (params.has('in') || params.has('step')) {
@@ -1189,13 +1455,19 @@ function mountRunner(src, isPy, problem, path, params) {
         if (i < 0) { tests.push({ id: ++seq, input: inText, expected: '' }); save(); renderTests(); i = tests.length - 1; }
         input = i;
       }
-      showTab('viz');
+      if (!vizBeside()) showTab('viz');
       viz.restore({ input, step: +params.get('step') || 0, bps: params.getAll('bp') });
     }
   } else {
     $('#viz-btn').remove();
     wrap.querySelector('.tab[data-tab="viz"]').remove();
   }
+
+  // ----- resizable output panel (between the editor and Console / Tests) -----
+  const runnerEl2 = wrap.querySelector('.runner'), hg = wrap.querySelector('.ws-gutter.h');
+  const setBottom = (px) => { const r = runnerEl2.getBoundingClientRect(); const h = Math.min(r.height - 140, Math.max(90, px)); runnerEl2.style.setProperty('--rb', h + 'px'); try { localStorage.setItem('ws-bottom', Math.round(h)); } catch (e) {} };
+  if (+localStorage.getItem('ws-bottom')) runnerEl2.style.setProperty('--rb', +localStorage.getItem('ws-bottom') + 'px');
+  dragSplit(hg, 'y', (y) => setBottom(runnerEl2.getBoundingClientRect().bottom - y), (d) => setBottom((parseFloat(getComputedStyle(runnerEl2).getPropertyValue('--rb')) || 260) - d * 10));
 
   // ----- measure growth (growth.js) -----
   if (window.Growth && window.Visualizer && $('#growth')) {
@@ -1219,11 +1491,12 @@ function mountRunner(src, isPy, problem, path, params) {
   async function enterPractice() {
     const btn = $('#practice-btn'); btn.disabled = true;
     let code = null; try { code = localStorage.getItem(prKey); } catch (e) {}
-    if (!code) code = await makeStub(src, isPy, detectFunctions(src, isPy).preferred);
+    if (!code) code = stripHeader(await makeStub(src, isPy, detectFunctions(src, isPy).preferred));
     btn.disabled = false;
     practicing = true;
     cm.setValue(code);
     document.body.classList.add('practicing'); document.body.classList.remove('revealed');
+    if (typeof showLeft === 'function' && $('#ws')) showLeft('problem');
     $('#practice-bar').classList.remove('hidden');
     btn.classList.add('active'); btn.textContent = '🎯 Practicing';
     $('#pr-show').textContent = '👀 Show solution';
@@ -1234,13 +1507,13 @@ function mountRunner(src, isPy, problem, path, params) {
     document.body.classList.remove('practicing', 'revealed');
     $('#practice-bar').classList.add('hidden');
     $('#practice-btn').classList.remove('active'); $('#practice-btn').textContent = '🎯 Practice';
-    cm.setValue(src);
+    cm.setValue(startCode);
   }
   cm.on('change', () => { if (practicing) prSave(); });
   $('#practice-btn').onclick = () => (practicing ? exitPractice() : enterPractice());
   $('#pr-exit').onclick = exitPractice;
-  $('#pr-show').onclick = () => { const on = document.body.classList.toggle('revealed'); $('#pr-show').textContent = on ? '🙈 Hide solution' : '👀 Show solution'; if (on) $('#spoilers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  $('#pr-reset').onclick = async () => { if (!confirm('Start over? This clears your saved attempt for this question.')) return; try { localStorage.removeItem(prKey); } catch (e) {} cm.setValue(await makeStub(src, isPy, detectFunctions(src, isPy).preferred)); };
+  $('#pr-show').onclick = () => { const on = document.body.classList.toggle('revealed'); $('#pr-show').textContent = on ? '🙈 Hide solution' : '👀 Show solution'; if ($('#ws')) showLeft(on ? 'solution' : 'problem'); };
+  $('#pr-reset').onclick = async () => { if (!confirm('Start over? This clears your saved attempt for this question.')) return; try { localStorage.removeItem(prKey); } catch (e) {} cm.setValue(stripHeader(await makeStub(src, isPy, detectFunctions(src, isPy).preferred))); };
   addEventListener('hashchange', () => { document.body.classList.remove('practicing', 'revealed'); }, { once: true });
   if (params.get('practice') === '1') enterPractice();
   // Python: start loading the runtime in the background so the first run is faster
@@ -1260,7 +1533,7 @@ function mountRunner(src, isPy, problem, path, params) {
   };
   $('#clear-btn').onclick = () => { out.innerHTML = ''; $('#test-summary').textContent = ''; tests.forEach((t) => { const r = $('#res-' + t.id); if (r) r.innerHTML = ''; const b = $('#badge-' + t.id); if (b) { b.textContent = ''; b.className = 'result-badge'; } }); };
 
-  const setRunning = (on) => { $('#run-btn').disabled = on; $('#runtests-btn').disabled = on; $('#stop-btn').disabled = !on; };
+  const setRunning = (on) => { $('#run-btn').hidden = on; $('#stop-btn').hidden = !on; $('#runtests-btn').disabled = on; };
   const finish = (msg, kind = 'sys') => { clearTimeout(runTimer); runTimer = null; activeWorker = null; setRunning(false); if (msg) line(kind, msg); };
   function kill(reason) {
     if (!activeWorker) return;
@@ -1382,13 +1655,15 @@ function mountRunner(src, isPy, problem, path, params) {
   $('#run-btn').onclick = runCode;
   $('#runtests-btn').onclick = runTests;
   $('#stop-btn').onclick = () => kill('Stopped by user.');
-  $('#reset-btn').onclick = async () => { if (practicing) { if (confirm('Reset your attempt to the empty function?')) cm.setValue(await makeStub(src, isPy, detectFunctions(src, isPy).preferred)); } else cm.setValue(src); };
+  $('#keys-btn').onclick = () => { showTab('console'); [['Ctrl/⌘ + Enter', 'run the code'], ['Shift + Enter', 'run the test cases'], ['← / →', 'step back / forward in the visualizer'], ['F8 / F10 / F11 / Shift+F11', 'continue / step over / into / out (debug tools)'], ['/', 'search questions']].forEach(([k, v]) => line('sys', k + ' — ' + v)); };
+  $('#reset-btn').onclick = async () => { if (practicing) { if (confirm('Reset your attempt to the empty function?')) cm.setValue(stripHeader(await makeStub(src, isPy, detectFunctions(src, isPy).preferred))); } else cm.setValue(startCode); };
   addEventListener('hashchange', () => kill(null), { once: true });
 }
 
 function route() {
   $('#sidebar').classList.remove('open');
   const r = parseHash();
+  if (r.view !== 'q') { $('#main').classList.remove('q-mode'); document.title = 'DSA in JavaScript & Python — Solutions'; }
   if (r.view === 'q') question(r.path, r.params);
   else if (r.view === 'pattern') patternView(r.slug);
   else if (r.view === 'compare') compareView(r.path, r.params.get('with') || '');

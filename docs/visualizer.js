@@ -937,17 +937,17 @@
       <div class="vz-bar">
         <label>Input <select class="vz-input"></select></label>
         <button class="btn small primary vz-run">◉ Visualize</button>
-        ${split ? '<button class="btn small vz-split" title="Show the visualizer next to the code">⇆ Side by side</button>' : ''}
+        ${split ? '<button class="btn small vz-split" title="Show the visualizer next to the code">◧ Beside the code</button>' : ''}
         <span class="vz-sep"></span>
         <div class="vz-ctrl">
-          <button class="btn small vz-first" title="First step (Home)">⏮</button>
-          <button class="btn small vz-prev" title="Previous step (←)">◀</button>
+          <button class="btn small vz-first" title="First step (Home)" aria-label="First step">⏮</button>
+          <button class="btn small vz-prev" title="Previous step (←)" aria-label="Previous step">◀ Back</button>
           <button class="btn small vz-play" title="Play / pause (Space)">▶ Play</button>
-          <button class="btn small vz-next" title="Next step (→)">▶</button>
-          <button class="btn small vz-last" title="Last step (End)">⏭</button>
+          <button class="btn small vz-next" title="Next step (→)" aria-label="Next step">Next ▶</button>
+          <button class="btn small vz-last" title="Last step (End)" aria-label="Last step">⏭</button>
         </div>
         <div class="vz-ctrl vz-dbg">
-          <button class="btn small vz-rcont" title="Back to the previous breakpoint (Shift+F8)">⏴</button>
+          <button class="btn small vz-rcont" title="Back to the previous breakpoint (Shift+F8)" aria-label="Back to the previous breakpoint">⇤</button>
           <button class="btn small vz-cont" title="Continue to the next breakpoint (F8)">⏵ Continue</button>
           <button class="btn small vz-over" title="Step over: next line in this function, skipping inside calls (F10)">↷ Over</button>
           <button class="btn small vz-into" title="Step into: go inside the function being called (F11)">↓ Into</button>
@@ -956,9 +956,9 @@
         <input type="range" class="vz-slider" min="0" max="0" value="0" aria-label="Step">
         <span class="vz-pos">0 / 0</span>
         <label>Speed <select class="vz-speed"><option value="1400">Slow</option><option value="700" selected>Normal</option><option value="250">Fast</option><option value="70">Very fast</option></select></label>
-        <label class="vz-check" title="Plain-English explanation of every step"><input type="checkbox" class="vz-opt-explain"> Explain</label>
-        <label class="vz-check" title="Line counts, variable history and raw data"><input type="checkbox" class="vz-opt-adv"> Advanced</label>
-        <button class="btn small vz-help" title="What do the colours mean?">?</button>
+        <label class="vz-check" title="Plain-English explanation of every step"><input type="checkbox" class="vz-opt-explain"> Explain steps</label>
+        <label class="vz-check" title="Breakpoints, continue / step over / into / out, watches, line counts, value history and lines that never ran"><input type="checkbox" class="vz-opt-adv"> Debug tools</label>
+        <button class="btn small vz-help" title="What do the colours and labels mean?">How to read this</button>
         ${opts.shareUrl ? '<button class="btn small vz-share" title="Copy a link that opens this question at this input and step">🔗 Share step</button>' : ''}
       </div>
       <div class="vz-legend-wrap" hidden>${LEGEND}</div>
@@ -975,6 +975,10 @@
     const body = q('.vz-body');
     q('.vz-opt-explain').checked = pref('explain', true);
     q('.vz-opt-adv').checked = pref('adv', false);
+    const syncDbg = () => rootEl.classList.toggle('dbg-on', q('.vz-opt-adv').checked);
+    syncDbg();
+    // setting a breakpoint turns the debug tools on, so the controls that use it are visible
+    const ensureDbg = () => { if (!q('.vz-opt-adv').checked) { q('.vz-opt-adv').checked = true; setPref('adv', true); syncDbg(); markCold(); if (steps.length) render(steps[k], steps[k - 1]); } };
     let note = '', steps = [], logs = [], k = 0, timer = null, marked = null, worker = null, killTimer = null, codeAtRun = '', lines = [];
     let pauseMsg = '';
     const watches = [];
@@ -1037,6 +1041,7 @@
       if (!on) { bpHandles.delete(h); bpCond.delete(h); cm.setGutterMarker(h, 'vz-bp-gutter', null); }
       else {
         bpHandles.add(h);
+        ensureDbg();
         if (cond) bpCond.set(h, cond); else bpCond.delete(h);
         const d = document.createElement('div'); d.className = 'vz-bp' + (cond ? ' cond' : '');
         d.title = cond ? 'Pauses only when ' + cond + ' (right-click to edit, click to remove)' : 'Breakpoint (click to remove, right-click to add a condition)';
@@ -1279,7 +1284,7 @@
         if (!inp.fn && !inp.setup) { body.innerHTML = '<div class="vz-note err">No function found to call. Pick “Whole file”, or add a function.</div>'; return; }
         input = { fn: inp.fn || '', args: c.args, linked: inp.linked, setup: inp.setup || null, voidMethods: inp.voidMethods || [] };
       }
-      if (split && !split.isOn() && pref('split', window.innerWidth >= 1150)) setSplit(true);
+      if (split && !split.isOn() && (!split.available || split.available()) && pref('split', true)) setSplit(true);
       codeAtRun = cm.getValue();
       setBusy(true);
       body.innerHTML = '<div class="vz-hint">' + (isPy && !pyReady ? 'Loading Python runtime (first time takes a few seconds)…' : 'Recording…') + '</div>';
@@ -1306,9 +1311,10 @@
     function setSplit(on) {
       if (!split) return;
       if (on) split.enter(rootEl); else split.exit(rootEl);
-      const b = q('.vz-split'); if (b) { b.textContent = on ? '⇵ Below the code' : '⇆ Side by side'; b.classList.toggle('active', on); }
+      const b = q('.vz-split'); if (b) { b.textContent = on ? '⬓ Below the code' : '◧ Beside the code'; b.classList.toggle('active', on); }
     }
     if (split) q('.vz-split').onclick = () => { const on = !split.isOn(); setPref('split', on); setSplit(on); };
+    if (split && split.available) { const fit = () => { const ok = split.available(); q('.vz-split').hidden = !ok; if (!ok && split.isOn()) setSplit(false); }; fit(); addEventListener('resize', fit); }
 
     q('.vz-run').onclick = run;
     q('.vz-first').onclick = () => { stopPlay(); go(0); };
@@ -1323,7 +1329,7 @@
     q('.vz-out').onclick = stepOut;
     q('.vz-slider').oninput = (e) => { stopPlay(); go(+e.target.value); };
     q('.vz-opt-explain').onchange = (e) => { setPref('explain', e.target.checked); if (steps.length) render(steps[k], steps[k - 1]); };
-    q('.vz-opt-adv').onchange = (e) => { setPref('adv', e.target.checked); markCold(); if (steps.length) render(steps[k], steps[k - 1]); };
+    q('.vz-opt-adv').onchange = (e) => { setPref('adv', e.target.checked); syncDbg(); markCold(); if (steps.length) render(steps[k], steps[k - 1]); };
     q('.vz-rerun').onclick = () => run();
     if (opts.shareUrl) q('.vz-share').onclick = async () => {
       const b = q('.vz-share');
