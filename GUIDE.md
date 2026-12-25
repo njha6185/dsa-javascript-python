@@ -62,6 +62,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-26 | Site | Added a step-by-step visualizer for every question (docs/visualizer.js + visualizer.css): line highlight, variables, array pointers and ranges, grids, linked lists, maps/sets, call stack |
 | 2026-12-26 | Two Pointers & Sliding Window | Added 13 questions: two sum, two sum II, is subsequence, first occurrence in a string (brute force and KMP), intersection of two linked lists, container with most water, 3Sum, trapping rain water, longest substring without repeating characters, longest repeating character replacement, permutation in a string, sliding window maximum |
 | 2026-12-22 | Structure | Numbered topic folders in course order (1_Warm_Up … 8_Binary_Search_Algorithum); renamed Basic_Question to Warm_Up |
 | 2026-12-22 | Guide | Added notes on when to use `while (l <= r)` vs `while (l < r)` in binary search |

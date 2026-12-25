@@ -8,6 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%237c8cff%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22monospace%22%3E%7B%7D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="visualizer.css">
+<script src="visualizer.js"></script>
 <link rel="stylesheet" id="hl-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
@@ -189,6 +191,7 @@
   .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
   .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 4px 16px rgba(124,140,255,.35); }
   .btn.primary:hover { filter: brightness(1.08); box-shadow: 0 6px 22px rgba(124,140,255,.5); }
+  .btn.primary.viz { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 4px 16px rgba(236,72,153,.3); }
   .btn.primary.alt { background: linear-gradient(135deg, #10b981, #22d3ee); box-shadow: 0 4px 16px rgba(16,185,129,.3); }
 
   aside { background: color-mix(in srgb, var(--panel-solid) 60%, transparent); backdrop-filter: blur(10px); }
@@ -681,12 +684,13 @@ function mountRunner(src, isPy, problem, path) {
         <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
         <button class="btn primary" id="run-btn">▶ Run code</button>
         <button class="btn primary alt" id="runtests-btn">✓ Run tests</button>
+        <button class="btn primary viz" id="viz-btn">◉ Visualize</button>
         <button class="btn" id="stop-btn" disabled>■ Stop</button>
         <button class="btn" id="reset-btn">↺ Reset code</button>
-        <span class="hint">${isPy ? 'Python (Pyodide)' : 'JavaScript'} · Ctrl/⌘ + Enter runs code · Shift + Enter runs tests</span>
+        <span class="hint">${isPy ? 'Python (Pyodide)' : 'JavaScript'} · Ctrl/⌘ + Enter runs code · Shift + Enter runs tests · ← → step in Visualize</span>
       </div>
       <div id="editor"></div>
-      <div class="tabs"><button class="tab active" data-tab="console">Console</button><button class="tab" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button>
+      <div class="tabs"><button class="tab active" data-tab="console">Console</button><button class="tab" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button><button class="tab" data-tab="viz">Visualize</button>
         <span class="tab-spacer"></span><span id="test-summary" class="summary"></span><button class="btn small" id="clear-btn">Clear</button></div>
       <div class="pane" data-pane="console"><div class="console" id="console"><div class="ln sys">Run code to see stdout here. Edit the code first if you like. Use the Test cases tab to check inputs against expected outputs.</div></div></div>
       <div class="pane hidden" data-pane="tests">
@@ -702,6 +706,7 @@ function mountRunner(src, isPy, problem, path) {
         <div class="tests-help">Input: arguments separated by commas, as JSON or LeetCode style, e.g. <code>grid = [[2,1,1],[1,1,0],[0,1,1]]</code> or <code>[1,2,3], 2</code>. Expected: the return value as JSON. Leave Expected empty to just see the output.</div>
         <div id="tests"></div>
       </div>
+      <div class="pane hidden" data-pane="viz"><div id="viz"></div></div>
     </div>`;
   $('#qbody').appendChild(wrap);
 
@@ -717,7 +722,9 @@ function mountRunner(src, isPy, problem, path) {
   const showTab = (name) => {
     wrap.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
     wrap.querySelectorAll('.pane').forEach((p) => p.classList.toggle('hidden', p.dataset.pane !== name));
+    if (name === 'viz' && viz) viz.refreshInputs();
   };
+  let viz = null;
   wrap.querySelectorAll('.tab').forEach((t) => t.onclick = () => showTab(t.dataset.tab));
 
   // ----- function picker -----
@@ -762,6 +769,26 @@ function mountRunner(src, isPy, problem, path) {
   $('#load-examples').onclick = () => { examples.forEach((e) => tests.push({ id: ++seq, ...e })); save(); renderTests(); };
   $('#clear-tests').onclick = () => { if (confirm('Remove all test cases for this question?')) { tests = []; save(); renderTests(); } };
   renderTests();
+
+  // ----- step-by-step visualizer (visualizer.js) -----
+  if (window.Visualizer) {
+    viz = Visualizer.mount({
+      container: $('#viz'), cm, isPy,
+      getInputs: () => ({
+        fn: $('#fn-select').value,
+        linked: $('#opt-linked').checked,
+        cases: tests.map((t, i) => {
+          const label = 'Case ' + (i + 1) + ': ' + (t.input.length > 46 ? t.input.slice(0, 46) + '…' : t.input || '(empty)');
+          try { return { label, args: parseArgs(t.input) }; } catch (e) { return { label, error: e.message }; }
+        }),
+      }),
+    });
+    $('#viz-btn').onclick = () => { showTab('viz'); viz.run(); };
+    addEventListener('hashchange', () => viz.destroy(), { once: true });
+  } else {
+    $('#viz-btn').remove();
+    wrap.querySelector('.tab[data-tab="viz"]').remove();
+  }
 
   // ----- console -----
   const line = (kind, text) => {

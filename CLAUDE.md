@@ -14,6 +14,11 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 3. If a new topic folder was added, update the structure tree in `README.md` and, if needed, the topic `ICONS` map and any `PATTERNS` paths in `docs/index.html`. If folders are renamed, update the `PATTERNS` paths too.
 4. Commit and push to `origin main`.
 
+## Site files
+
+- `docs/index.html`: page, runner, test cases.
+- `docs/visualizer.js` + `docs/visualizer.css`: step-by-step visualizer, a separate module mounted from index.html (`Visualizer.mount`). Change visualizer behaviour there, not in index.html.
+
 ## Content rules
 
 - Don't add anything based on assumptions or future plans. Record only what the files show or what the user says.
