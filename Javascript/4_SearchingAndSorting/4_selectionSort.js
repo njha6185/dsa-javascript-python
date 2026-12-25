@@ -17,7 +17,8 @@
 // Constraints:
 
 // 0 <= arr.length <= 10^4
-// Time complexity: O(n^2)
+
+// Complexity: Time O(n^2) | Space O(1) | nested loops in place, no early exit (O(n^2) even when sorted); n = array length
 
 
 function selectionSort(arr){

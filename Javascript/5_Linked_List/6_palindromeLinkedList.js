@@ -18,6 +18,8 @@
 
 // The number of nodes in the list is in the range [1, 105].
 // 0 <= Node.val <= 9
+
+// Complexity: Time O(n) | Space O(1) | find the middle, reverse the second half in place, compare; n = number of nodes
 /**
  * Definition for singly-linked list.
  * function ListNode(val, next) {

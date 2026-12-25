@@ -15,7 +15,8 @@
 // Constraints:
 
 // 0 <= arr.length <= 10^4
-// Time complexity: O(n)
+
+// Complexity: Time O(n) | Space O(1) | checks each element once; n = array length
 
 
 function linerSearch(arr,target){

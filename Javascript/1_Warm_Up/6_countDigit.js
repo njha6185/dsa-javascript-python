@@ -16,6 +16,8 @@
 
 // 1 <= number <= 2^31 - 1
 
+// Complexity: Time O(d) | Space O(1) | divides by 10 until 0; d = digits in the number = O(log number)
+
 
 let number= 4535
 

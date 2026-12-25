@@ -26,6 +26,8 @@
 // 1 <= num.length <= 105
 // num only consists of digits and does not contain any leading zeros.
 
+// Complexity: Time O(n) | Space O(n) | scans from the end for the last odd digit, returns the prefix; n = string length
+
 var largestOddNumber = function(num) {
     let res=""
     for(let i=num.length-1; i>=0; i--){

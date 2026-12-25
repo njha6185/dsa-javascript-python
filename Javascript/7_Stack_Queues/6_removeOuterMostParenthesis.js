@@ -38,6 +38,8 @@
 // s[i] is either '(' or ')'.
 // s is a valid parentheses string.
 
+// Complexity: Time O(n) | Space O(n) | depth counter in one pass; the O(n) is the result string; n = string length
+
 
 var removeOuterParentheses = function(s) {
     let res=""

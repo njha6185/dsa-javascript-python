@@ -16,6 +16,8 @@
 
 // 1 <= arr.length <= 10^4
 
+// Complexity: Time O(n) | Space O(1) | one pass tracking the max; n = array length
+
 
 const arr = [4,2,0,10,8,30,5,6,7,9,1,3, -10, 11, 12, 13, 14, 15];
 

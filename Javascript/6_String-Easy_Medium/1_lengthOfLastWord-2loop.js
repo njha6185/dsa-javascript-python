@@ -27,6 +27,8 @@
 // s consists of only English letters and spaces ' '.
 // There will be at least one word in s.
 
+// Complexity: Time O(n) | Space O(1) | one backward scan skipping trailing spaces; n = string length
+
 
 var lengthOfLastWord = function(s) {
     // s=s.trim()

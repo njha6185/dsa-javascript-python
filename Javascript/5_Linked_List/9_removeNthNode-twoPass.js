@@ -26,6 +26,8 @@
  
 
 // Follow up: Could you do this in one pass?
+
+// Complexity: Time O(L) | Space O(1) | first pass counts the length, second walks to node L-n; L = number of nodes
 /**
  * Definition for singly-linked list.
  * function ListNode(val, next) {

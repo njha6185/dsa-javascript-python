@@ -57,6 +57,8 @@
  
 
 // Follow up: Could you write a solution that runs in O(m + n) time and use only O(1) memory?
+
+// Complexity: Time O(m + n) | Space O(1) | two pointers switch heads, so each walks at most m+n nodes
 /**
  * Definition for singly-linked list.
  * function ListNode(val) {

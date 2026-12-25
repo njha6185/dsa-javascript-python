@@ -40,6 +40,8 @@
 // 1 <= tokens.length <= 104
 // tokens[i] is either an operator: "+", "-", "*", or "/", or an integer in the range [-200, 200].
 
+// Complexity: Time O(n) | Space O(n) | operand stack, one pass; n = number of tokens
+
 /**
  * @param {string[]} tokens
  * @return {number}

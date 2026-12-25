@@ -17,6 +17,8 @@
 
 // 1 <= n <= 1000
 
+// Complexity: Time O(n) | Space O(n) | n recursive calls, so call-stack depth n; n = the input number
+
 
 function sumOfFirstNNumber(n) {
     if(n===1) return 1;

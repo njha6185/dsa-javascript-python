@@ -29,6 +29,8 @@
 // 1 <= words[i].length <= 50
 // x is a lowercase English letter.
 // words[i] consists only of lowercase English letters.
+
+// Complexity: Time O(k·L) | Space O(k) | scans each of k words (length up to L); the result array holds up to k indices
 var findWordsContaining = function(words, x) {
     let res=[]
     for(let i=0; i<words.length; i++){

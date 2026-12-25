@@ -25,6 +25,8 @@
 
 // 1 <= bad <= n <= 231 - 1
 
+// Complexity: Time O(log n) | Space O(1) | O(log n) isBadVersion() calls over 1..n
+
 /**
  * Definition for isBadVersion()
  * 

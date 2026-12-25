@@ -27,6 +27,8 @@
 // arr is sorted in ascending order.
 // -104 <= arr[i], x <= 104
 
+// Complexity: Time O(log n + k) | Space O(k) | binary search for the window start, then slice k elements (the result)
+
 /**
  * @param {number[]} arr
  * @param {number} k

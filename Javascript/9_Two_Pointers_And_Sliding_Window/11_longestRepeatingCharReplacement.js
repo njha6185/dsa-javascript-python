@@ -24,6 +24,8 @@
 // s consists of only uppercase English letters.
 // 0 <= k <= s.length
 
+// Complexity: Time O(n·σ) | Space O(σ) | max and sum over the counts map each step; σ = distinct letters (≤ 26), so about O(n)
+
 /**
  * @param {string} s
  * @param {number} k

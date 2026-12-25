@@ -31,6 +31,8 @@
 // 3 <= nums.length <= 3000
 // -105 <= nums[i] <= 105
 
+// Complexity: Time O(n^2) | Space O(1) extra | sort, then a two-pointer pass for each i; result list not counted
+
 /**
  * @param {number[]} nums
  * @return {number[][]}

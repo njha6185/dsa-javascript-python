@@ -11,6 +11,16 @@
 // void addAtIndex(int index, int val) Add a node of value val before the indexth node in the linked list. If index equals the length of the linked list, the node will be appended to the end of the linked list. If index is greater than the length, the node will not be inserted.
 // void deleteAtIndex(int index) Delete the indexth node in the linked list, if the index is valid.
 
+// Example 1:
+
+// Input
+// ["MyLinkedList", "addAtHead", "addAtTail", "addAtIndex", "get", "deleteAtIndex", "get"]
+// [[], [1], [3], [1, 2], [1], [1], [1]]
+// Output
+// [null, null, null, null, 2, null, 3]
+
+// Complexity: Time addAtHead O(1); get, addAtTail, addAtIndex, deleteAtIndex O(n) | Space O(1) per operation | no tail pointer, so addAtTail walks the whole list; n = number of nodes
+
 function Node(val){
     this.val=val;
     this.next=null;

@@ -37,6 +37,8 @@
 
 // Follow-up: Can you implement the stack using only one queue?
 
+// Complexity: Time push O(1); pop, top O(n^2); empty O(1) | Space O(n) | rotates the queue with n-1 shift() calls, each O(n) in JS; n = stack size
+
 
 var MyStack = function() {
     this.q1=[]

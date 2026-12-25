@@ -18,6 +18,8 @@
 // 0 <= arr.length <= 10^4
 // If target appears more than once, return the first occurrence.
 
+// Complexity: Time O(n) | Space O(1) | single loop, returns on first match; n = array length
+
 
 let arr = [4,2,0,10,8,30,5,6,7,9,1,3, -10, 11, 12, 13, 14, 15];
 

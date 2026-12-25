@@ -27,6 +27,8 @@
 
 // Follow up: Could you solve it without loops/recursion?
 
+// Complexity: Time O(log n) | Space O(log n) | halves n on each call, so recursion depth is log n; n = the input number
+
 
 var isPowerOfTwo = function(n) {
     if(n===1) return true

@@ -18,6 +18,8 @@
 
 // 0 <= n <= 20
 
+// Complexity: Time O(n) | Space O(n) | n recursive calls, call-stack depth n; n = the input number
+
 
 function factorial(n){
     if(n===0) return 1

@@ -19,6 +19,8 @@
 // 1  2  3  4
 // 1  2  3  4  5
 
+// Complexity: Time O(n^2) | Space O(n) | nested loops print n rows of up to n stars; each row string is O(n)
+
 
 /**
  

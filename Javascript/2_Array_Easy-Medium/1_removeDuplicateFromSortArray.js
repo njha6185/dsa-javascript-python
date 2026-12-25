@@ -26,6 +26,8 @@
 // -100 <= nums[i] <= 100
 // nums is sorted in non-decreasing order.
 
+// Complexity: Time O(n) | Space O(1) | two pointers in place, one pass; n = nums length
+
 
 var removeDuplicates = function(nums) {
     let x=0;

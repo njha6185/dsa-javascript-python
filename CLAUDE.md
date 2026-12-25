@@ -19,6 +19,9 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 - `docs/index.html`: page, runner, test cases.
 - `docs/visualizer.js` + `docs/visualizer.css`: step-by-step visualizer, a separate module mounted from index.html (`Visualizer.mount`). Change visualizer behaviour there, not in index.html. It also holds the debugger (breakpoints in the editor gutter, continue / step over / into / out, watches), which works on the recorded steps. index.html passes a `split` object so the visualizer can open next to the code.
 - `docs/setups.js`: LeetCode setups for questions whose input LeetCode prepares before calling the solution (cycle from `pos`, hidden `guess()` / `isBadVersion()`, intersecting lists). Each setup matches on the code, not the file path. When a new question needs such a setup, add one here.
+- Complexity: each solution file ends its problem comment block with `// Complexity: Time … | Space … | note` (Python `# Complexity: …`), describing the code as written. `update-readme.js` copies it into the README index and questions.json, and the site shows it. Add one for every new question and ask the user to confirm the values.
+- Examples in the statement (`Input: …` / `Output: …`) become test cases. For in-place problems write the output as LeetCode does: `Output: arr = [...]` or `Output: 2, nums = [1,2,_]`.
+- Site features in index.html: practice mode (solution reduced to empty functions), compare approaches (`#/compare/<path>?with=<path>`, for files of the same problem with different `-Approach` suffixes), pattern pages (`#/pattern/<slug>`, from `PATTERNS`), share-a-step links (`#/q/<path>?in=…&step=…&bp=…`).
 - Design problems (a class plus method calls) use LeetCode's two-line input, `["Class","method",...]` then `[[],[args],...]`. Methods documented `@return {void}` (or `-> None`) report `null`, as on LeetCode.
 
 ## Content rules

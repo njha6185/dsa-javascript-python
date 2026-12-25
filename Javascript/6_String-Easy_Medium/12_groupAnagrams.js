@@ -33,6 +33,8 @@
 // 0 <= strs[i].length <= 100
 // strs[i] consists of lowercase English letters.
 
+// Complexity: Time O(k·L log L) | Space O(k·L) | sorts each of k words (length up to L) to make its key; the map stores all words
+
 /**
  * @param {string[]} strs
  * @return {string[][]}

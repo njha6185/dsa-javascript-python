@@ -20,6 +20,8 @@
 // Constraints:
 
 // 0 <= x <= 231 - 1
+
+// Complexity: Time O(log x) | Space O(1) | binary search over [2, x/2]; x = the input number
 /**
  * @param {number} x
  * @return {number}

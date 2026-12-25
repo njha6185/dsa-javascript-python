@@ -20,6 +20,8 @@
 // 1 <= s1.length, s2.length <= 104
 // s1 and s2 consist of lowercase English letters.
 
+// Complexity: Time O(n + 26·m) | Space O(1) | fixed window over s2 with a 26-letter compare per step; n = s1.length, m = s2.length
+
 /**
  * @param {string} s1
  * @param {string} s2

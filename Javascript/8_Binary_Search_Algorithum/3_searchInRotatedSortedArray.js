@@ -30,6 +30,8 @@
 // nums is an ascending array that is possibly rotated.
 // -104 <= target <= 104
 
+// Complexity: Time O(log n) | Space O(1) | picks the sorted half each step; n = array length
+
 
 /**
  * @param {number[]} nums

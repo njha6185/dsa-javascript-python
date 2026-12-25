@@ -27,6 +27,8 @@
 
 // 0 <= n <= 30
 
+// Complexity: Time O(2^n) | Space O(n) | two recursive calls each time, no memo; call-stack depth n; n = the input number
+
 
 var fib = function(n) {
     if(n===0) return 0

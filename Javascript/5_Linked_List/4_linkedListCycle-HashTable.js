@@ -13,6 +13,8 @@
 // Output: true
 // Explanation: There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).
 
+// Complexity: Time O(n) | Space O(n) | a Map stores every visited node; n = number of nodes
+
 var hasCycle = function(head) {
     let pointerMap=new Map()
     let cur=head

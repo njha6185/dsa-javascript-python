@@ -21,6 +21,8 @@
 // 1 <= nums.length <= 105
 // 0 <= nums[i] <= 105
 
+// Complexity: Time O(log n) | Space O(1) | binary search using the index parity of pairs; n = array length
+
 /**
  * @param {number[]} nums
  * @return {number}

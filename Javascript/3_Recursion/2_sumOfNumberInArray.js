@@ -23,6 +23,8 @@
 // 1 <= arr.length <= 1000
 // 0 <= n < arr.length
 
+// Complexity: Time O(n) | Space O(n) | one call per index, call-stack depth n; n = array length
+
 
 function sumOfNumberInArray(arr, n){
     // console.log(arr[n], n)

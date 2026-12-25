@@ -31,6 +31,8 @@
 // 3 <= arr.length <= 105
 // 0 <= arr[i] <= 106
 // arr is guaranteed to be a mountain array.
+
+// Complexity: Time O(log n) | Space O(1) | binary search on arr[m] > arr[m-1]; n = array length
 /**
  * @param {number[]} arr
  * @return {number}

@@ -40,6 +40,8 @@
 // 1 <= s.length <= 100
 // s consists of lowercase English letters only.
 
+// Complexity: Time O(n) | Space O(1) | one pass counting letters; the map holds at most 26 letters; n = string length
+
 var maxFreqSum = function(s) {
     let freqMap=new Map()
     let maxVowelFreq=0

@@ -25,6 +25,8 @@
 // 0 <= s.length <= 105
 // s consists of English letters, digits, symbols and spaces.
 
+// Complexity: Time O(n) | Space O(min(n, σ)) | sliding window with a Map of each char's last index; σ = character set size
+
 /**
  * @param {string} s
  * @return {number}

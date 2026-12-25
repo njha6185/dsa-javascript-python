@@ -21,6 +21,8 @@
 
 // 0 <= num <= 2^31 - 1
 
+// Complexity: Time O(d) | Space O(1) | reverses the number one digit per loop; d = digits in num = O(log num)
+
 
 const nnumber=101;
 

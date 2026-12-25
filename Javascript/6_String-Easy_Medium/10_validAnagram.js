@@ -20,6 +20,8 @@
 
 // 1 <= s.length, t.length <= 5 * 104
 // s and t consist of lowercase English letters.
+
+// Complexity: Time O(n) | Space O(1) | letter-count maps, at most 26 letters each; n = string length
  
 
 

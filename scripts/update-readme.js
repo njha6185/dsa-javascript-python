@@ -25,6 +25,14 @@ const title = (file) => {
   return variant.length ? `${words(name)} (${words(variant.join(' '))})` : words(name);
 };
 
+// "// Complexity: Time O(n) | Space O(1) | note" (or "# Complexity: ..." in Python) -> { time, space, note }
+const complexity = (file) => {
+  const m = fs.readFileSync(file, 'utf8').match(/^\s*(?:\/\/|#)\s*Complexity:\s*(.+)$/m);
+  if (!m) return null;
+  const [t, sp, ...note] = m[1].split('|').map((x) => x.trim());
+  return { time: t.replace(/^Time\s*/i, ''), space: (sp || '').replace(/^Space\s*/i, ''), note: note.join(' | ') };
+};
+
 let out = '';
 let total = 0;
 const summary = [];
@@ -47,12 +55,17 @@ for (const [dir, label] of Object.entries(LANGS)) {
     langEntry.topics.push({
       dir: topic,
       name: pretty(topic),
-      questions: files.map((f) => ({ file: f, title: title(f), path: `${dir}/${topic}/${f}` })),
+      questions: files.map((f) => {
+        const c = complexity(path.join(langPath, topic, f));
+        return { file: f, title: title(f), path: `${dir}/${topic}/${f}`, ...(c ? { time: c.time, space: c.space, cnote: c.note } : {}) };
+      }),
     });
-    section += `\n<details>\n<summary><b>${pretty(topic)}</b> (${files.length})</summary>\n\n| # | Problem | Solution |\n|---|---------|----------|\n`;
+    section += `\n<details>\n<summary><b>${pretty(topic)}</b> (${files.length})</summary>\n\n| # | Problem | Time | Space | Solution |\n|---|---------|------|-------|----------|\n`;
     files.forEach((f, i) => {
       const link = encodeURI(`${dir}/${topic}/${f}`).replace(/'/g, '%27');
-      section += `| ${i + 1} | ${title(f)} | [${f}](${link}) |\n`;
+      const c = complexity(path.join(langPath, topic, f));
+      const cell = (x) => (x ? x.replace(/\|/g, '\\|') : '');
+      section += `| ${i + 1} | ${title(f)} | ${cell(c && c.time)} | ${cell(c && c.space)} | [${f}](${link}) |\n`;
     });
     section += `\n</details>\n`;
   }

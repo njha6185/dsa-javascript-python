@@ -35,6 +35,8 @@
 // All the integers of nums are unique.
 // nums is sorted and rotated between 1 and n times.
 
+// Complexity: Time O(log n) | Space O(1) | halves toward the unsorted side; n = array length
+
 /**
  * @param {number[]} nums
  * @return {number}

@@ -48,6 +48,8 @@
 
 // Follow-up: Can you come up with an algorithm that is less than O(n2) time complexity?
 
+// Complexity: Time O(n) | Space O(n) | one pass with a Map of value to index
+
 var twoSum = function (nums, target) {
     const seen = new Map()   // value → index
     for (let i = 0; i < nums.length; i++) {

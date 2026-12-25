@@ -22,6 +22,8 @@
 // 1 <= Node.val <= 50
 // 0 <= val <= 50
 
+// Complexity: Time O(n) | Space O(1) | dummy node plus one pass unlinking matching nodes; n = number of nodes
+
 
 /**
  * Definition for singly-linked list.

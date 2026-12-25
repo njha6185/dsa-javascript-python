@@ -35,6 +35,8 @@
 
 // Follow up: Could you find an O(nums1.length + nums2.length) solution?
 
+// Complexity: Time O(n+m) | Space O(n+m) | monotonic stack and map over nums2 (n), then lookups for nums1 (m)
+
 /**
  * @param {number[]} nums1
  * @param {number[]} nums2

@@ -22,6 +22,8 @@
 // 1 <= nums.length <= 104
 // -109 <= nums[i] <= 109
 
+// Complexity: Time O(n) | Space O(n) | loops 2n times with i % n and a monotonic stack; n = array length
+
 /**
  * @param {number[]} nums
  * @return {number[]}

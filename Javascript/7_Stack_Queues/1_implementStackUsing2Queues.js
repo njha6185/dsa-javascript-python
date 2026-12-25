@@ -35,6 +35,8 @@
 // At most 100 calls will be made to push, pop, top, and empty.
 // All the calls to pop and top are valid.
 
+// Complexity: Time push O(1); pop, top O(n^2); empty O(1) | Space O(n) | pop/top move n-1 items with shift(), and each shift() is O(n) in JS; n = stack size
+
 
 var MyStack = function() {
     this.q1=[]

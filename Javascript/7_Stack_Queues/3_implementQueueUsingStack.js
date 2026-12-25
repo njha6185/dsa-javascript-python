@@ -38,6 +38,8 @@
 
 // Follow-up: Can you implement the queue such that each operation is amortized O(1) time complexity? In other words, performing n operations will take overall O(n) time even if one of those operations may take longer.
 
+// Complexity: Time push O(1); pop, peek O(1) amortized (O(n) worst); empty O(1) | Space O(n) | s1 is moved into s2 only when s2 is empty, so each item moves once; n = queue size
+
 
 var MyQueue = function() {
     this.s1=[]

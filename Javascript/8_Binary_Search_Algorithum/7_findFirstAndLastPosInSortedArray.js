@@ -27,6 +27,8 @@
 // nums is a non-decreasing array.
 // -109 <= target <= 109
 
+// Complexity: Time O(log n) | Space O(1) | two binary searches, one for the first and one for the last position
+
 /**
  * @param {number[]} nums
  * @param {number} target

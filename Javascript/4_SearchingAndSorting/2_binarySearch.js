@@ -23,6 +23,8 @@
 // All the integers in nums are unique.
 // nums is sorted in ascending order.
 
+// Complexity: Time O(log n) | Space O(1) | halves the range each step; n = nums length
+
 
 var search = function(nums, target) {
     let start=0

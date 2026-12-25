@@ -21,6 +21,8 @@
 // Explanation: s is an empty string "" after removing non-alphanumeric characters.
 // Since an empty string reads the same forward and backward, it is a palindrome.
 
+// Complexity: Time O(n) | Space O(n) | builds a cleaned lowercase copy, then two pointers; n = string length
+
 /**
  * @param {string} s
  * @return {boolean}

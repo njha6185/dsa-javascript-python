@@ -21,6 +21,8 @@
 // 0 <= strs[i].length <= 200
 // // strs[i] consists of only lowercase English letters if it is non-empty.
 
+// Complexity: Time O(k·p) | Space O(p) | compares column by column; k = number of strings, p = prefix length
+
 /**
  * @param {string[]} strs
  * @return {string}

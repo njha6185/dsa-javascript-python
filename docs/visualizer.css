@@ -188,3 +188,16 @@
 .vz-tip { position: fixed; z-index: 1000; max-width: 460px; padding: 7px 10px; border-radius: 8px; background: #1d1f27; color: #f2f3f7; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,.25); pointer-events: none; word-break: break-all; }
 .vz-tip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #9fe6b8; }
 .vz-tip span { display: block; margin-top: 3px; color: #9aa0b4; font-size: 11px; }
+
+/* conditional breakpoints, stale banner, lines that never ran */
+.vz-bp.cond, .vz-bpdot.cond { background: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,.25); }
+.vz-bp.cond::after { content: "?"; display: block; font: 700 8px/10px sans-serif; color: #fff; text-align: center; }
+.vz-bpc { color: #d97706; font-weight: 600; font-size: 11.5px; }
+.vz-stale { padding: 8px 14px; background: rgba(245,158,11,.12); border-bottom: 1px solid rgba(245,158,11,.35); font-size: 13px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vz-stale[hidden] { display: none; }
+.CodeMirror .vz-cold { background: repeating-linear-gradient(135deg, rgba(148,163,184,.10) 0 6px, transparent 6px 12px); }
+.CodeMirror .vz-cold .cm-variable, .CodeMirror .vz-cold span { opacity: .55; }
+.CodeMirror .vz-cold-g .CodeMirror-linenumber { text-decoration: line-through; opacity: .6; }
+.vz-sw.cold { background: repeating-linear-gradient(135deg, rgba(148,163,184,.35) 0 4px, transparent 4px 8px); }
+.vz-cold-list { display: grid; gap: 3px; margin-bottom: 10px; font-size: 12.5px; }
+.vz-cold-list > div { display: flex; gap: 10px; align-items: baseline; }

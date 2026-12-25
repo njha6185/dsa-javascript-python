@@ -26,6 +26,8 @@
 // 2 <= n <= 105
 // 0 <= height[i] <= 104
 
+// Complexity: Time O(n) | Space O(1) | two pointers; the shorter side moves inward each step
+
 /**
  * @param {number[]} height
  * @return {number}

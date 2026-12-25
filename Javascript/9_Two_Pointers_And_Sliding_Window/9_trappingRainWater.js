@@ -20,6 +20,8 @@
 // 1 <= n <= 2 * 104
 // 0 <= height[i] <= 105
 
+// Complexity: Time O(n) | Space O(n) | prefix-max and suffix-max arrays, then one summing pass
+
 /**
  * @param {number[]} height
  * @return {number}

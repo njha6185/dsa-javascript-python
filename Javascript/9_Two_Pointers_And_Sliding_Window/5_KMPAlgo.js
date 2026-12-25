@@ -20,6 +20,8 @@
 // 1 <= haystack.length, needle.length <= 104
 // haystack and needle consist of only lowercase English characters.
 
+// Complexity: Time O(h + n) | Space O(n) | LPS array O(n), then one scan of the haystack O(h)
+
 /**
  * @param {string} haystack
  * @param {string} needle

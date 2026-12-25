@@ -32,6 +32,8 @@
 // s[i] is either 'L' or 'R'.
 // s is a balanced string.
 
+// Complexity: Time O(n) | Space O(1) | one pass with a running balance counter; n = string length
+
 
 var balancedStringSplit = function(s) {
     let bCount=0

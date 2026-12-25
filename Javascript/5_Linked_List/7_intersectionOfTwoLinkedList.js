@@ -58,6 +58,8 @@
 
 // Follow up: Could you write a solution that runs in O(m + n) time and use only O(1) memory?
 
+// Complexity: Time O(m+n) | Space O(1) | two pointers switch lists (the active version); the Set version above it uses O(m+n) space; m, n = list lengths
+
 var getIntersectionNode = function(headA, headB) {
     const nodeSet= new Set()
     while(headA || headB){

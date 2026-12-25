@@ -25,6 +25,8 @@
 // The number of nodes in the linked list is in the range [0, 104].
 // -106 <= Node.val <= 106
 
+// Complexity: Time O(n) | Space O(1) | relinks odd and even nodes in place in one pass; n = number of nodes
+
 /**
  * Definition for singly-linked list.
  * function ListNode(val, next) {

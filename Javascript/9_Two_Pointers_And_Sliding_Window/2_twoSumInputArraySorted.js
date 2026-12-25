@@ -35,6 +35,8 @@
 // -1000 <= target <= 1000
 // The tests are generated such that there is exactly one solution.
 
+// Complexity: Time O(n) | Space O(1) | two pointers moving inward on the sorted array
+
 /**
  * @param {number[]} numbers
  * @param {number} target

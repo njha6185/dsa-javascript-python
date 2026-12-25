@@ -37,6 +37,8 @@
 // Methods pop, top and getMin operations will always be called on non-empty stacks.
 // At most 3 * 104 calls will be made to push, pop, top, and getMin.
 
+// Complexity: Time push, pop, top, getMin O(1) | Space O(n) | stores [value, minSoFar] pairs; n = number of elements
+
 
 var MinStack = function() {
     this.s=[]

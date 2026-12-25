@@ -13,6 +13,8 @@
 // Output: true
 // Explanation: There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).
 
+// Complexity: Time O(n) | Space O(1) | slow/fast pointers; fast meets slow within O(n) steps; n = number of nodes
+
 var hasCycle = function(head) {
     let slowptr=head
     let fastptr=head

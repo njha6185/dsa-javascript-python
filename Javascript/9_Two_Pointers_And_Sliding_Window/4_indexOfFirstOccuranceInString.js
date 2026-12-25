@@ -20,6 +20,8 @@
 // 1 <= haystack.length, needle.length <= 104
 // haystack and needle consist of only lowercase English characters.
 
+// Complexity: Time O(h·n) | Space O(n) | brute force: each start compares up to n chars; h = haystack length, n = needle length
+
 /**
  * @param {string} haystack
  * @param {string} needle

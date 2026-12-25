@@ -17,6 +17,8 @@
 
 // 2 <= list.length <= 10^4
 
+// Complexity: Time O(n) | Space O(1) | one pass with two trackers; n = list length
+
 
 const list = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 

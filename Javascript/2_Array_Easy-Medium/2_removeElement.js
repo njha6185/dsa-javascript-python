@@ -27,6 +27,8 @@
 // 0 <= nums[i] <= 50
 // 0 <= val <= 100
 
+// Complexity: Time O(n) | Space O(1) | write pointer overwrites in place, one pass; n = nums length
+
 
 var removeElement = function(nums, val) {
     let x=0;

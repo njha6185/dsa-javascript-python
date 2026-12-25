@@ -29,6 +29,8 @@
 // -104 <= nums[i] <= 104
 // 1 <= k <= nums.length
 
+// Complexity: Time O(n·k) | Space O(k) | monotonic deque, but q.shift() costs O(k) in JS; k = window size (O(n) with a real deque)
+
 /**
  * @param {number[]} nums
  * @param {number} k

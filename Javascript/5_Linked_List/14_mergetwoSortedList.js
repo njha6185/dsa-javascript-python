@@ -27,6 +27,8 @@
 // -100 <= Node.val <= 100
 // Both list1 and list2 are sorted in non-decreasing order.
 
+// Complexity: Time O(m+n) | Space O(m+n) | builds new nodes for the result instead of relinking; m, n = list lengths
+
 /**
  * Definition for singly-linked list.
  * function ListNode(val, next) {

@@ -20,6 +20,8 @@
 // s consists of only lowercase English letters.
 // 1 <= k <= 104
 
+// Complexity: Time O(n) | Space O(n) | split into an array, swap inside each 2k block, join; n = string length (the console.log inside the loop adds extra work)
+
 var reverseStr = function(s, k) {
     s=s.split("")
     for(let i=0; i<s.length; i=i+(2*k)){

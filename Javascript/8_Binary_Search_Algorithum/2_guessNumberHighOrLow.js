@@ -31,6 +31,8 @@
 
 // 1 <= n <= 231 - 1
 // 1 <= pick <= n
+
+// Complexity: Time O(log n) | Space O(1) | O(log n) guess() calls over the range 1..n
 /** 
  * Forward declaration of guess API.
  * @param {number} num   your guess

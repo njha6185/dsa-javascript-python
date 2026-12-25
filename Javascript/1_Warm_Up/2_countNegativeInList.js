@@ -17,6 +17,8 @@
 // 0 <= arr.length <= 10^4
 // 0 is not a negative number.
 
+// Complexity: Time O(n) | Space O(1) | one pass over the array counting negatives; n = array length
+
 
 const arr = [4,2,0,-10,8,-30,5,6,-7,9,1,3, -10, 11, 12, 13, 14, 15];
 

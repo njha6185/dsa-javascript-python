@@ -20,6 +20,8 @@
 // -100 <= Node.val <= 100
 // 0 <= k <= 2 * 109
 
+// Complexity: Time O(n) | Space O(1) | count the length, k %= n, then find the split point; n = number of nodes
+
 /**
  * Definition for singly-linked list.
  * function ListNode(val, next) {

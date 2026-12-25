@@ -26,6 +26,8 @@
 // 0 <= Node.val <= 9
 // It is guaranteed that the list represents a number that does not have leading zeros.
 
+// Complexity: Time O(max(m,n)) | Space O(max(m,n)) | space is the new result list; m, n = lengths of l1 and l2
+
 /**
  * Definition for singly-linked list.
  * function ListNode(val, next) {

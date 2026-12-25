@@ -34,6 +34,8 @@
 // 1 <= m, n <= 10
 // grid[i][j] is 0, 1, or 2.
 
+// Complexity: Time O((m·n)^2) | Space O(m·n) | BFS on an m×n grid; q.shift() is O(queue length) in JS (O(m·n) with a real queue)
+
 /**
  * @param {number[][]} grid
  * @return {number}

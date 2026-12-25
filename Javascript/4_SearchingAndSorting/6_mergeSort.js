@@ -17,7 +17,8 @@
 // Constraints:
 
 // 0 <= arr.length <= 10^5
-// Time complexity: O(n log n), extra space: O(n)
+
+// Complexity: Time O(n log n) | Space O(n) | log n levels of splitting, O(n) merge work per level; slices and merged arrays use O(n); n = array length
 
 
 const arr=[8,4,5,6,9,1,3,16]

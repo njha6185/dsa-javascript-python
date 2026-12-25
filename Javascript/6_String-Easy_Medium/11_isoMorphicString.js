@@ -43,6 +43,8 @@
 // t.length == s.length
 // s and t consist of any valid ascii character.
 
+// Complexity: Time O(n) | Space O(1) | two maps character to character, bounded by the character set; n = string length
+
 var isIsomorphic = function(s, t) {
     if(s.length!=t.length) return false
     let r=new Map()

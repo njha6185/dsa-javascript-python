@@ -21,6 +21,8 @@
 // 1 <= temperatures.length <= 105
 // // 30 <= temperatures[i] <= 100
 
+// Complexity: Time O(n) | Space O(n) | monotonic stack of indices, each pushed and popped once; includes the result array
+
 /**
  * @param {number[]} temperatures
  * @return {number[]}

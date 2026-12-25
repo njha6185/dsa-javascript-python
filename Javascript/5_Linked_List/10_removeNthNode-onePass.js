@@ -27,6 +27,8 @@
 
 // Follow up: Could you do this in one pass?
 
+// Complexity: Time O(L) | Space O(1) | two pointers n apart, one pass; L = number of nodes
+
 
 /**
  * Definition for singly-linked list.

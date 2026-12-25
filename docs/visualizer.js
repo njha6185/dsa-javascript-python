@@ -60,6 +60,8 @@
       const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', locations: true, allowReturnOutsideFunction: true, allowHashBang: true });
       const ins = [];
       const add = (pos, prio, text) => ins.push({ pos, prio, text, seq: ins.length });
+      const exec = new Set(); // lines inside functions that can run (for "lines that never ran")
+      const inFn = () => scopes.length > 1;
       const scopes = [declNames(ast)];
       const hasThis = [false];
       const visible = () => {
@@ -90,11 +92,13 @@
         if (s.type === 'FunctionDeclaration' || s.type === 'EmptyStatement' || s.type === 'ClassDeclaration') return;
         if (wrapped) { add(s.start, 4, '{'); add(s.end, 1, '}'); }
         // if / while record their condition result instead (see __cond), so skip the plain step
+        if (inFn()) exec.add(s.loc.start.line);
         if (s.type === 'IfStatement' || s.type === 'WhileStatement') return;
         add(s.start, 5, '__t(' + s.loc.start.line + ',' + J(kindOf(s)) + ',' + snap() + ');');
       }
       function cond(test, line, kind) {
         if (!test) return;
+        if (inFn()) exec.add(line);
         add(test.start, 7, '__cond(' + line + ',' + J(kind) + ',' + J(src.slice(test.start, test.end)) + ',' + snap() + ',(');
         add(test.end, 0, '))');
       }
@@ -146,6 +150,7 @@
       ins.sort((a, b) => a.pos - b.pos || a.prio - b.prio || a.seq - b.seq);
       let out = '', last = 0;
       for (const x of ins) { out += src.slice(last, x.pos) + x.text; last = x.pos; }
+      instrument.exec = [...exec];
       return out + src.slice(last);
     }
 
@@ -266,7 +271,7 @@
         if (err === LIMIT) truncated = true;
         else error = err && err.name ? err.name + ': ' + err.message : String(err);
       }
-      postMessage({ kind: 'trace', steps, logs, error, truncated });
+      postMessage({ kind: 'trace', steps, logs, error, truncated, exec: instrument.exec || [] });
     };
   }
 
@@ -419,7 +424,19 @@
     '    finally:',
     '        sys.settrace(None)',
     '        sys.stdout = old',
-    '    return json.dumps({"steps": steps, "logs": logs, "error": error, "truncated": truncated})',
+    '    exe = set()',
+    '    def lines_of(co):',
+    '        for c in co.co_consts:',
+    '            if hasattr(c, "co_lines"):',
+    '                for (_, _, ln) in c.co_lines():',
+    '                    if ln:',
+    '                        exe.add(ln)',
+    '                lines_of(c)',
+    '    try:',
+    '        lines_of(compile(code, "<user>", "exec"))',
+    '    except Exception:',
+    '        pass',
+    '    return json.dumps({"steps": steps, "logs": logs, "error": error, "truncated": truncated, "exec": sorted(exe)})',
   ].join('\n');
 
   function pyTracerWorker(PYODIDE_URL, PY_TRACE, MAX_STEPS) {
@@ -731,6 +748,8 @@
     '<div>Call stack = functions that are running; the newest (bottom) is the one running now</div>' +
     '<div><span class="vz-bpdot"></span>Breakpoint: click a line number to pause there; ⏵ Continue jumps to the next one</div>' +
     '<div>Hover a variable name in the code to see its value at this step</div>' +
+    '<div><span class="vz-bpdot cond"></span>Conditional breakpoint: right-click (or Shift+click) a line number; it pauses only when your condition is true</div>' +
+    '<div><span class="vz-sw cold"></span>Grey line (Advanced on) = this line never ran with this input</div>' +
     '</div>';
 
   // ---- Debugger helpers ----
@@ -794,7 +813,8 @@
     try {
       // eslint-disable-next-line no-new-func
       const f = new Function('__s', 'with (__s) { return (' + src + '\n); }');
-      return { ok: true, text: showVal(f(scope)) };
+      const value = f(scope);
+      return { ok: true, value, text: showVal(value) };
     } catch (e) {
       return { ok: false, text: e instanceof ReferenceError ? e.message.replace(/ is not defined/, ' does not exist at this step') : e.message };
     }
@@ -835,6 +855,7 @@
         <label class="vz-check" title="Plain-English explanation of every step"><input type="checkbox" class="vz-opt-explain"> Explain</label>
         <label class="vz-check" title="Line counts, variable history and raw data"><input type="checkbox" class="vz-opt-adv"> Advanced</label>
         <button class="btn small vz-help" title="What do the colours mean?">?</button>
+        ${opts.shareUrl ? '<button class="btn small vz-share" title="Copy a link that opens this question at this input and step">🔗 Share step</button>' : ''}
       </div>
       <div class="vz-legend-wrap" hidden>${LEGEND}</div>
       <div class="vz-debug">
@@ -842,6 +863,7 @@
         <form class="vz-wform"><input class="vz-winput" placeholder="👁 Watch an expression, e.g. ${isPy ? 'nums[i] + 1  or  len(stack)' : 'nums[i] + 1  or  map.get(x)'}" autocomplete="off" spellcheck="false"><button class="btn small" type="submit">Add watch</button></form>
         <div class="vz-wlist"></div>
       </div>
+      <div class="vz-stale" hidden>✎ The code changed since this run, so the line highlight is paused. <button class="btn small vz-rerun">◉ Visualize again</button></div>
       <div class="vz-body"><div class="vz-hint">Pick an input and click <b>Visualize</b>. The code runs once and every line it executes is recorded, so you can step forward and back and watch the variables, pointers and data structures change. Edit the code first if you like.</div></div>
       </div>`;
     const rootEl = container.querySelector('.vz-root'); // may move (side-by-side), so query inside it
@@ -853,6 +875,8 @@
     let pauseMsg = '';
     const watches = [];
     const bpHandles = new Set(); // CodeMirror line handles, so breakpoints follow the code when lines are added
+    const bpCond = new Map(); // handle -> condition text (conditional breakpoints)
+    let execLines = [], runDone = false, coldMarked = [], pendingStep = null;
     const tip = document.createElement('div'); tip.className = 'vz-tip'; tip.hidden = true; document.body.appendChild(tip);
 
     function refreshInputs() {
@@ -903,15 +927,38 @@
       bpHandles.forEach((h) => { const n = cm.getLineNumber(h); if (n == null) bpHandles.delete(h); else out.add(n + 1); });
       return out;
     }
-    function toggleBp(line0) {
+    function setBp(line0, on, cond) {
       const h = cm.getLineHandle(line0);
-      if (bpHandles.has(h)) { bpHandles.delete(h); cm.setGutterMarker(h, 'vz-bp-gutter', null); }
-      else { bpHandles.add(h); const d = document.createElement('div'); d.className = 'vz-bp'; d.title = 'Breakpoint (click to remove)'; cm.setGutterMarker(h, 'vz-bp-gutter', d); }
+      if (!h) return;
+      if (!on) { bpHandles.delete(h); bpCond.delete(h); cm.setGutterMarker(h, 'vz-bp-gutter', null); }
+      else {
+        bpHandles.add(h);
+        if (cond) bpCond.set(h, cond); else bpCond.delete(h);
+        const d = document.createElement('div'); d.className = 'vz-bp' + (cond ? ' cond' : '');
+        d.title = cond ? 'Pauses only when ' + cond + ' (right-click to edit, click to remove)' : 'Breakpoint (click to remove, right-click to add a condition)';
+        cm.setGutterMarker(h, 'vz-bp-gutter', d);
+      }
       renderDebug();
     }
+    function toggleBp(line0) { setBp(line0, !bpHandles.has(cm.getLineHandle(line0))); }
+    function editCond(line0) {
+      const h = cm.getLineHandle(line0);
+      const cur = bpCond.get(h) || '';
+      const c = prompt('Pause on line ' + (line0 + 1) + ' only when this is true (leave empty for a normal breakpoint):\ne.g. ' + (isPy ? 'i == 3   or   len(stack) > 2' : 'i === 3   or   map.size > 2'), cur);
+      if (c === null) return;
+      setBp(line0, true, c.trim());
+    }
+    const condOf = (line) => { for (const h of bpHandles) if (cm.getLineNumber(h) === line - 1) return bpCond.get(h) || ''; return ''; };
     // A "hit" is the first step of a visit to a line (a for-header records its check right after its start).
-    const isHit = (j, set) => { const s = steps[j]; if (!s || !s.line || s.final || !set.has(s.line)) return false; const p = steps[j - 1]; return !(p && p.line === s.line && p.stack.length === s.stack.length); };
-    function hitCount(j) { let c = 0; for (let x = 0; x <= j; x++) if (steps[x].line === steps[j].line && isHit(x, new Set([steps[j].line]))) c++; return c; }
+    const isVisit = (j, set) => { const s = steps[j]; if (!s || !s.line || s.final || !set.has(s.line)) return false; const p = steps[j - 1]; return !(p && p.line === s.line && p.stack.length === s.stack.length); };
+    const isHit = (j, set) => {
+      if (!isVisit(j, set)) return false;
+      const c = condOf(steps[j].line);
+      if (!c) return true;
+      const r = evalWatch(c, steps[j], isPy);
+      return r.ok && !!r.value;
+    };
+    function hitCount(j) { let c = 0; const one = new Set([steps[j].line]); for (let x = 0; x <= j; x++) if (steps[x].line === steps[j].line && isVisit(x, one)) c++; return c; }
     function pauseAt(j, why) { pauseMsg = why; go(j); }
     function cont(dir) {
       if (!steps.length) return;
@@ -920,7 +967,7 @@
       if (!set.size) { pauseMsg = '<div class="vz-pause">No breakpoints yet. Click a line number in the code to add one (a red dot appears).</div>'; return dir > 0 ? go(steps.length - 1) : go(0); }
       if (codeAtRun !== cm.getValue()) { pauseMsg = '<div class="vz-pause">The code changed since this run. Click <b>Visualize</b> again so the breakpoints match.</div>'; return go(k); }
       for (let j = k + dir; j >= 0 && j < steps.length; j += dir) {
-        if (isHit(j, set)) return pauseAt(j, '<div class="vz-pause">⏸ Paused at the breakpoint on <b>line ' + steps[j].line + '</b> (visit #' + hitCount(j) + ').</div>');
+        if (isHit(j, set)) { const c = condOf(steps[j].line); return pauseAt(j, '<div class="vz-pause">⏸ Paused at the breakpoint on <b>line ' + steps[j].line + '</b> (visit #' + hitCount(j) + ')' + (c ? ', because <code>' + esc(c) + '</code> is true' : '') + '.</div>'); }
       }
       if (dir > 0) pauseAt(steps.length - 1, '<div class="vz-pause">▶ No more breakpoints were reached, so the run finished.</div>');
       else pauseAt(0, '<div class="vz-pause">No earlier breakpoint. Back at the start.</div>');
@@ -942,11 +989,23 @@
       go(j);
     }
 
+    function unmarkCold() { coldMarked.forEach((h) => { cm.removeLineClass(h, 'background', 'vz-cold'); cm.removeLineClass(h, 'gutter', 'vz-cold-g'); }); coldMarked = []; }
+    function coldLines() {
+      if (!runDone || !execLines.length) return [];
+      const hit = new Set(steps.map((s) => s.line));
+      return execLines.filter((l) => !hit.has(l));
+    }
+    function markCold() {
+      unmarkCold();
+      if (!q('.vz-opt-adv').checked || cm.getValue() !== codeAtRun) return;
+      coldLines().forEach((l) => { const h = cm.getLineHandle(l - 1); if (h) { cm.addLineClass(h, 'background', 'vz-cold'); cm.addLineClass(h, 'gutter', 'vz-cold-g'); coldMarked.push(h); } });
+    }
+
     function renderDebug() {
       const set = [...bpLines()].sort((a, b) => a - b);
       q('.vz-bps').innerHTML = '<span class="vz-h">🐞 Breakpoints</span>' + (set.length
-        ? set.map((n) => '<button class="vz-bpchip" data-ln="' + n + '" title="Click to remove"><span class="vz-bpdot"></span>line ' + n + ' <code>' + esc((cm.getLine(n - 1) || '').trim().slice(0, 32)) + '</code> ✕</button>').join('')
-        : '<span class="vz-sub">none. Click a line number in the code to pause there, then use ⏵ Continue (F8).</span>');
+        ? set.map((n) => { const c = condOf(n); return '<button class="vz-bpchip" data-ln="' + n + '" title="Click to remove · right-click to set a condition"><span class="vz-bpdot' + (c ? ' cond' : '') + '"></span>line ' + n + ' <code>' + esc((cm.getLine(n - 1) || '').trim().slice(0, 32)) + '</code>' + (c ? ' <b class="vz-bpc">when ' + esc(c) + '</b>' : '') + ' ✕</button>'; }).join('')
+        : '<span class="vz-sub">none. Click a line number in the code to pause there (right-click for a condition), then use ⏵ Continue (F8).</span>');
       const st = steps[k];
       q('.vz-wlist').innerHTML = watches.map((w, i) => {
         const r = st ? evalWatch(w, st, isPy) : { ok: true, text: '(run Visualize first)' };
@@ -954,14 +1013,17 @@
       }).join('');
     }
     q('.vz-bps').onclick = (e) => { const b = e.target.closest('.vz-bpchip'); if (b) toggleBp(+b.dataset.ln - 1); };
+    q('.vz-bps').oncontextmenu = (e) => { const b = e.target.closest('.vz-bpchip'); if (b) { e.preventDefault(); editCond(+b.dataset.ln - 1); } };
     q('.vz-wlist').onclick = (e) => { const b = e.target.closest('.vz-wdel'); if (b) { watches.splice(+b.dataset.i, 1); renderDebug(); } };
     q('.vz-wform').onsubmit = (e) => { e.preventDefault(); const i = q('.vz-winput'); const v = i.value.trim(); if (v && !watches.includes(v)) watches.push(v); i.value = ''; renderDebug(); };
 
     // breakpoint gutter
     const gut = cm.getOption('gutters') || [];
     if (!gut.includes('vz-bp-gutter')) cm.setOption('gutters', ['vz-bp-gutter', ...gut.filter((g) => g !== 'vz-bp-gutter'), ...(gut.includes('CodeMirror-linenumbers') ? [] : ['CodeMirror-linenumbers'])]);
-    const onGutter = (_cm, line) => toggleBp(line);
+    const onGutter = (_cm, line, _g, e) => { if (e && e.shiftKey) editCond(line); else toggleBp(line); };
+    const onGutterMenu = (_cm, line, _g, e) => { e.preventDefault(); editCond(line); };
     cm.on('gutterClick', onGutter);
+    cm.on('gutterContextMenu', onGutterMenu);
 
     // hover a variable in the editor -> its value at the current step
     const wrap = cm.getWrapperElement();
@@ -1013,6 +1075,12 @@
         });
         h += '</div>';
       }
+      if (runDone && execLines.length) {
+        const cold = coldLines();
+        h += '<div class="vz-h">Lines that never ran <span class="vz-sub">(with this input, greyed out in the code)</span></div>' + (cold.length
+          ? '<div class="vz-cold-list">' + cold.map((l) => '<div><span class="vz-hl">line ' + l + '</span><code>' + esc((lines[l - 1] || '').trim().slice(0, 70)) + '</code></div>').join('') + '</div>'
+          : '<div class="vz-sub">Every line inside the functions ran at least once.</div>');
+      } else if (steps.length) h += '<div class="vz-sub" style="margin:8px 0">“Lines that never ran” is shown only when the run finishes without an error or the step limit.</div>';
       h += '<details class="vz-raw"><summary>Raw data for this step</summary><pre>' + esc(JSON.stringify({ line: st.line, kind: st.kind, condition: st.cond, call: st.call, returns: st.ret ? primText(st.ret) : undefined, callStack: st.stack, variables: Object.fromEntries(Object.entries(st.vars).map(([n, v]) => [n, primText(v)])) }, null, 2)) + '</pre></details></div>';
       return h;
     }
@@ -1076,6 +1144,8 @@
       clearTimeout(killTimer);
       setBusy(false);
       steps = msg.steps || []; logs = msg.logs || []; k = 0;
+      execLines = msg.exec || []; runDone = !msg.error && !msg.truncated && steps.length > 0 && !!steps[steps.length - 1].final;
+      q('.vz-stale').hidden = true;
       lines = codeAtRun.split('\n');
       q('.vz-slider').max = Math.max(0, steps.length - 1);
       note = '';
@@ -1086,12 +1156,14 @@
         q('.vz-pos').textContent = '0 / 0';
         return;
       }
+      markCold();
+      if (pendingStep != null) { const s = pendingStep; pendingStep = null; return go(Math.min(steps.length - 1, Math.max(0, s - 1))); }
       if (bpLines().size) { k = 0; cont(1); if (k === steps.length - 1 && !isHit(k, bpLines())) { pauseMsg = '<div class="vz-pause">None of your breakpoints were reached with this input, so you are seeing the end of the run.</div>'; go(k); } }
       else go(0);
     }
 
     function run() {
-      stopPlay(); unmark();
+      stopPlay(); unmark(); unmarkCold(); runDone = false;
       refreshInputs();
       const sel = q('.vz-input').value;
       const inp = getInputs();
@@ -1147,7 +1219,16 @@
     q('.vz-out').onclick = stepOut;
     q('.vz-slider').oninput = (e) => { stopPlay(); go(+e.target.value); };
     q('.vz-opt-explain').onchange = (e) => { setPref('explain', e.target.checked); if (steps.length) render(steps[k], steps[k - 1]); };
-    q('.vz-opt-adv').onchange = (e) => { setPref('adv', e.target.checked); if (steps.length) render(steps[k], steps[k - 1]); };
+    q('.vz-opt-adv').onchange = (e) => { setPref('adv', e.target.checked); markCold(); if (steps.length) render(steps[k], steps[k - 1]); };
+    q('.vz-rerun').onclick = () => run();
+    if (opts.shareUrl) q('.vz-share').onclick = async () => {
+      const b = q('.vz-share');
+      const sel = q('.vz-input').value;
+      const bps = [...bpLines()].sort((a, c) => a - c).map((n) => { const c = condOf(n); return c ? n + ':' + c : String(n); });
+      const url = opts.shareUrl({ input: sel === 'whole' ? 'whole' : +sel, step: steps.length ? k + 1 : 0, bps });
+      try { await navigator.clipboard.writeText(url); b.textContent = '✓ Link copied'; } catch (e) { prompt('Copy this link:', url); }
+      setTimeout(() => { b.textContent = '🔗 Share step'; }, 1800);
+    };
     q('.vz-help').onclick = () => { const w = q('.vz-legend-wrap'); w.hidden = !w.hidden; };
     const onKey = (e) => {
       if (!rootEl.offsetParent || !steps.length) return;
@@ -1163,7 +1244,13 @@
       else if (e.key === ' ') { e.preventDefault(); play(); }
     };
     document.addEventListener('keydown', onKey);
-    cm.on('change', () => { if (marked !== null && cm.getValue() !== codeAtRun) unmark(); });
+    const onChange = () => {
+      const stale = steps.length > 0 && cm.getValue() !== codeAtRun;
+      q('.vz-stale').hidden = !stale;
+      if (stale) { unmark(); unmarkCold(); tip.hidden = true; }
+      else if (steps.length && marked === null) { go(k); markCold(); }
+    };
+    cm.on('change', onChange);
     refreshInputs();
     renderDebug();
 
@@ -1171,9 +1258,43 @@
       refreshInputs,
       run,
       setSplit,
-      destroy() { cm.off('gutterClick', onGutter); wrap.removeEventListener('mousemove', onMove); wrap.removeEventListener('mouseleave', hideTip); tip.remove(); bpHandles.forEach((h) => cm.setGutterMarker(h, 'vz-bp-gutter', null)); stopPlay(); unmark(); clearTimeout(killTimer); document.removeEventListener('keydown', onKey); if (worker && worker !== pyWorker) worker.terminate(); if (split && split.isOn()) split.exit(rootEl); },
+      // restore a shared state: { input: index | 'whole', step, bps: ['41', '45:i === 3'] }
+      restore(state) {
+        (state.bps || []).forEach((b) => { const m = String(b).match(/^(\d+)(?::(.*))?$/); if (m && +m[1] >= 1 && +m[1] <= cm.lineCount()) setBp(+m[1] - 1, true, (m[2] || '').trim()); });
+        refreshInputs();
+        if (state.input != null) { const sel = q('.vz-input'); const v = String(state.input); if ([...sel.options].some((o) => o.value === v)) sel.value = v; }
+        pendingStep = state.step > 0 ? state.step : null;
+        run();
+      },
+      destroy() { cm.off('change', onChange); cm.off('gutterContextMenu', onGutterMenu); unmarkCold(); cm.off('gutterClick', onGutter); wrap.removeEventListener('mousemove', onMove); wrap.removeEventListener('mouseleave', hideTip); tip.remove(); bpHandles.forEach((h) => cm.setGutterMarker(h, 'vz-bp-gutter', null)); stopPlay(); unmark(); clearTimeout(killTimer); document.removeEventListener('keydown', onKey); if (worker && worker !== pyWorker) worker.terminate(); if (split && split.isOn()) split.exit(rootEl); },
     };
   }
 
-  window.Visualizer = { mount };
+  // Record a run without any UI (used by "Compare approaches"). Resolves to { steps, logs, error, truncated }.
+  let cmpPy = null, cmpPyQueue = Promise.resolve();
+  function trace(code, isPy, input) {
+    const once = (w, keep) => new Promise((resolve) => {
+      let timer = null;
+      const done = (res) => { clearTimeout(timer); if (!keep) w.terminate(); resolve(res); };
+      const arm = () => { timer = setTimeout(() => { w.terminate(); if (keep) cmpPy = null; resolve({ steps: [], logs: [], error: 'Stopped: took longer than ' + TIMEOUT_MS / 1000 + 's (possible infinite loop).' }); }, TIMEOUT_MS); };
+      w.onmessage = (e) => { if (e.data.kind === 'ready') { arm(); return; } if (e.data.kind === 'trace') done(e.data); };
+      w.onerror = (e) => { e.preventDefault(); done({ steps: [], logs: [], error: e.message || 'Worker error' }); };
+      if (!keep || w.__ready) arm();
+      w.postMessage({ code, input });
+    });
+    if (!isPy) { if (!jsUrl) jsUrl = workerUrl(jsTracerWorker, [ACORN_URL, MAX_STEPS]); return once(new Worker(jsUrl), false); }
+    if (!pyUrl) pyUrl = workerUrl(pyTracerWorker, [PYODIDE_URL, PY_TRACE, MAX_STEPS]);
+    const p = cmpPyQueue.then(() => { if (!cmpPy) cmpPy = new Worker(pyUrl); return once(cmpPy, true).then((r) => { if (cmpPy) cmpPy.__ready = true; return r; }); });
+    cmpPyQueue = p.catch(() => {});
+    return p;
+  }
+  // Start loading Pyodide in the background so the first Python visualize is faster.
+  function preload(isPy) {
+    if (!isPy || pyWorker) return;
+    if (!pyUrl) pyUrl = workerUrl(pyTracerWorker, [PYODIDE_URL, PY_TRACE, MAX_STEPS]);
+    pyWorker = new Worker(pyUrl); pyReady = false;
+    pyWorker.onmessage = (e) => { if (e.data.kind === 'ready') pyReady = true; };
+  }
+
+  window.Visualizer = { mount, trace, preload, valueText: primText, MAX_STEPS };
 })();

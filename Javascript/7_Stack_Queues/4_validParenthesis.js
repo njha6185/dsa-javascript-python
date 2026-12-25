@@ -44,6 +44,8 @@
 // 1 <= s.length <= 104
 // s consists of parentheses only '()[]{}'.
 
+// Complexity: Time O(n) | Space O(n) | one pass with a stack; n = string length
+
 /**
  * @param {string} s
  * @return {boolean}

@@ -4,6 +4,20 @@
 
 // Return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.
 
+// Example 1:
+
+// Input: prices = [7,1,5,3,6,4]
+// Output: 5
+// Explanation: Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5.
+
+// Example 2:
+
+// Input: prices = [7,6,4,3,1]
+// Output: 0
+// Explanation: No transaction makes a profit, so the max profit is 0.
+
+// Complexity: Time O(n) | Space O(1) | one pass tracking min price and best profit; n = prices length
+
 
 /**
  * @param {number[]} prices

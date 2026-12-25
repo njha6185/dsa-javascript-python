@@ -17,7 +17,8 @@
 // Constraints:
 
 // 0 <= arr.length <= 10^4
-// Time complexity: O(n^2), O(n) if the array is already sorted
+
+// Complexity: Time O(n^2) | Space O(1) | nested passes in place; early exit gives O(n) on sorted input; n = array length
 
 
 function bubbleSort(arr){
