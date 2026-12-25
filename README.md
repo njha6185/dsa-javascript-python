@@ -2,7 +2,7 @@
 
 My Data Structures & Algorithms practice: problems I have solved (mostly LeetCode-style), organised by topic, in **JavaScript** and **Python**. I keep adding new questions as I work through them.
 
-**🌐 Browse the solutions online: [njha6185.github.io/dsa-javascript-python](https://njha6185.github.io/dsa-javascript-python/)**. The site has search, problem statements, highlighted code, an editor where you can run the code and see the output in a console, test cases where you can check your own inputs against expected outputs, and a step-by-step visualizer that shows how the code runs, line by line.
+**🌐 Browse the solutions online: [njha6185.github.io/dsa-javascript-python](https://njha6185.github.io/dsa-javascript-python/)**. The site has search, problem statements, highlighted code, an editor where you can run the code and see the output in a console, test cases where you can check your own inputs against expected outputs, and a step-by-step visualizer that shows how the code runs, line by line, with plain-English explanations, a side-by-side view and a debugger (breakpoints, step over / into / out, watch expressions).
 
 ## Repository structure
 

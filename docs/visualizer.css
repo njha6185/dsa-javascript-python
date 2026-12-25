@@ -81,3 +81,110 @@
 .CodeMirror .vz-line { background: rgba(245, 158, 11, .20) !important; box-shadow: inset 3px 0 0 #f59e0b; }
 .vz-null.vz-cycle { color: #f59e0b; font-weight: 600; }
 .vz-null.vz-join { color: var(--accent); font-weight: 600; }
+
+/* ---- explanations ---- */
+.vz-explain { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.vz-x { font-size: 13.5px; line-height: 1.55; padding: 8px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--muted); animation: vz-in .25s ease both; }
+.vz-x code { font-size: 12.5px; background: var(--panel-2); padding: 1px 6px; border-radius: 5px; }
+.vz-x.did { border-left-color: var(--ok); }
+.vz-x.next { border-left-color: var(--accent); }
+.vz-x.cond { border-left-color: #f59e0b; }
+.vz-x.call { border-left-color: #a78bfa; }
+.vz-x.ret, .vz-x.done { border-left-color: var(--ok); }
+.vz-xl { color: var(--muted); font-weight: 600; }
+.vz-ans { font-weight: 800; padding: 1px 8px; border-radius: 99px; }
+.vz-ans.yes { color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
+.vz-ans.no { color: #f85149; background: rgba(248, 81, 73, .13); }
+.vz-tag.no { background: rgba(248, 81, 73, .13); color: #f85149; }
+@keyframes vz-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---- animation for changes ---- */
+@keyframes vz-pulse { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, .75); } 70% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 2px #f59e0b; } }
+.vz-cell.vz-chg .vz-box, .vz-pv.vz-chg, .vz-gc.vz-chg, .vz-chip.vz-chg { animation: vz-pulse .6s ease-out both; }
+.vz-map tr.vz-chg td { background: rgba(245, 158, 11, .16); }
+.vz-cell.vz-pointed .vz-box { border-color: var(--accent); border-width: 2px; }
+.vz-node.vz-pointed .vz-nbox { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.vz-pv s { padding: 3px 7px 3px 0; color: var(--muted); font-size: 11.5px; background: var(--panel); }
+.vz-ptrs { min-height: 18px; }
+.vz-range { margin-top: 2px; }
+.CodeMirror .vz-gutter { background: #f59e0b; }
+.CodeMirror .vz-gutter .CodeMirror-linenumber { color: #fff !important; font-weight: 700; }
+
+/* ---- bar extras ---- */
+.vz-check { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+.vz-check input { accent-color: var(--accent); }
+.btn.vz-split.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* ---- legend ---- */
+.vz-legend-wrap { padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--panel); }
+.vz-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 18px; font-size: 12.5px; color: var(--text); }
+.vz-legend > div { display: flex; align-items: center; gap: 8px; }
+.vz-sw { width: 18px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--border); flex: none; }
+.vz-sw.line { background: rgba(245, 158, 11, .35); }
+.vz-sw.in { background: var(--accent-soft); border-color: var(--accent); }
+.vz-sw.mid { background: rgba(167, 139, 250, .35); border-color: #a78bfa; }
+.vz-sw.chg { box-shadow: 0 0 0 2px #f59e0b; }
+
+/* ---- advanced ---- */
+.vz-adv { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 6px; }
+.vz-adv .vz-h { margin-top: 10px; }
+.vz-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.vz-stats > div { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.vz-stats b { display: block; font-size: 20px; }
+.vz-stats span { font-size: 11.5px; color: var(--muted); }
+.vz-hits { display: flex; flex-direction: column; gap: 4px; }
+.vz-hit { display: grid; grid-template-columns: 54px 120px 38px 1fr; align-items: center; gap: 8px; font-size: 12px; }
+.vz-hl { color: var(--muted); }
+.vz-bar-o { height: 8px; background: var(--panel-2); border-radius: 6px; overflow: hidden; }
+.vz-bar-o i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.vz-hit code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 11.5px; }
+.vz-hist { display: flex; flex-direction: column; gap: 4px; }
+.vz-hrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; }
+.vz-hrow > span { min-width: 70px; color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; }
+.vz-hrow code { background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; font-size: 11.5px; }
+.vz-hrow code.now { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.vz-hrow i { color: var(--muted); font-style: normal; font-size: 10px; }
+.vz-raw { margin-top: 10px; font-size: 12px; }
+.vz-raw summary { cursor: pointer; color: var(--muted); }
+.vz-raw pre { max-height: 240px; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; }
+
+/* ---- side-by-side (split) layout, set up by index.html ---- */
+.split-wrap { display: block; }
+.runner.split .split-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.runner.split .split-side { border-left: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; height: calc(100vh - 128px); }
+.runner.split .split-side .vz-root { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.runner.split .split-side .vz-body { flex: 1; max-height: none; min-height: 0; }
+.runner.split .split-side .vz-bar { gap: 6px 8px; }
+.runner.split .CodeMirror { height: calc(100vh - 128px); }
+.split-side:empty { display: none !important; }
+.vz-moved { color: var(--muted); font-size: 13px; padding: 14px; }
+@media (max-width: 900px) { .runner.split .split-wrap { display: block; } .runner.split .split-side { height: auto; border-left: 0; } .runner.split .CodeMirror { height: 380px; } }
+
+/* ---- debugger: breakpoints, watches, hover values ---- */
+.CodeMirror .vz-bp-gutter { width: 16px; cursor: pointer; }
+.CodeMirror-linenumber { cursor: pointer; }
+.vz-bp { width: 10px; height: 10px; margin: 4px 0 0 4px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px rgba(229,72,77,.25); }
+.vz-bpdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #e5484d; flex: none; }
+.vz-dbg .vz-cont { font-weight: 600; }
+.vz-debug { padding: 8px 14px; border-bottom: 1px solid var(--border); display: grid; gap: 6px; font-size: 12.5px; }
+.vz-bps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vz-bps .vz-h { margin: 0 4px 0 0; }
+.vz-bpchip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel-2); color: var(--text); font: inherit; cursor: pointer; }
+.vz-bpchip:hover { border-color: #e5484d; }
+.vz-bpchip code { color: var(--muted); font-size: 11.5px; }
+.vz-wform { display: flex; gap: 6px; }
+.vz-winput { flex: 1; min-width: 0; padding: 5px 9px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px; font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.vz-winput:focus { outline: none; border-color: var(--accent); }
+.vz-wlist:empty { display: none; }
+.vz-wlist { display: grid; gap: 4px; }
+.vz-wrow { display: flex; align-items: baseline; gap: 8px; padding: 4px 8px; background: var(--panel-2); border-radius: 6px; }
+.vz-wexpr { color: var(--accent); white-space: nowrap; }
+.vz-weq { color: var(--muted); }
+.vz-wval { flex: 1; word-break: break-all; }
+.vz-wval.err { color: var(--muted); font-style: italic; }
+.vz-wdel { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12px; }
+.vz-wdel:hover { color: #e5484d; }
+.vz-pause { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: rgba(229,72,77,.09); border: 1px solid rgba(229,72,77,.35); font-size: 13px; }
+.vz-tip { position: fixed; z-index: 1000; max-width: 460px; padding: 7px 10px; border-radius: 8px; background: #1d1f27; color: #f2f3f7; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,.25); pointer-events: none; word-break: break-all; }
+.vz-tip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #9fe6b8; }
+.vz-tip span { display: block; margin-top: 3px; color: #9aa0b4; font-size: 11px; }
