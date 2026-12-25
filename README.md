@@ -16,7 +16,8 @@ My Data Structures & Algorithms practice: problems I have solved (mostly LeetCod
 │   ├── 5_Linked_List/
 │   ├── 6_String-Easy_Medium/
 │   ├── 7_Stack_Queues/
-│   └── 8_Binary_Search_Algorithum/
+│   ├── 8_Binary_Search_Algorithum/
+│   └── 9_Two_Pointers_And_Sliding_Window/
 ├── Python/
 │   └── 1_Warm_Up/
 ├── docs/                      # GitHub Pages site (index.html + generated questions.json)
@@ -45,9 +46,9 @@ The section below is generated. Run `node scripts/update-readme.js` after adding
 
 | Language | Topics | Solutions |
 |----------|--------|-----------|
-| JavaScript | 8 | 77 |
+| JavaScript | 9 | 90 |
 | Python | 1 | 1 |
-| **Total** | | **78** |
+| **Total** | | **91** |
 
 ### JavaScript
 
@@ -189,6 +190,27 @@ The section below is generated. Run `node scripts/update-readme.js` after adding
 | 8 | Find Index In Mountain Array | [8_findIndexInMountainArray.js](Javascript/8_Binary_Search_Algorithum/8_findIndexInMountainArray.js) |
 | 9 | Single Element In Sorted Array | [9_singleElementInSortedArray.js](Javascript/8_Binary_Search_Algorithum/9_singleElementInSortedArray.js) |
 | 10 | Find KClosest Element | [10_findKClosestElement.js](Javascript/8_Binary_Search_Algorithum/10_findKClosestElement.js) |
+
+</details>
+
+<details>
+<summary><b>9. Two Pointers And Sliding Window</b> (13)</summary>
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 1 | Two Sum | [1_twoSum.js](Javascript/9_Two_Pointers_And_Sliding_Window/1_twoSum.js) |
+| 2 | Two Sum Input Array Sorted | [2_twoSumInputArraySorted.js](Javascript/9_Two_Pointers_And_Sliding_Window/2_twoSumInputArraySorted.js) |
+| 3 | Is Subsequence | [3_isSubsequence.js](Javascript/9_Two_Pointers_And_Sliding_Window/3_isSubsequence.js) |
+| 4 | Index Of First Occurance In String | [4_indexOfFirstOccuranceInString.js](Javascript/9_Two_Pointers_And_Sliding_Window/4_indexOfFirstOccuranceInString.js) |
+| 5 | KMPAlgo | [5_KMPAlgo.js](Javascript/9_Two_Pointers_And_Sliding_Window/5_KMPAlgo.js) |
+| 6 | Intersection Of2 Linked List | [6_intersectionOf2LinkedList.js](Javascript/9_Two_Pointers_And_Sliding_Window/6_intersectionOf2LinkedList.js) |
+| 7 | Contqiner With Most Water | [7_contqinerWithMostWater.js](Javascript/9_Two_Pointers_And_Sliding_Window/7_contqinerWithMostWater.js) |
+| 8 | 3 Sum | [8_3Sum.js](Javascript/9_Two_Pointers_And_Sliding_Window/8_3Sum.js) |
+| 9 | Trapping Rain Water | [9_trappingRainWater.js](Javascript/9_Two_Pointers_And_Sliding_Window/9_trappingRainWater.js) |
+| 10 | Longest Substring Without Repeat Char | [10_longestSubstringWithoutRepeatChar.js](Javascript/9_Two_Pointers_And_Sliding_Window/10_longestSubstringWithoutRepeatChar.js) |
+| 11 | Longest Repeating Char Replacement | [11_longestRepeatingCharReplacement.js](Javascript/9_Two_Pointers_And_Sliding_Window/11_longestRepeatingCharReplacement.js) |
+| 12 | Permutations In AString | [12_permutationsInAString.js](Javascript/9_Two_Pointers_And_Sliding_Window/12_permutationsInAString.js) |
+| 13 | Sliding Window Max | [13_slidingWindowMax.js](Javascript/9_Two_Pointers_And_Sliding_Window/13_slidingWindowMax.js) |
 
 </details>
 

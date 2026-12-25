@@ -14,12 +14,21 @@ A roadmap and progress log for this repo. Update it with every push.
 | 6 | Strings (Easy–Medium) | 12 | 0 | ✅ Done (JS) |
 | 7 | Stack & Queues | 11 | 0 | ✅ Done (JS) |
 | 8 | Binary Search | 10 | 0 | ✅ Done (JS) |
+| 9 | Two Pointers & Sliding Window | 13 | 0 | ✅ Done (JS) |
 
 Status key: 🟡 In progress · ✅ Done. Add a new row when you start a topic. The # matches the folder's number prefix.
 
 ## Key patterns learned
 
-- **Two pointers**: remove duplicates, move zeros, valid palindrome
+- **Two pointers**: remove duplicates, move zeros, valid palindrome, is subsequence
+- **Two pointers from both ends**: two sum II (sorted input), container with most water, 3Sum (sort, then two pointers for each element)
+- **Two pointers switching lists**: intersection of two linked lists (each pointer moves to the other list's head at the end)
+- **Hash map lookup**: two sum (store value → index, check for target - value)
+- **KMP (LPS array)**: index of the first occurrence in a string
+- **Prefix and suffix max arrays**: trapping rain water
+- **Sliding window (variable size)**: longest substring without repeating characters, longest repeating character replacement
+- **Sliding window (fixed size)**: permutation in a string (letter counts), sliding window maximum
+- **Monotonic deque**: sliding window maximum
 - **Fast and slow pointers (Floyd)**: linked list cycle, middle of a linked list
 - **Dummy node**: remove elements, merge sorted lists, add two numbers
 - **Monotonic stack**: next greater element, daily temperatures
@@ -53,6 +62,7 @@ Newest entries first. Add one entry per push.
 
 | Date | Topic | Added / Changed |
 |------|-------|-----------------|
+| 2026-12-26 | Two Pointers & Sliding Window | Added 13 questions: two sum, two sum II, is subsequence, first occurrence in a string (brute force and KMP), intersection of two linked lists, container with most water, 3Sum, trapping rain water, longest substring without repeating characters, longest repeating character replacement, permutation in a string, sliding window maximum |
 | 2026-12-22 | Structure | Numbered topic folders in course order (1_Warm_Up … 8_Binary_Search_Algorithum); renamed Basic_Question to Warm_Up |
 | 2026-12-22 | Guide | Added notes on when to use `while (l <= r)` vs `while (l < r)` in binary search |
 | 2026-12-22 | Binary Search | Added 10 questions: sqrt(x), guess number, search in rotated sorted array, first bad version, find peak element, find min in rotated sorted array, first and last position, peak index in mountain array, single element in sorted array, find K closest elements |

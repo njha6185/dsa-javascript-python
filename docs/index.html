@@ -290,11 +290,22 @@ const BLOB = `https://github.com/${REPO}/blob/${BRANCH}/`;
 
 // Patterns used in the existing solutions (kept in sync with GUIDE.md "Key patterns learned").
 const BS = 'Javascript/8_Binary_Search_Algorithum/';
+const TP = 'Javascript/9_Two_Pointers_And_Sliding_Window/';
 const PATTERNS = [
   { name: 'Two pointers', paths: [
     'Javascript/2_Array_Easy-Medium/1_removeDuplicateFromSortArray.js',
     'Javascript/2_Array_Easy-Medium/6_moveZeros.js',
-    'Javascript/6_String-Easy_Medium/7_validPlaindrome.js'] },
+    'Javascript/6_String-Easy_Medium/7_validPlaindrome.js', TP + '3_isSubsequence.js'] },
+  { name: 'Two pointers from both ends', paths: [
+    TP + '2_twoSumInputArraySorted.js', TP + '7_contqinerWithMostWater.js', TP + '8_3Sum.js'] },
+  { name: 'Two pointers switching lists', paths: [TP + '6_intersectionOf2LinkedList.js'] },
+  { name: 'Hash map lookup', paths: [TP + '1_twoSum.js'] },
+  { name: 'KMP (LPS array)', paths: [TP + '5_KMPAlgo.js'] },
+  { name: 'Prefix and suffix max arrays', paths: [TP + '9_trappingRainWater.js'] },
+  { name: 'Sliding window (variable size)', paths: [
+    TP + '10_longestSubstringWithoutRepeatChar.js', TP + '11_longestRepeatingCharReplacement.js'] },
+  { name: 'Sliding window (fixed size)', paths: [TP + '12_permutationsInAString.js', TP + '13_slidingWindowMax.js'] },
+  { name: 'Monotonic deque', paths: [TP + '13_slidingWindowMax.js'] },
   { name: 'Fast and slow pointers (Floyd)', paths: [
     "Javascript/5_Linked_List/5_linkedListCycle-Floyd'sAlgorithum.js",
     'Javascript/5_Linked_List/2_middleOfLinkedList.js'] },

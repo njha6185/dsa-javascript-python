@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-25",
   "languages": [
     {
       "dir": "Javascript",
@@ -437,6 +437,77 @@
               "path": "Javascript/8_Binary_Search_Algorithum/10_findKClosestElement.js"
             }
           ]
+        },
+        {
+          "dir": "9_Two_Pointers_And_Sliding_Window",
+          "name": "9. Two Pointers And Sliding Window",
+          "questions": [
+            {
+              "file": "1_twoSum.js",
+              "title": "Two Sum",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/1_twoSum.js"
+            },
+            {
+              "file": "2_twoSumInputArraySorted.js",
+              "title": "Two Sum Input Array Sorted",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/2_twoSumInputArraySorted.js"
+            },
+            {
+              "file": "3_isSubsequence.js",
+              "title": "Is Subsequence",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/3_isSubsequence.js"
+            },
+            {
+              "file": "4_indexOfFirstOccuranceInString.js",
+              "title": "Index Of First Occurance In String",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/4_indexOfFirstOccuranceInString.js"
+            },
+            {
+              "file": "5_KMPAlgo.js",
+              "title": "KMPAlgo",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/5_KMPAlgo.js"
+            },
+            {
+              "file": "6_intersectionOf2LinkedList.js",
+              "title": "Intersection Of2 Linked List",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/6_intersectionOf2LinkedList.js"
+            },
+            {
+              "file": "7_contqinerWithMostWater.js",
+              "title": "Contqiner With Most Water",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/7_contqinerWithMostWater.js"
+            },
+            {
+              "file": "8_3Sum.js",
+              "title": "3 Sum",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/8_3Sum.js"
+            },
+            {
+              "file": "9_trappingRainWater.js",
+              "title": "Trapping Rain Water",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/9_trappingRainWater.js"
+            },
+            {
+              "file": "10_longestSubstringWithoutRepeatChar.js",
+              "title": "Longest Substring Without Repeat Char",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/10_longestSubstringWithoutRepeatChar.js"
+            },
+            {
+              "file": "11_longestRepeatingCharReplacement.js",
+              "title": "Longest Repeating Char Replacement",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/11_longestRepeatingCharReplacement.js"
+            },
+            {
+              "file": "12_permutationsInAString.js",
+              "title": "Permutations In AString",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/12_permutationsInAString.js"
+            },
+            {
+              "file": "13_slidingWindowMax.js",
+              "title": "Sliding Window Max",
+              "path": "Javascript/9_Two_Pointers_And_Sliding_Window/13_slidingWindowMax.js"
+            }
+          ]
         }
       ]
     },
@@ -458,5 +529,5 @@
       ]
     }
   ],
-  "total": 78
+  "total": 91
 }
