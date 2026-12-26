@@ -1,0 +1,16 @@
+#!/bin/sh
+# Before a commit that touches questions or display names:
+#   1. every question file must have an entry in scripts/display-names.json
+#   2. regenerate the README index and docs/questions.json, and add them to the commit
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip once (not recommended):  git commit --no-verify
+
+changed=$(git diff --cached --name-only --diff-filter=ACMRD)
+echo "$changed" | grep -qE '^(Javascript|Python)/|^scripts/(display-names\.json|update-readme\.js)$' || exit 0
+
+node scripts/update-readme.js --strict || {
+  echo ""
+  echo "pre-commit: add the missing entries to scripts/display-names.json (title; for LeetCode problems also lc and difficulty), then commit again."
+  exit 1
+}
+git add README.md docs/questions.json

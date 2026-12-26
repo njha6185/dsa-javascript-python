@@ -84,6 +84,13 @@ for (const [dir, label] of Object.entries(LANGS)) {
 
 const block = `${START}\n\n| Language | Topics | Solutions |\n|----------|--------|-----------|\n${summary.join('\n')}\n| **Total** | | **${total}** |\n${out}\n${END}`;
 
+if (missing.length) console.warn(`No display name in scripts/display-names.json for:\n  ${missing.join('\n  ')}\n(using a title made from the file name)`);
+// --strict (used by the pre-commit hook): fail on missing names or a LeetCode slug without a difficulty
+if (process.argv.includes('--strict')) {
+  const noDiff = Object.entries(NAMES.questions).filter(([, m]) => m.lc && !m.difficulty).map(([p]) => p);
+  if (noDiff.length) console.error(`LeetCode slug but no difficulty in scripts/display-names.json for:\n  ${noDiff.join('\n  ')}`);
+  if (missing.length || noDiff.length) process.exit(1);
+}
 const readmePath = path.join(ROOT, 'README.md');
 const readme = fs.readFileSync(readmePath, 'utf8');
 const re = new RegExp(`${START}[\\s\\S]*${END}`);
@@ -93,5 +100,4 @@ const docsDir = path.join(ROOT, 'docs');
 fs.mkdirSync(docsDir, { recursive: true });
 manifest.total = total;
 fs.writeFileSync(path.join(docsDir, 'questions.json'), JSON.stringify(manifest, null, 2) + '\n');
-if (missing.length) console.warn(`No display name in scripts/display-names.json for:\n  ${missing.join('\n  ')}\n(using a title made from the file name)`);
 console.log(`README index and docs/questions.json updated: ${total} solutions.`);

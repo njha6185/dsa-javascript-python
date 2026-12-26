@@ -6,7 +6,7 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 
 ## Every time questions are added or changed, before committing:
 
-1. Add each new question to `scripts/display-names.json` (display title; for LeetCode problems also `lc` slug and LeetCode's official difficulty, confirmed with the user; custom questions get no difficulty). File names stay as they are; typos are fixed only in the display title. Then run `node scripts/update-readme.js`. It regenerates the README index and `docs/questions.json`, which the GitHub Pages site reads. Never hand-edit between the INDEX markers or in questions.json.
+1. Add each new question to `scripts/display-names.json` (display title; for LeetCode problems also `lc` slug and LeetCode's official difficulty, confirmed with the user; custom questions get no difficulty). File names stay as they are; typos are fixed only in the display title. Then run `node scripts/update-readme.js`. The pre-commit hook (`.githooks/pre-commit`, enabled with `git config core.hooksPath .githooks`) enforces this: it runs `update-readme.js --strict`, blocks the commit if a question is missing from display-names.json (or has `lc` without `difficulty`), and stages the regenerated README.md and docs/questions.json. It regenerates the README index and `docs/questions.json`, which the GitHub Pages site reads. Never hand-edit between the INDEX markers or in questions.json.
 2. Update `GUIDE.md`:
    - Add a progress-log row (date, topic, what was added) at the top of the log table.
    - Update the roadmap counts and status for the topic. Add a new roadmap row if the topic is new.
