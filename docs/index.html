@@ -298,7 +298,7 @@
   .cmp-help { color: var(--muted); font-size: 12.5px; }
   @media (max-width: 1000px) { .cmp-grid { grid-template-columns: 1fr; } }
   main > * { animation: rise .35s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
   /* ===== Workspace redesign: calmer surfaces, solid primary, accessible focus ===== */
@@ -560,6 +560,42 @@
   .tour-n { margin-left: auto; font-weight: 500; font-size: 12px; color: var(--muted); }
   .tour-b { display: flex; gap: 6px; }
   .tour-on { position: relative; z-index: 2; box-shadow: 0 0 0 3px var(--accent) !important; border-radius: 8px; }
+
+  /* ===== Part 3: errors, diff, phone switch, shortcuts, language switch ===== */
+  .runner .cm-errline { background: rgba(239,68,68,.16); box-shadow: inset 3px 0 0 #ef4444; }
+  .cm-errmsg { margin: 2px 0 4px 6px; padding: 4px 10px; border-radius: 6px; background: rgba(239,68,68,.14); color: #f87171; font: 12.5px "JetBrains Mono", ui-monospace, monospace; white-space: pre-wrap; }
+  [data-theme="light"] .cm-errmsg { color: #b91c1c; }
+  mark.d-got { background: rgba(239,68,68,.25); color: inherit; border-radius: 3px; padding: 0 1px; }
+  mark.d-exp { background: rgba(16,185,129,.25); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .case-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .mswitch { display: none; }
+  @media (max-width: 820px) {
+    body.qpage .mswitch { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); position: sticky; top: 0; z-index: 6; }
+    .mswitch button { flex: 1; padding: 8px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+    .mswitch button.active { background: var(--panel-solid); color: var(--text); box-shadow: var(--shadow); }
+    .ws:not(.ms-code) .ws-right { display: none; }
+    .ws.ms-code .ws-left { display: none; }
+  }
+  .keys-box { max-width: 520px; }
+  .keys-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .keys-list { padding: 8px 18px 16px; overflow-y: auto; }
+  .krow { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
+  .krow:last-child { border-bottom: 0; }
+  .krow kbd { font-size: 12px; padding: 2px 7px; }
+  .linkbtn { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
+  .linkbtn:hover { text-decoration: underline; }
+  .foot-prog { flex-basis: 100%; }
+  .lang-seg { display: inline-flex; padding: 2px; border-radius: 99px; border: 1px solid var(--border); font-size: 12px; }
+  .lang-seg > * { padding: 1px 9px; border-radius: 99px; color: var(--muted); }
+  .lang-seg .on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .lang-seg a:hover { color: var(--text); text-decoration: none; }
+
+  /* accessibility fixes from the axe audit */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .lead a, .pb a, p a, .site-foot a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .tabs-in { display: flex; gap: 4px; }
+  [data-theme="light"] { --ok: #065f46; --accent: #4f46e5; --accent-soft: rgba(79,70,229,.10); --easy: #065f46; --medium: #92400e; --hard: #991b1b; }
+  [data-theme="light"] .cm-s-default .cm-comment { color: #57606a; }
 </style>
 </head>
 <body>
@@ -568,7 +604,7 @@
   <a class="brand" href="#/"><span class="logo">{ }</span><span>DSA <span class="g">JS &amp; Python</span></span></a>
   <nav class="hnav" aria-label="Main"><a href="#/" data-nav="home">Home</a><a href="#/patterns" data-nav="patterns">Patterns</a></nav>
   <div class="spacer"></div>
-  <button class="search-btn" id="pal-btn" aria-label="Search questions, topics and patterns" title="Search questions, topics and patterns"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm">Search…</span><kbd class="hide-sm" id="pal-kbd">Ctrl K</kbd></button>
+  <button class="search-btn" id="pal-btn" title="Search questions, topics and patterns"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm">Search</span><span class="sr-only"> questions, topics and patterns</span><kbd class="hide-sm" id="pal-kbd" aria-hidden="true">Ctrl K</kbd></button>
   <button class="btn icon" id="theme-btn" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
   <a class="btn icon" href="https://github.com/njha6185/dsa-javascript-python" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
 </header>
@@ -581,6 +617,10 @@
   </aside>
   <main id="main"><div class="skel-page"><div class="skel" style="height:180px"></div><div class="skel" style="height:90px;width:70%"></div></div></main>
 </div>
+<div class="pal" id="keys" hidden><div class="pal-box keys-box" role="dialog" aria-modal="true" aria-labelledby="keys-h">
+  <div class="keys-head"><b id="keys-h">Keyboard shortcuts</b><button class="btn icon ghost" id="keys-close" aria-label="Close">✕</button></div>
+  <div class="keys-list" id="keys-list"></div>
+</div></div>
 <div class="pal" id="pal" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search">
   <input class="pal-in" id="pal-in" type="search" placeholder="Search questions, topics and patterns…" autocomplete="off" spellcheck="false" aria-controls="pal-list">
   <div class="pal-list" id="pal-list" role="listbox"></div>
@@ -665,6 +705,9 @@ const ICON = {
   text: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',
 };
 const ic = (n, size = 16) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n] || ''}</svg>`;
+// the same question in the other language: same topic folder and name (number prefix and extension ignored)
+const qKey = (q) => q.file.replace(/\.(js|py)$/, '').replace(/^\d+_/, '').toLowerCase();
+const twinOf = (q) => flat.find((x) => x.lang !== q.lang && x.topicDir === q.topicDir && qKey(x) === qKey(q)) || null;
 const diffBadge = (q, small) => q && q.difficulty ? `<span class="diff ${q.difficulty.toLowerCase()}${small ? ' sm' : ''}" title="LeetCode difficulty">${esc(q.difficulty)}</span>` : '';
 
 // Progress (this browser only): "attempted" after running tests in practice mode, "solved" when they all pass
@@ -715,13 +758,16 @@ const approaches = (q) => flat.filter((x) => x !== q && approachKey(x) === appro
 const patternsOf = (path) => PATTERNS.filter((p) => p.paths.includes(path));
 
 // ---------- theme ----------
-function applyTheme(t) {
+// follows the system theme until you pick one with the theme button
+function applyTheme(t, save) {
   document.documentElement.dataset.theme = t;
   $('#hl-theme').href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github${t === 'light' ? '' : '-dark'}.min.css`;
-  localStorage.setItem('theme', t);
+  if (save) try { localStorage.setItem('theme', t); } catch (e) {}
 }
-applyTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-$('#theme-btn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+const sysTheme = matchMedia('(prefers-color-scheme: light)');
+applyTheme(localStorage.getItem('theme') || (sysTheme.matches ? 'light' : 'dark'));
+sysTheme.addEventListener('change', (e) => { if (!localStorage.getItem('theme')) applyTheme(e.matches ? 'light' : 'dark'); });
+$('#theme-btn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true);
 // ☰ : on small screens it slides the list in; on desktop it hides/shows the sidebar (remembered)
 const navPref = () => { try { return localStorage.getItem('nav-collapsed') === '1'; } catch (e) { return false; } };
 document.body.classList.toggle('nav-collapsed', navPref());
@@ -774,7 +820,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- views ----------
-const footerHTML = () => `<footer class="site-foot"><span>Solutions by <a href="https://github.com/njha6185" target="_blank" rel="noopener">Nitish Kumar Jha</a></span><span>·</span><a href="https://github.com/${REPO}" target="_blank" rel="noopener">Source on GitHub</a><span>·</span><span>Index updated ${esc(data.generated)}</span><span>·</span><span>Your progress stays in this browser</span></footer>`;
+const footerHTML = () => `<footer class="site-foot"><span>Solutions by <a href="https://github.com/njha6185" target="_blank" rel="noopener">Nitish Kumar Jha</a></span><span>·</span><a href="https://github.com/${REPO}" target="_blank" rel="noopener">Source on GitHub</a><span>·</span><span>Index updated ${esc(data.generated)}</span><span class="foot-prog">Your progress stays in this browser: <button class="linkbtn" data-prog="export">Export</button> · <button class="linkbtn" data-prog="import">Import</button> · <button class="linkbtn" data-prog="reset">Reset</button></span></footer>`;
 const topicHash = (lang, dir) => '#/topic/' + encodeURIComponent(lang) + '/' + encodeURIComponent(dir);
 const nextUnsolved = (from) => { const i = Math.max(0, flat.indexOf(from)); const order = flat.slice(i + 1).concat(flat.slice(0, i + 1)); return order.find((q) => Progress.of(q.path) !== 'solved') || null; };
 const diffMix = (qs) => ['Easy', 'Medium', 'Hard'].map((d) => [d, qs.filter((q) => q.difficulty === d).length]).filter(([, n]) => n).map(([d, n]) => `<span class="diff ${d.toLowerCase()} sm">${n} ${d}</span>`).join('');
@@ -818,7 +864,7 @@ function home() {
     <div class="step"><b>3</b><span class="h">Visualize</span><span>Step through every line and watch the variables change.</span></div>
     <div class="step"><b>4</b><span class="h">Practice</span><span>Hide the solution, use hints, and write it yourself.</span></div></div>`;
   html += `<h2>Run a solution locally</h2><div class="howto">Clone the repo, then run any file:
-  <pre>git clone https://github.com/${REPO}.git
+  <pre tabindex="0" aria-label="Commands to run a solution locally">git clone https://github.com/${REPO}.git
 cd dsa-javascript-python
 node Javascript/7_Stack_Queues/11_rottingOranges.js
 python3 Python/1_Warm_Up/searchElementInList.py</pre></div>` + footerHTML();
@@ -846,7 +892,7 @@ function topicView(lang, dir) {
     <p class="lead">${qs.length} question${qs.length > 1 ? 's' : ''} · ${sv} solved by you <span class="mix">${diffMix(qs)}</span></p>
     <div class="bar big" title="${sv} of ${qs.length} solved"><i style="width:${Math.round((sv / qs.length) * 100)}%"></i></div>
     ${nx ? `<div class="cta-row"><a class="btn primary" href="${hashFor(nx.path)}?practice=1">${ic('target')} Practise ${sv ? 'the next unsolved' : 'from the first'}: ${esc(nx.title)}</a></div>` : '<p class="lead">All solved. Nice work.</p>'}
-    <div class="tlist" role="list">${qs.map((q, i) => `<a class="trow" role="listitem" href="${hashFor(q.path)}"><span class="num">${i + 1}</span><span class="tt">${esc(q.title)}</span>${diffBadge(q, true)}${cxHTML(cxOf(q), true)}<span class="tst">${statusIcon(q.path) || '<span class="st none"></span>'}</span></a>`).join('')}</div>` + footerHTML();
+    <div class="tlist">${qs.map((q, i) => `<a class="trow" href="${hashFor(q.path)}"><span class="num">${i + 1}</span><span class="tt">${esc(q.title)}</span>${diffBadge(q, true)}${cxHTML(cxOf(q), true)}<span class="tst">${statusIcon(q.path) || '<span class="st none"></span>'}</span></a>`).join('')}</div>` + footerHTML();
   $('#main').scrollTop = 0;
 }
 
@@ -963,6 +1009,7 @@ async function question(path, params) {
           </div></details>
       </div>
     </div>
+    <div class="mswitch" role="tablist" aria-label="Show"><button role="tab" data-ms="problem" class="active" aria-selected="true">Problem</button><button role="tab" data-ms="code" aria-selected="false">Code</button></div>
     <div class="ws" id="ws">
       <section class="ws-left" aria-label="Problem and solution">
         <div class="ws-tabs" role="tablist" aria-label="Question sections">
@@ -976,7 +1023,7 @@ async function question(path, params) {
           <div class="ws-panel vz-dock" role="tabpanel" id="lp-visualize" data-lp="visualize" aria-labelledby="lt-visualize" hidden></div>
         </div>
       </section>
-      <div class="ws-gutter v" role="separator" aria-orientation="vertical" aria-label="Resize panels" tabindex="0"></div>
+      <div class="ws-gutter v" role="separator" aria-orientation="vertical" aria-label="Resize panels" aria-valuemin="28" aria-valuemax="70" aria-valuenow="44" tabindex="0"></div>
       <section class="ws-right" id="qbody" aria-label="Code editor"><div class="skel-editor"><div class="skel" style="height:44px"></div><div class="skel" style="flex:1"></div></div></section>
     </div>`;
   $('#main').scrollTop = 0;
@@ -1043,13 +1090,13 @@ function setupWorkspace() {
   });
   const ws = $('#ws'), g = ws.querySelector('.ws-gutter.v');
   const saved = +localStorage.getItem('ws-left');
-  if (saved) ws.style.setProperty('--ws-left', saved + '%');
+  if (saved) { ws.style.setProperty('--ws-left', saved + '%'); g.setAttribute('aria-valuenow', Math.round(saved)); }
   dragSplit(g, 'x', (pos) => {
     const r = ws.getBoundingClientRect();
     const pct = Math.min(70, Math.max(28, ((pos - r.left) / r.width) * 100));
-    ws.style.setProperty('--ws-left', pct + '%');
+    ws.style.setProperty('--ws-left', pct + '%'); g.setAttribute('aria-valuenow', Math.round(pct));
     try { localStorage.setItem('ws-left', pct.toFixed(1)); } catch (e) {}
-  }, (d) => { const cur = parseFloat(getComputedStyle(ws).getPropertyValue('--ws-left')) || 44; const pct = Math.min(70, Math.max(28, cur + d)); ws.style.setProperty('--ws-left', pct + '%'); try { localStorage.setItem('ws-left', pct.toFixed(1)); } catch (e) {} });
+  }, (d) => { const cur = parseFloat(getComputedStyle(ws).getPropertyValue('--ws-left')) || 44; const pct = Math.min(70, Math.max(28, cur + d)); ws.style.setProperty('--ws-left', pct + '%'); g.setAttribute('aria-valuenow', Math.round(pct)); try { localStorage.setItem('ws-left', pct.toFixed(1)); } catch (e) {} });
 }
 // pointer drag on a divider; keyboard arrows nudge it (for accessibility)
 function dragSplit(handle, axis, onMove, onNudge) {
@@ -1157,6 +1204,26 @@ async function compareView(pathA, pathB) {
   };
 }
 
+// Output vs Expected: mark the tokens that differ (longest common subsequence over JSON-ish tokens)
+function diffHTML(a, b) {
+  const tok = (x) => x.match(/"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?|[A-Za-z_]\w*|\s+|./g) || [];
+  const A = tok(a), B = tok(b);
+  if (A.length * B.length > 250000) return [esc(a), esc(b)];
+  const n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, oa = '', ob = '';
+  const mark = (t, cls) => (/^\s+$/.test(t) ? esc(t) : `<mark class="${cls}">${esc(t)}</mark>`);
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { oa += esc(A[i++]); ob += esc(B[j++]); }
+    else if (L[i + 1][j] >= L[i][j + 1]) oa += mark(A[i++], 'd-got');
+    else ob += mark(B[j++], 'd-exp');
+  }
+  while (i < n) oa += mark(A[i++], 'd-got');
+  while (j < m) ob += mark(B[j++], 'd-exp');
+  return [oa, ob];
+}
+const pyErrLine = (t) => { const all = [...String(t || '').matchAll(/File "<exec>", line (\d+)/g)]; return all.length ? +all[all.length - 1][1] : null; };
+
 // ---------- runner ----------
 const TIMEOUT_MS = 5000;
 
@@ -1212,6 +1279,13 @@ const __runDesign = (C, ops, argsList, voids) => {
   });
   return out;
 };
+// line of the error in the user's code: eval frames read "<anonymous>:LINE:COL"; a SyntaxError has none, so ask acorn
+const __line = (e, code) => {
+  const m = e && typeof e.stack === 'string' && e.stack.match(/<anonymous>:(\d+):\d+/);
+  if (m) return +m[1];
+  if (e && e.name === 'SyntaxError' && code) { try { if (!self.acorn) importScripts('https://cdnjs.cloudflare.com/ajax/libs/acorn/8.11.3/acorn.min.js'); self.acorn.parse(code, { ecmaVersion: 'latest', allowReturnOutsideFunction: true, allowHashBang: true }); } catch (pe) { if (pe && pe.loc) return pe.loc.line; } }
+  return null;
+};
 const __find = (n) => (/^[A-Za-z_$][\w$]*$/.test(n) && self.__resolve ? self.__resolve(n) : undefined);
 
 self.__runTests = (payload) => {
@@ -1223,7 +1297,7 @@ self.__runTests = (payload) => {
   if (needsFn && typeof fn !== 'function') { postMessage({ kind: 'testsError', text: 'Function "' + fnName + '" was not found in the code.' }); return; }
   for (const t of tests) {
     __buf = [];
-    let got, error = null, after = null, isVoid = false;
+    let got, error = null, after = null, isVoid = false, line = null;
     const t0 = performance.now();
     try {
       const raw = structuredClone(t.args);
@@ -1241,9 +1315,9 @@ self.__runTests = (payload) => {
         if (linked && __isNode(got)) got = __fromList(got);
         else if (linked && got === null) got = [];
       }
-    } catch (e) { error = e && e.name ? e.name + ': ' + e.message : String(e); }
+    } catch (e) { error = e && e.name ? e.name + ': ' + e.message : String(e); line = __line(e); }
     const ms = performance.now() - t0;
-    postMessage({ kind: 'testResult', id: t.id, after, isVoid, got: error ? undefined : __plain(got), shown: error ? '' : fmt(got, 1), error, stdout: __buf.join('\n'), ms });
+    postMessage({ kind: 'testResult', id: t.id, line, after, isVoid, got: error ? undefined : __plain(got), shown: error ? '' : fmt(got, 1), error, stdout: __buf.join('\n'), ms });
     __buf = null;
   }
 };
@@ -1258,7 +1332,7 @@ onmessage = (e) => {
     (0, eval)(code + '\n;self.__resolve = (n) => { try { return eval(n); } catch (e) { return undefined; } };\nself.__runTests(' + JSON.stringify(test) + ');');
     postMessage({ kind: 'done', ms: performance.now() - t, tests: true });
   } catch (err) {
-    postMessage({ kind: 'err', text: (err && err.name ? err.name + ': ' + err.message : String(err)) });
+    postMessage({ kind: 'err', text: (err && err.name ? err.name + ': ' + err.message : String(err)), line: __line(err, code) });
     postMessage({ kind: 'done', ms: performance.now() - t, failed: true, tests: !!test });
   }
 };`;
@@ -1317,12 +1391,14 @@ def __run_tests(payload):
                         after = None
         except Exception as e:
             err = type(e).__name__ + ": " + str(e)
+            lines = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "<exec>"]
+            t["line"] = lines[-1] if lines else None
         ms = (time.perf_counter() - t0) * 1000
         try:
             plain = json.loads(json.dumps(got))
         except Exception:
             plain = repr(got)
-        out.append({"id": t["id"], "after": after, "isVoid": is_void, "got": plain, "shown": repr(got) if err is None else "", "error": err, "stdout": buf.getvalue().rstrip(chr(10)), "ms": ms})
+        out.append({"id": t["id"], "line": t.get("line"), "after": after, "isVoid": is_void, "got": plain, "shown": repr(got) if err is None else "", "error": err, "stdout": buf.getvalue().rstrip(chr(10)), "ms": ms})
     return json.dumps({"results": out})
 ` + '`' + String.raw`;
 onmessage = async (e) => {
@@ -1569,7 +1645,7 @@ function mountRunner(src, isPy, problem, path, params, code) {
         <button class="btn" id="runtests-btn" title="Check the test cases (Shift + Enter)">${ic('check', 15)} Run tests</button>
         <button class="btn" id="viz-btn" title="Step through the code line by line and watch the variables change">${ic('eye', 15)} Visualize</button>
         <span class="tab-spacer"></span>
-        <span class="lang-pill" id="lang-pill">${isPy ? 'Python' : 'JavaScript'}</span>
+        ${(() => { const q0 = byPath[path], tw = q0 && twinOf(q0); return tw ? `<span class="lang-seg" role="group" aria-label="Language"><span class="on" id="lang-pill" aria-current="true">${isPy ? 'Python' : 'JavaScript'}</span><a href="${hashFor(tw.path)}" title="The same question in ${esc(tw.langLabel)}">${esc(tw.langLabel)}</a></span>` : `<span class="lang-pill" id="lang-pill">${isPy ? 'Python' : 'JavaScript'}</span>`; })()}
         <button class="btn ghost" id="practice-btn" title="Hide the solution and write it yourself">${ic('target', 15)} <span>Practice</span></button>
         <button class="btn ghost icon" id="reset-btn" title="Reset the code" aria-label="Reset the code">${ic('reset', 15)}</button>
         <button class="btn ghost icon" id="keys-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts: Ctrl/⌘ + Enter runs the code · Shift + Enter runs the tests · ← → step through the visualizer · F8 / F10 / F11 debugger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 15h6"/></svg></button>
@@ -1578,9 +1654,9 @@ function mountRunner(src, isPy, problem, path, params, code) {
         <span class="pr-actions"><button class="btn small" id="pr-hint">${ic('bulb', 14)} Hint</button><button class="btn small" id="pr-show">Show solution</button><button class="btn small" id="pr-reset">Start over</button><button class="btn small" id="pr-exit">Exit practice</button></span>
         <div class="pr-hints" id="pr-hints" hidden></div></div>
       <div class="split-wrap"><div id="editor"></div></div>
-      <div class="ws-gutter h" role="separator" aria-orientation="horizontal" aria-label="Resize the output panel" tabindex="0"></div>
+      <div class="ws-gutter h" role="separator" aria-orientation="horizontal" aria-label="Resize the output panel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" tabindex="0"></div>
       <div class="rbottom">
-      <div class="tabs" role="tablist" aria-label="Output"><button class="tab active" role="tab" aria-selected="true" data-tab="console">Console</button><button class="tab" role="tab" aria-selected="false" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button><button class="tab" role="tab" aria-selected="false" data-tab="viz">Visualizer</button>
+      <div class="tabs"><div class="tabs-in" role="tablist" aria-label="Output"><button class="tab active" role="tab" aria-selected="true" data-tab="console">Console</button><button class="tab" role="tab" aria-selected="false" data-tab="tests">Test cases <span class="count" id="test-count">0</span></button><button class="tab" role="tab" aria-selected="false" data-tab="viz">Visualizer</button></div>
         <span class="tab-spacer"></span><span id="test-summary" class="summary" aria-live="polite"></span><button class="btn small ghost" id="clear-btn">Clear</button></div>
       <div class="pane" data-pane="console"><div class="console" id="console" aria-live="polite"><div class="ln sys">Press ▶ Run to see the output here. You can edit the code first.</div></div></div>
       <div class="pane hidden" data-pane="tests">
@@ -1603,13 +1679,17 @@ function mountRunner(src, isPy, problem, path, params, code) {
     <div class="mbar" role="toolbar" aria-label="Run"><button class="btn primary" data-m="run-btn">${ic('play', 14)} Run</button><button class="btn" data-m="runtests-btn">${ic('check', 15)} Tests</button><button class="btn" data-m="viz-btn">${ic('eye', 15)} Visualize</button></div>`;
   $('#qbody').replaceChildren(wrap);
   // phones: a bar fixed at the bottom so Run / Tests / Visualize stay in reach while reading
-  wrap.querySelectorAll('.mbar [data-m]').forEach((b) => { b.onclick = () => { $('#' + b.dataset.m).click(); setTimeout(() => wrap.querySelector('.rbottom').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }; });
+  wrap.querySelectorAll('.mbar [data-m]').forEach((b) => { b.onclick = () => { setMs('code'); $('#' + b.dataset.m).click(); setTimeout(() => wrap.querySelector('.rbottom').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }; });
 
+  // phones: the Problem | Code switch (see question())
+  const setMs = (v) => { const ws = $('#ws'); if (!ws || !matchMedia('(max-width: 820px)').matches) return; ws.classList.toggle('ms-code', v === 'code'); document.querySelectorAll('.mswitch button').forEach((b) => { const on = b.dataset.ms === v; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); }); if (v === 'code') setTimeout(() => cm.refresh(), 0); };
+  document.querySelectorAll('.mswitch button').forEach((b) => { b.onclick = () => setMs(b.dataset.ms); });
   const cm = CodeMirror($('#editor'), {
     value: startCode, mode: isPy ? 'python' : 'javascript', lineNumbers: true, indentUnit: 4, tabSize: 4,
     matchBrackets: true, autoCloseBrackets: true, viewportMargin: Infinity,
     extraKeys: { 'Ctrl-Enter': () => runCode(), 'Cmd-Enter': () => runCode(), 'Shift-Enter': () => runTests() },
   });
+  cm.getInputField().setAttribute('aria-label', 'Code editor');
   const out = $('#console');
   const setupAtLoad = findSetup(src, isPy);
   const examples = extractExamples(problem, setupAtLoad);
@@ -1620,7 +1700,7 @@ function mountRunner(src, isPy, problem, path, params, code) {
     wrap.querySelectorAll('.pane').forEach((p) => p.classList.toggle('hidden', p.dataset.pane !== name));
     if (name === 'viz' && viz) viz.refreshInputs();
   };
-  let viz = null;
+  let viz = null, vizCase = null;
   wrap.querySelectorAll('.tab').forEach((t) => t.onclick = () => showTab(t.dataset.tab));
 
   // ----- function picker -----
@@ -1725,7 +1805,9 @@ function mountRunner(src, isPy, problem, path, params, code) {
       if (!vizBeside()) showTab('viz');
       viz.restore({ input: i, step: 0, bps: [] });
     };
-    document.querySelectorAll('.ex-try').forEach((b) => { b.onclick = () => tryExample(b.dataset.input); });
+    document.querySelectorAll('.ex-try').forEach((b) => { b.onclick = () => { setMs('code'); tryExample(b.dataset.input); }; });
+    // "Visualize this case" on a failed test: step through that exact input
+    vizCase = (i) => { setMs('code'); if (!vizBeside()) showTab('viz'); viz.restore({ input: i, step: 0, bps: [] }); };
     addEventListener('hashchange', () => viz.destroy(), { once: true });
     // opened from a shared link: #/q/<path>?in=<input>&step=17&bp=41
     if (params.has('in') || params.has('step')) {
@@ -1747,7 +1829,7 @@ function mountRunner(src, isPy, problem, path, params, code) {
 
   // ----- resizable output panel (between the editor and Console / Tests) -----
   const runnerEl2 = wrap.querySelector('.runner'), hg = wrap.querySelector('.ws-gutter.h');
-  const setBottom = (px) => { const r = runnerEl2.getBoundingClientRect(); const h = Math.min(r.height - 140, Math.max(90, px)); runnerEl2.style.setProperty('--rb', h + 'px'); try { localStorage.setItem('ws-bottom', Math.round(h)); } catch (e) {} };
+  const setBottom = (px) => { const r = runnerEl2.getBoundingClientRect(); const h = Math.min(r.height - 140, Math.max(90, px)); runnerEl2.style.setProperty('--rb', h + 'px'); hg.setAttribute('aria-valuenow', Math.round((h / r.height) * 100)); try { localStorage.setItem('ws-bottom', Math.round(h)); } catch (e) {} };
   if (+localStorage.getItem('ws-bottom')) runnerEl2.style.setProperty('--rb', +localStorage.getItem('ws-bottom') + 'px');
   dragSplit(hg, 'y', (y) => setBottom(runnerEl2.getBoundingClientRect().bottom - y), (d) => setBottom((parseFloat(getComputedStyle(runnerEl2).getPropertyValue('--rb')) || 260) - d * 10));
 
@@ -1792,7 +1874,7 @@ function mountRunner(src, isPy, problem, path, params, code) {
     $('#practice-btn').classList.remove('active'); $('#practice-btn').querySelector('span').textContent = 'Practice';
     cm.setValue(startCode);
   }
-  cm.on('change', () => { if (practicing) prSave(); });
+  cm.on('change', () => { if (practicing) prSave(); clearErr(); });
   $('#practice-btn').onclick = () => (practicing ? exitPractice() : enterPractice());
   $('#pr-exit').onclick = exitPractice;
   $('#pr-show').onclick = () => { const on = document.body.classList.toggle('revealed'); $('#pr-show').textContent = on ? 'Hide solution' : 'Show solution'; if ($('#ws')) showLeft(on ? 'solution' : 'problem'); };
@@ -1820,6 +1902,21 @@ function mountRunner(src, isPy, problem, path, params, code) {
     pyStatus('loading');
     pyWorker.onmessage = (e) => { if (e.data.kind === 'ready') { pyReady = true; pyStatus('ready'); if (window.Visualizer) Visualizer.preload(true); } };
   });
+
+  // ----- error line: red background, the message under the line, a link in the console -----
+  let errMark = null, errWidget = null;
+  function clearErr() { if (errMark != null) { cm.removeLineClass(errMark, 'wrap', 'cm-errline'); errMark = null; } if (errWidget) { errWidget.clear(); errWidget = null; } }
+  function markErr(n, msg) {
+    clearErr();
+    if (!n || n < 1 || n > cm.lineCount()) return;
+    errMark = cm.addLineClass(n - 1, 'wrap', 'cm-errline');
+    const w = document.createElement('div'); w.className = 'cm-errmsg'; w.textContent = String(msg).split('\n').filter(Boolean).pop();
+    errWidget = cm.addLineWidget(n - 1, w, { coverGutter: false, noHScroll: true });
+    cm.scrollIntoView({ line: n - 1, ch: 0 }, 80);
+    const b = document.createElement('button'); b.className = 'btn small ghost'; b.textContent = 'Go to line ' + n; b.onclick = () => { setMs('code'); cm.focus(); cm.setCursor({ line: n - 1, ch: 0 }); };
+    const d = document.createElement('div'); d.className = 'ln act'; d.appendChild(b); out.appendChild(d);
+  }
+  const errLineOf = (m) => m.line || (isPy ? pyErrLine(m.text || m.error) : null);
 
   // Python runtime state, shown next to the language name
   function pyStatus(st) { const el = $('#lang-pill'); if (!el || !isPy) return; el.textContent = st === 'loading' ? 'Python · loading…' : st === 'ready' ? 'Python · ready' : 'Python'; el.classList.toggle('busy', st === 'loading'); el.title = st === 'loading' ? 'Loading the Python runtime (Pyodide). Only the first run on this page waits for it.' : ''; }
@@ -1867,7 +1964,7 @@ function mountRunner(src, isPy, problem, path, params, code) {
 
   function runCode() {
     showTab('console');
-    out.innerHTML = '';
+    out.innerHTML = ''; clearErr();
     start({ code: cm.getValue() }, (m) => {
       if (m.kind === 'done') {
         if (!out.querySelector('.ln:not(.sys)')) {
@@ -1876,14 +1973,15 @@ function mountRunner(src, isPy, problem, path, params, code) {
           const d = document.createElement('div'); d.className = 'ln act'; d.appendChild(b); out.appendChild(d);
         }
         finish(`${m.failed ? 'Finished with an error' : 'Finished'} in ${m.ms.toFixed(1)} ms`);
-      } else line(m.kind, m.text);
+      } else { line(m.kind, m.text); if (m.kind === 'err') markErr(errLineOf(m), m.text); }
     });
   }
 
   function runTests() {
     showTab('tests');
-    out.innerHTML = '';
+    out.innerHTML = ''; clearErr();
     $('#test-summary').textContent = '';
+    let marked = false;
     const fn = $('#fn-select').value;
     if (!fn) { $('#test-summary').innerHTML = '<span class="fail">No function found to test.</span>'; return; }
     if (!tests.length) { $('#test-summary').innerHTML = '<span class="fail">Add a test case first.</span>'; return; }
@@ -1935,11 +2033,18 @@ function mountRunner(src, isPy, problem, path, params, code) {
         res.closest('.test').classList.remove('passed', 'failed', 'open'); res.closest('.test').classList.add(status === 'pass' ? 'passed' : status === 'ran' ? 'x' : 'failed');
         badge.className = 'result-badge ' + (status === 'pass' ? 'pass' : status === 'ran' ? 'ran' : 'fail');
         badge.textContent = { pass: '✓ Passed', fail: '✗ Failed', error: '✗ Error', ran: 'Ran' }[status] + ` · ${m.ms.toFixed(2)} ms`;
+        const so = shownOut == null ? '' : String(shownOut), se = shownExp == null ? '' : String(shownExp);
+        const [dOut, dExp] = status === 'fail' && p.hasExp ? diffHTML(so, se) : [esc(so), esc(se)];
+        const errLn = m.error ? errLineOf(m) : null;
         res.innerHTML =
-          (m.error ? `<div class="kv"><span>Error</span><pre class="fail">${esc(m.error)}</pre></div>` : `<div class="kv"><span>${outLabel}</span><pre>${esc(shownOut)}</pre></div>`) +
+          (m.error ? `<div class="kv"><span>Error</span><pre class="fail">${esc(m.error)}${errLn ? ' (line ' + errLn + ')' : ''}</pre></div>` : `<div class="kv"><span>${outLabel}</span><pre>${dOut}</pre></div>`) +
           (inPlace ? `<div class="kv"><span></span><div class="note">The function returns nothing; it changes the input in place, so the first argument after the call is checked (as on LeetCode).</div></div>` : '') +
-          (p.hasExp ? `<div class="kv"><span>Expected</span><pre>${esc(shownExp)}</pre></div>` : '') +
-          (m.stdout ? `<div class="kv"><span>Stdout</span><pre class="stdout">${esc(m.stdout)}</pre></div>` : '');
+          (p.hasExp ? `<div class="kv"><span>Expected</span><pre>${dExp}</pre></div>` : '') +
+          (m.stdout ? `<div class="kv"><span>Stdout</span><pre class="stdout">${esc(m.stdout)}</pre></div>` : '') +
+          ((status === 'fail' || status === 'error') && vizCase ? `<div class="kv"><span></span><div class="case-acts"><button class="btn small" data-vcase>${ic('eye', 14)} Visualize this case</button>${status === 'fail' ? '<span class="note"><mark class="d-got">red</mark> = in your output only, <mark class="d-exp">green</mark> = expected only</span>' : ''}</div></div>` : '');
+        const vb = res.querySelector('[data-vcase]');
+        if (vb) vb.onclick = () => vizCase(tests.findIndex((x) => x.id === m.id));
+        if (m.error && errLn && !marked) { marked = true; markErr(errLn, m.error); }
       } else if (m.kind === 'testsError') {
         $('#test-summary').innerHTML = `<span class="fail">${esc(m.text)}</span>`;
       } else if (m.kind === 'done') {
@@ -1961,14 +2066,14 @@ function mountRunner(src, isPy, problem, path, params, code) {
           Progress.set(path, ok ? 'solved' : 'attempted');
           if (ok && was !== 'solved') line('sys', '🎉 All tests pass. This question is marked as solved (saved in this browser).');
         }
-      } else line(m.kind, m.text); // top-level stdout (outside the tested function)
+      } else { line(m.kind, m.text); if (m.kind === 'err' && !marked) { marked = true; markErr(errLineOf(m), m.text); } } // top-level output (outside the tested function)
     });
   }
 
   $('#run-btn').onclick = runCode;
   $('#runtests-btn').onclick = runTests;
   $('#stop-btn').onclick = () => kill('Stopped by user.');
-  $('#keys-btn').onclick = () => { showTab('console'); [['Ctrl/⌘ + Enter', 'run the code'], ['Shift + Enter', 'run the test cases'], ['← / →', 'step back / forward in the visualizer'], ['F8 / F10 / F11 / Shift+F11', 'continue / step over / into / out (debug tools)'], ['/', 'search questions']].forEach(([k, v]) => line('sys', k + ' — ' + v)); };
+  $('#keys-btn').onclick = () => openKeys();
   $('#reset-btn').onclick = async () => { if (practicing) { if (confirm('Reset your attempt to the empty function?')) cm.setValue(stripHeader(await makeStub(src, isPy, detectFunctions(src, isPy).preferred))); } else cm.setValue(startCode); };
   addEventListener('hashchange', () => kill(null), { once: true });
 }
@@ -1979,6 +2084,8 @@ function route() {
   if (r.view !== 'q') { $('#main').classList.remove('q-mode'); document.title = 'DSA in JavaScript & Python — Learn by running the code'; }
   document.body.classList.toggle('qpage', r.view === 'q');
   document.querySelectorAll('.hnav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === (r.view === 'home' ? 'home' : r.view === 'patterns' || r.view === 'pattern' ? 'patterns' : '')));
+  // question and compare pages need the editor libraries (deferred scripts); the other pages render right away
+  if ((r.view === 'q' || r.view === 'compare') && !libsReady()) { $('#main').innerHTML = '<div class="skel-page"><div class="skel" style="height:40px;width:50%"></div><div class="skel" style="height:420px"></div></div>'; document.addEventListener('DOMContentLoaded', route, { once: true }); return; }
   if (r.view === 'q') question(r.path, r.params);
   else if (r.view === 'pattern') patternView(r.slug);
   else if (r.view === 'patterns') patternsIndex();
@@ -1986,6 +2093,51 @@ function route() {
   else if (r.view === 'compare') compareView(r.path, r.params.get('with') || '');
   else { renderNav(); home(); }
 }
+
+// ---------- keyboard shortcuts sheet ( ? ) ----------
+function openKeys() {
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform), mod = mac ? '⌘' : 'Ctrl';
+  const rows = [['Search questions, topics, patterns', [mod, 'K']], ['Search the question list', ['/']], ['Run the code', [mod, 'Enter']], ['Run the test cases', ['Shift', 'Enter']],
+    ['Visualizer: previous / next step', ['←', '→']], ['Visualizer: first / last step', ['Home', 'End']], ['Visualizer: play / pause', ['Space']],
+    ['Debug: continue to next breakpoint', ['F8']], ['Debug: step over', ['F10']], ['Debug: step into / out', ['F11', 'Shift F11']], ['This list', ['?']]];
+  $('#keys-list').innerHTML = rows.map(([t, ks]) => `<div class="krow"><span>${t}</span><span>${ks.map((k) => `<kbd>${k}</kbd>`).join(' ')}</span></div>`).join('');
+  $('#keys').hidden = false; $('#keys-close').focus();
+}
+const closeKeys = () => { $('#keys').hidden = true; };
+$('#keys-close').onclick = closeKeys;
+$('#keys').onclick = (e) => { if (e.target.id === 'keys') closeKeys(); };
+document.addEventListener('keydown', (e) => {
+  const typing = e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable], .CodeMirror');
+  if (e.key === '?' && !typing) { e.preventDefault(); $('#keys').hidden ? openKeys() : closeKeys(); }
+  else if (e.key === 'Escape' && !$('#keys').hidden) closeKeys();
+});
+
+// ---------- progress backup (export / import / reset) ----------
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-prog]'); if (!b) return;
+  const act = b.dataset.prog;
+  const practice = () => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith('practice:')).map((k) => [k.slice(9), localStorage.getItem(k)]));
+  if (act === 'export') {
+    const blob = new Blob([JSON.stringify({ app: 'dsa-javascript-python', version: 1, exported: new Date().toISOString(), progress: Progress.all(), practice: practice() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dsa-progress.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } else if (act === 'import') {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json';
+    inp.onchange = async () => {
+      try {
+        const d = JSON.parse(await inp.files[0].text());
+        if (!d || typeof d.progress !== 'object') throw new Error('not a progress file');
+        localStorage.setItem('progress', JSON.stringify(Object.assign(Progress.all(), d.progress)));
+        Object.entries(d.practice || {}).forEach(([p, c]) => { if (typeof c === 'string') localStorage.setItem('practice:' + p, c); });
+        alert(`Imported progress for ${Object.keys(d.progress).length} question(s).`); route();
+      } catch (err) { alert('Could not import that file: ' + err.message); }
+    };
+    inp.click();
+  } else if (act === 'reset') {
+    if (!confirm('Reset your progress? This clears the solved / attempted marks and your saved practice attempts in this browser.')) return;
+    localStorage.removeItem('progress'); Object.keys(localStorage).filter((k) => k.startsWith('practice:')).forEach((k) => localStorage.removeItem(k));
+    route();
+  }
+});
 
 // ---------- quick search (Ctrl/⌘ + K) ----------
 let palItems = [], palSel = 0;
@@ -2052,7 +2204,8 @@ function startTour() {
   show();
 }
 
-// ---------- boot (after the deferred libraries have loaded) ----------
+// ---------- boot: load the question list now; question pages wait for the deferred libraries ----------
+const libsReady = () => document.readyState !== 'loading' && !!window.CodeMirror && !!window.Visualizer;
 function boot() {
   fetch('questions.json').then((r) => r.json()).then((d) => {
     data = d;
@@ -2066,7 +2219,7 @@ function boot() {
     addEventListener('hashchange', route);
   }).catch(() => { $('#main').innerHTML = '<div class="error">Could not load questions.json.</div>'; });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+boot();
 </script>
 </body>
 </html>
