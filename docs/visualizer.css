@@ -215,3 +215,16 @@
 .gr-note { color: var(--muted); font-size: 12.5px; margin-top: 8px; line-height: 1.5; }
 .gr-case { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
 .gr-sel { max-width: 260px; padding: 3px 6px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+
+/* options group: inline on wide screens, folded behind "Options" on phones */
+.vz-more { display: contents; }
+.vz-more > summary { display: none; list-style: none; }
+.vz-more > summary::-webkit-details-marker { display: none; }
+.vz-more-in { display: contents; }
+@media (max-width: 700px) {
+  .vz-more { display: block; width: 100%; }
+  .vz-more > summary { display: inline-flex; }
+  .vz-more[open] > .vz-more-in { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .vz-bar .vz-first, .vz-bar .vz-last { display: none; }
+  .vz-bar .vz-slider { flex: 1; min-width: 120px; }
+}

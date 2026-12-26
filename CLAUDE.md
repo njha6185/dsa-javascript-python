@@ -6,7 +6,7 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 
 ## Every time questions are added or changed, before committing:
 
-1. Run `node scripts/update-readme.js`. It regenerates the README index and `docs/questions.json`, which the GitHub Pages site reads. Never hand-edit between the INDEX markers or in questions.json.
+1. Add each new question to `scripts/display-names.json` (display title; for LeetCode problems also `lc` slug and LeetCode's official difficulty, confirmed with the user; custom questions get no difficulty). File names stay as they are; typos are fixed only in the display title. Then run `node scripts/update-readme.js`. It regenerates the README index and `docs/questions.json`, which the GitHub Pages site reads. Never hand-edit between the INDEX markers or in questions.json.
 2. Update `GUIDE.md`:
    - Add a progress-log row (date, topic, what was added) at the top of the log table.
    - Update the roadmap counts and status for the topic. Add a new roadmap row if the topic is new.
@@ -23,7 +23,8 @@ Personal DSA practice repo (JavaScript + Python). Remote: https://github.com/njh
 - Complexity: each solution file ends its problem comment block with `// Complexity: Time … | Space … | note` (Python `# Complexity: …`), describing the code as written. `update-readme.js` copies it into the README index and questions.json, and the site shows it. Add one for every new question and ask the user to confirm the values.
 - Examples in the statement (`Input: …` / `Output: …`) become test cases. For in-place problems write the output as LeetCode does: `Output: arr = [...]` or `Output: 2, nums = [1,2,_]`.
 - Question page layout (index.html `question()`): left pane tabs Problem / Solution / Complexity / Approaches (+ Visualizer when docked), right pane the editor, which holds the code without the problem comment block (`formatProblem` renders the statement: examples as cards, constraints as a list). Practice mode hides the spoiler tabs.
-- Site features in index.html: practice mode (solution reduced to empty functions), compare approaches (`#/compare/<path>?with=<path>`, for files of the same problem with different `-Approach` suffixes), pattern pages (`#/pattern/<slug>`, from `PATTERNS`), share-a-step links (`#/q/<path>?in=…&step=…&bp=…`).
+- Site features in index.html: home page (Start here / Continue / Patterns cards), topic pages (`#/topic/<lang>/<dir>`), patterns index (`#/patterns`), quick search (Ctrl/⌘ + K), progress tracking (browser only, localStorage `progress`: "solved" when all tests pass in practice mode, "attempted" otherwise, or marked from the ⋯ menu), practice hints (pattern, then complexity), a first-visit tour, code text size. Scripts are deferred; the page boots on DOMContentLoaded.
+- More site features in index.html: practice mode (solution reduced to empty functions), compare approaches (`#/compare/<path>?with=<path>`, for files of the same problem with different `-Approach` suffixes), pattern pages (`#/pattern/<slug>`, from `PATTERNS`), share-a-step links (`#/q/<path>?in=…&step=…&bp=…`).
 - Design problems (a class plus method calls) use LeetCode's two-line input, `["Class","method",...]` then `[[],[args],...]`. Methods documented `@return {void}` (or `-> None`) report `null`, as on LeetCode.
 
 ## Content rules

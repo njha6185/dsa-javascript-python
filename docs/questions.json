@@ -11,7 +11,7 @@
           "questions": [
             {
               "file": "1_searchElementInList.js",
-              "title": "Search Element In List",
+              "title": "Search Element in List",
               "path": "Javascript/1_Warm_Up/1_searchElementInList.js",
               "time": "O(n)",
               "space": "O(1)",
@@ -19,7 +19,7 @@
             },
             {
               "file": "2_countNegativeInList.js",
-              "title": "Count Negative In List",
+              "title": "Count Negatives in List",
               "path": "Javascript/1_Warm_Up/2_countNegativeInList.js",
               "time": "O(n)",
               "space": "O(1)",
@@ -27,7 +27,7 @@
             },
             {
               "file": "3_largetsNumberInList.js",
-              "title": "Largets Number In List",
+              "title": "Largest Number in List",
               "path": "Javascript/1_Warm_Up/3_largetsNumberInList.js",
               "time": "O(n)",
               "space": "O(1)",
@@ -51,7 +51,7 @@
             },
             {
               "file": "6_countDigit.js",
-              "title": "Count Digit",
+              "title": "Count Digits",
               "path": "Javascript/1_Warm_Up/6_countDigit.js",
               "time": "O(d)",
               "space": "O(1)",
@@ -59,7 +59,7 @@
             },
             {
               "file": "7_palindrone.js",
-              "title": "Palindrone",
+              "title": "Palindrome Number",
               "path": "Javascript/1_Warm_Up/7_palindrone.js",
               "time": "O(d)",
               "space": "O(1)",
@@ -69,12 +69,14 @@
         },
         {
           "dir": "2_Array_Easy-Medium",
-          "name": "2. Array Easy Medium",
+          "name": "2. Arrays (Easy–Medium)",
           "questions": [
             {
               "file": "1_removeDuplicateFromSortArray.js",
-              "title": "Remove Duplicate From Sort Array",
+              "title": "Remove Duplicates from Sorted Array",
               "path": "Javascript/2_Array_Easy-Medium/1_removeDuplicateFromSortArray.js",
+              "difficulty": "Easy",
+              "lc": "remove-duplicates-from-sorted-array",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "two pointers in place, one pass; n = nums length"
@@ -83,6 +85,8 @@
               "file": "2_removeElement.js",
               "title": "Remove Element",
               "path": "Javascript/2_Array_Easy-Medium/2_removeElement.js",
+              "difficulty": "Easy",
+              "lc": "remove-element",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "write pointer overwrites in place, one pass; n = nums length"
@@ -91,14 +95,18 @@
               "file": "3_reverseString.js",
               "title": "Reverse String",
               "path": "Javascript/2_Array_Easy-Medium/3_reverseString.js",
+              "difficulty": "Easy",
+              "lc": "reverse-string",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "two pointers swap toward the middle, n/2 swaps; n = array length"
             },
             {
               "file": "4_bestTimeToBuySellStock.js",
-              "title": "Best Time To Buy Sell Stock",
+              "title": "Best Time to Buy and Sell Stock",
               "path": "Javascript/2_Array_Easy-Medium/4_bestTimeToBuySellStock.js",
+              "difficulty": "Easy",
+              "lc": "best-time-to-buy-and-sell-stock",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one pass tracking min price and best profit; n = prices length"
@@ -107,14 +115,18 @@
               "file": "5_mergeSortedArray.js",
               "title": "Merge Sorted Array",
               "path": "Javascript/2_Array_Easy-Medium/5_mergeSortedArray.js",
+              "difficulty": "Easy",
+              "lc": "merge-sorted-array",
               "time": "O(m+n)",
               "space": "O(1)",
               "cnote": "fills nums1 from the back with two pointers; m, n = element counts"
             },
             {
               "file": "6_moveZeros.js",
-              "title": "Move Zeros",
+              "title": "Move Zeroes",
               "path": "Javascript/2_Array_Easy-Medium/6_moveZeros.js",
+              "difficulty": "Easy",
+              "lc": "move-zeroes",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one pass swapping non-zeros forward in place; n = nums length"
@@ -123,6 +135,8 @@
               "file": "7_maxConsecutiveOnes.js",
               "title": "Max Consecutive Ones",
               "path": "Javascript/2_Array_Easy-Medium/7_maxConsecutiveOnes.js",
+              "difficulty": "Easy",
+              "lc": "max-consecutive-ones",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one pass with a running count; n = nums length"
@@ -131,6 +145,8 @@
               "file": "8_missingNumber.js",
               "title": "Missing Number",
               "path": "Javascript/2_Array_Easy-Medium/8_missingNumber.js",
+              "difficulty": "Easy",
+              "lc": "missing-number",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "sums the array and subtracts from n(n+1)/2; n = nums length"
@@ -139,6 +155,8 @@
               "file": "9_singleNumber.js",
               "title": "Single Number",
               "path": "Javascript/2_Array_Easy-Medium/9_singleNumber.js",
+              "difficulty": "Easy",
+              "lc": "single-number",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "XORs all elements in one pass; n = nums length"
@@ -151,7 +169,7 @@
           "questions": [
             {
               "file": "1_sumOfFirstNNumber.js",
-              "title": "Sum Of First NNumber",
+              "title": "Sum of First N Numbers",
               "path": "Javascript/3_Recursion/1_sumOfFirstNNumber.js",
               "time": "O(n)",
               "space": "O(n)",
@@ -159,7 +177,7 @@
             },
             {
               "file": "2_sumOfNumberInArray.js",
-              "title": "Sum Of Number In Array",
+              "title": "Sum of Numbers in Array",
               "path": "Javascript/3_Recursion/2_sumOfNumberInArray.js",
               "time": "O(n)",
               "space": "O(n)",
@@ -175,8 +193,10 @@
             },
             {
               "file": "4_powerOfTwo.js",
-              "title": "Power Of Two",
+              "title": "Power of Two",
               "path": "Javascript/3_Recursion/4_powerOfTwo.js",
+              "difficulty": "Easy",
+              "lc": "power-of-two",
               "time": "O(log n)",
               "space": "O(log n)",
               "cnote": "halves n on each call, so recursion depth is log n; n = the input number"
@@ -185,6 +205,8 @@
               "file": "5_fibonacciNumber.js",
               "title": "Fibonacci Number",
               "path": "Javascript/3_Recursion/5_fibonacciNumber.js",
+              "difficulty": "Easy",
+              "lc": "fibonacci-number",
               "time": "O(2^n)",
               "space": "O(n)",
               "cnote": "two recursive calls each time, no memo; call-stack depth n; n = the input number"
@@ -193,11 +215,11 @@
         },
         {
           "dir": "4_SearchingAndSorting",
-          "name": "4. SearchingAndSorting",
+          "name": "4. Searching and Sorting",
           "questions": [
             {
               "file": "1_linerSearch.js",
-              "title": "Liner Search",
+              "title": "Linear Search",
               "path": "Javascript/4_SearchingAndSorting/1_linerSearch.js",
               "time": "O(n)",
               "space": "O(1)",
@@ -207,13 +229,15 @@
               "file": "2_binarySearch.js",
               "title": "Binary Search",
               "path": "Javascript/4_SearchingAndSorting/2_binarySearch.js",
+              "difficulty": "Easy",
+              "lc": "binary-search",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "halves the range each step; n = nums length"
             },
             {
               "file": "3_bubble_sort.js",
-              "title": "Bubble sort",
+              "title": "Bubble Sort",
               "path": "Javascript/4_SearchingAndSorting/3_bubble_sort.js",
               "time": "O(n^2)",
               "space": "O(1)",
@@ -251,16 +275,20 @@
           "questions": [
             {
               "file": "1_linked_list.js",
-              "title": "Linked list",
+              "title": "Design Linked List",
               "path": "Javascript/5_Linked_List/1_linked_list.js",
+              "difficulty": "Medium",
+              "lc": "design-linked-list",
               "time": "addAtHead O(1); get, addAtTail, addAtIndex, deleteAtIndex O(n)",
               "space": "O(1) per operation",
               "cnote": "no tail pointer, so addAtTail walks the whole list; n = number of nodes"
             },
             {
               "file": "2_middleOfLinkedList.js",
-              "title": "Middle Of Linked List",
+              "title": "Middle of the Linked List",
               "path": "Javascript/5_Linked_List/2_middleOfLinkedList.js",
+              "difficulty": "Easy",
+              "lc": "middle-of-the-linked-list",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "slow/fast pointers walk the list once; n = number of nodes"
@@ -269,6 +297,8 @@
               "file": "3_reverseLinkedList",
               "title": "Reverse Linked List",
               "path": "Javascript/5_Linked_List/3_reverseLinkedList",
+              "difficulty": "Easy",
+              "lc": "reverse-linked-list",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "reverses the links in place in one pass; n = number of nodes"
@@ -277,14 +307,18 @@
               "file": "4_linkedListCycle-HashTable.js",
               "title": "Linked List Cycle (Hash Table)",
               "path": "Javascript/5_Linked_List/4_linkedListCycle-HashTable.js",
+              "difficulty": "Easy",
+              "lc": "linked-list-cycle",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "a Map stores every visited node; n = number of nodes"
             },
             {
               "file": "5_linkedListCycle-Floyd'sAlgorithum.js",
-              "title": "Linked List Cycle (Floyd's Algorithum)",
+              "title": "Linked List Cycle (Floyd's Algorithm)",
               "path": "Javascript/5_Linked_List/5_linkedListCycle-Floyd'sAlgorithum.js",
+              "difficulty": "Easy",
+              "lc": "linked-list-cycle",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "slow/fast pointers; fast meets slow within O(n) steps; n = number of nodes"
@@ -293,46 +327,58 @@
               "file": "6_palindromeLinkedList.js",
               "title": "Palindrome Linked List",
               "path": "Javascript/5_Linked_List/6_palindromeLinkedList.js",
+              "difficulty": "Easy",
+              "lc": "palindrome-linked-list",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "find the middle, reverse the second half in place, compare; n = number of nodes"
             },
             {
               "file": "7_intersectionOfTwoLinkedList.js",
-              "title": "Intersection Of Two Linked List",
+              "title": "Intersection of Two Linked Lists",
               "path": "Javascript/5_Linked_List/7_intersectionOfTwoLinkedList.js",
+              "difficulty": "Easy",
+              "lc": "intersection-of-two-linked-lists",
               "time": "O(m+n)",
               "space": "O(1)",
               "cnote": "two pointers switch lists (the active version); the Set version above it uses O(m+n) space; m, n = list lengths"
             },
             {
               "file": "8_removeLinkedListElement.js",
-              "title": "Remove Linked List Element",
+              "title": "Remove Linked List Elements",
               "path": "Javascript/5_Linked_List/8_removeLinkedListElement.js",
+              "difficulty": "Easy",
+              "lc": "remove-linked-list-elements",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "dummy node plus one pass unlinking matching nodes; n = number of nodes"
             },
             {
               "file": "9_removeNthNode-twoPass.js",
-              "title": "Remove Nth Node (Two Pass)",
+              "title": "Remove Nth Node From End of List (Two Pass)",
               "path": "Javascript/5_Linked_List/9_removeNthNode-twoPass.js",
+              "difficulty": "Medium",
+              "lc": "remove-nth-node-from-end-of-list",
               "time": "O(L)",
               "space": "O(1)",
               "cnote": "first pass counts the length, second walks to node L-n; L = number of nodes"
             },
             {
               "file": "10_removeNthNode-onePass.js",
-              "title": "Remove Nth Node (One Pass)",
+              "title": "Remove Nth Node From End of List (One Pass)",
               "path": "Javascript/5_Linked_List/10_removeNthNode-onePass.js",
+              "difficulty": "Medium",
+              "lc": "remove-nth-node-from-end-of-list",
               "time": "O(L)",
               "space": "O(1)",
               "cnote": "two pointers n apart, one pass; L = number of nodes"
             },
             {
               "file": "11_removeDuplicateFromSortedList.js",
-              "title": "Remove Duplicate From Sorted List",
+              "title": "Remove Duplicates from Sorted List",
               "path": "Javascript/5_Linked_List/11_removeDuplicateFromSortedList.js",
+              "difficulty": "Easy",
+              "lc": "remove-duplicates-from-sorted-list",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one pass skipping nodes equal to the previous value; n = number of nodes"
@@ -341,46 +387,58 @@
               "file": "12_oddEvenLinkedList.js",
               "title": "Odd Even Linked List",
               "path": "Javascript/5_Linked_List/12_oddEvenLinkedList.js",
+              "difficulty": "Medium",
+              "lc": "odd-even-linked-list",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "relinks odd and even nodes in place in one pass; n = number of nodes"
             },
             {
               "file": "13_addTwoNumber.js",
-              "title": "Add Two Number",
+              "title": "Add Two Numbers",
               "path": "Javascript/5_Linked_List/13_addTwoNumber.js",
+              "difficulty": "Medium",
+              "lc": "add-two-numbers",
               "time": "O(max(m,n))",
               "space": "O(max(m,n))",
               "cnote": "space is the new result list; m, n = lengths of l1 and l2"
             },
             {
               "file": "14_mergetwoSortedList.js",
-              "title": "Mergetwo Sorted List",
+              "title": "Merge Two Sorted Lists",
               "path": "Javascript/5_Linked_List/14_mergetwoSortedList.js",
+              "difficulty": "Easy",
+              "lc": "merge-two-sorted-lists",
               "time": "O(m+n)",
               "space": "O(m+n)",
               "cnote": "builds new nodes for the result instead of relinking; m, n = list lengths"
             },
             {
               "file": "15_rotate_list.js",
-              "title": "Rotate list",
+              "title": "Rotate List",
               "path": "Javascript/5_Linked_List/15_rotate_list.js",
+              "difficulty": "Medium",
+              "lc": "rotate-list",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "count the length, k %= n, then find the split point; n = number of nodes"
             },
             {
               "file": "16_swapNodeInPairs-IterativeApproach.js",
-              "title": "Swap Node In Pairs (Iterative Approach)",
+              "title": "Swap Nodes in Pairs (Iterative)",
               "path": "Javascript/5_Linked_List/16_swapNodeInPairs-IterativeApproach.js",
+              "difficulty": "Medium",
+              "lc": "swap-nodes-in-pairs",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "swaps pairs in place in one pass; n = number of nodes"
             },
             {
               "file": "17_swapNodeInPairs-RecusriveApproach.js",
-              "title": "Swap Node In Pairs (Recusrive Approach)",
+              "title": "Swap Nodes in Pairs (Recursive)",
               "path": "Javascript/5_Linked_List/17_swapNodeInPairs-RecusriveApproach.js",
+              "difficulty": "Medium",
+              "lc": "swap-nodes-in-pairs",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "one call per pair, recursion depth n/2; n = number of nodes"
@@ -389,12 +447,14 @@
         },
         {
           "dir": "6_String-Easy_Medium",
-          "name": "6. String Easy Medium",
+          "name": "6. Strings (Easy–Medium)",
           "questions": [
             {
               "file": "1_lengthOfLastWord-2loop.js",
-              "title": "Length Of Last Word (2loop)",
+              "title": "Length of Last Word (Two Loops)",
               "path": "Javascript/6_String-Easy_Medium/1_lengthOfLastWord-2loop.js",
+              "difficulty": "Easy",
+              "lc": "length-of-last-word",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one backward scan skipping trailing spaces; n = string length"
@@ -403,54 +463,68 @@
               "file": "2_findWordsContainingCharacter.js",
               "title": "Find Words Containing Character",
               "path": "Javascript/6_String-Easy_Medium/2_findWordsContainingCharacter.js",
+              "difficulty": "Easy",
+              "lc": "find-words-containing-character",
               "time": "O(k·L)",
               "space": "O(k)",
               "cnote": "scans each of k words (length up to L); the result array holds up to k indices"
             },
             {
               "file": "3_jewelsAndStone.js",
-              "title": "Jewels And Stone",
+              "title": "Jewels and Stones",
               "path": "Javascript/6_String-Easy_Medium/3_jewelsAndStone.js",
+              "difficulty": "Easy",
+              "lc": "jewels-and-stones",
               "time": "O(j+s)",
               "space": "O(j)",
               "cnote": "Set of jewels, then one pass over stones; j, s = lengths"
             },
             {
               "file": "4_moseFrequentVowelsAndConsonant.js",
-              "title": "Mose Frequent Vowels And Consonant",
+              "title": "Find Most Frequent Vowel and Consonant",
               "path": "Javascript/6_String-Easy_Medium/4_moseFrequentVowelsAndConsonant.js",
+              "difficulty": "Easy",
+              "lc": "find-most-frequent-vowel-and-consonant",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one pass counting letters; the map holds at most 26 letters; n = string length"
             },
             {
               "file": "5_splitStringInBalancedString.js",
-              "title": "Split String In Balanced String",
+              "title": "Split a String in Balanced Strings",
               "path": "Javascript/6_String-Easy_Medium/5_splitStringInBalancedString.js",
+              "difficulty": "Easy",
+              "lc": "split-a-string-in-balanced-strings",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "one pass with a running balance counter; n = string length"
             },
             {
               "file": "6_reverseString2.js",
-              "title": "Reverse String2",
+              "title": "Reverse String II",
               "path": "Javascript/6_String-Easy_Medium/6_reverseString2.js",
+              "difficulty": "Easy",
+              "lc": "reverse-string-ii",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "split into an array, swap inside each 2k block, join; n = string length (the console.log inside the loop adds extra work)"
             },
             {
               "file": "7_validPlaindrome.js",
-              "title": "Valid Plaindrome",
+              "title": "Valid Palindrome",
               "path": "Javascript/6_String-Easy_Medium/7_validPlaindrome.js",
+              "difficulty": "Easy",
+              "lc": "valid-palindrome",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "builds a cleaned lowercase copy, then two pointers; n = string length"
             },
             {
               "file": "8_largestOddNoInAString.js",
-              "title": "Largest Odd No In AString",
+              "title": "Largest Odd Number in String",
               "path": "Javascript/6_String-Easy_Medium/8_largestOddNoInAString.js",
+              "difficulty": "Easy",
+              "lc": "largest-odd-number-in-string",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "scans from the end for the last odd digit, returns the prefix; n = string length"
@@ -459,6 +533,8 @@
               "file": "9_longestCommonPrefix.js",
               "title": "Longest Common Prefix",
               "path": "Javascript/6_String-Easy_Medium/9_longestCommonPrefix.js",
+              "difficulty": "Easy",
+              "lc": "longest-common-prefix",
               "time": "O(k·p)",
               "space": "O(p)",
               "cnote": "compares column by column; k = number of strings, p = prefix length"
@@ -467,14 +543,18 @@
               "file": "10_validAnagram.js",
               "title": "Valid Anagram",
               "path": "Javascript/6_String-Easy_Medium/10_validAnagram.js",
+              "difficulty": "Easy",
+              "lc": "valid-anagram",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "letter-count maps, at most 26 letters each; n = string length"
             },
             {
               "file": "11_isoMorphicString.js",
-              "title": "Iso Morphic String",
+              "title": "Isomorphic Strings",
               "path": "Javascript/6_String-Easy_Medium/11_isoMorphicString.js",
+              "difficulty": "Easy",
+              "lc": "isomorphic-strings",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "two maps character to character, bounded by the character set; n = string length"
@@ -483,6 +563,8 @@
               "file": "12_groupAnagrams.js",
               "title": "Group Anagrams",
               "path": "Javascript/6_String-Easy_Medium/12_groupAnagrams.js",
+              "difficulty": "Medium",
+              "lc": "group-anagrams",
               "time": "O(k·L log L)",
               "space": "O(k·L)",
               "cnote": "sorts each of k words (length up to L) to make its key; the map stores all words"
@@ -491,36 +573,44 @@
         },
         {
           "dir": "7_Stack_Queues",
-          "name": "7. Stack Queues",
+          "name": "7. Stacks and Queues",
           "questions": [
             {
               "file": "1_implementStackUsing2Queues.js",
-              "title": "Implement Stack Using2 Queues",
+              "title": "Implement Stack using Queues (Two Queues)",
               "path": "Javascript/7_Stack_Queues/1_implementStackUsing2Queues.js",
+              "difficulty": "Easy",
+              "lc": "implement-stack-using-queues",
               "time": "push O(1); pop, top O(n^2); empty O(1)",
               "space": "O(n)",
               "cnote": "pop/top move n-1 items with shift(), and each shift() is O(n) in JS; n = stack size"
             },
             {
               "file": "2_implementStackUsing1Queues.js",
-              "title": "Implement Stack Using1 Queues",
+              "title": "Implement Stack using Queues (One Queue)",
               "path": "Javascript/7_Stack_Queues/2_implementStackUsing1Queues.js",
+              "difficulty": "Easy",
+              "lc": "implement-stack-using-queues",
               "time": "push O(1); pop, top O(n^2); empty O(1)",
               "space": "O(n)",
               "cnote": "rotates the queue with n-1 shift() calls, each O(n) in JS; n = stack size"
             },
             {
               "file": "3_implementQueueUsingStack.js",
-              "title": "Implement Queue Using Stack",
+              "title": "Implement Queue using Stacks",
               "path": "Javascript/7_Stack_Queues/3_implementQueueUsingStack.js",
+              "difficulty": "Easy",
+              "lc": "implement-queue-using-stacks",
               "time": "push O(1); pop, peek O(1) amortized (O(n) worst); empty O(1)",
               "space": "O(n)",
               "cnote": "s1 is moved into s2 only when s2 is empty, so each item moves once; n = queue size"
             },
             {
               "file": "4_validParenthesis.js",
-              "title": "Valid Parenthesis",
+              "title": "Valid Parentheses",
               "path": "Javascript/7_Stack_Queues/4_validParenthesis.js",
+              "difficulty": "Easy",
+              "lc": "valid-parentheses",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "one pass with a stack; n = string length"
@@ -529,46 +619,58 @@
               "file": "5_minStack.js",
               "title": "Min Stack",
               "path": "Javascript/7_Stack_Queues/5_minStack.js",
+              "difficulty": "Medium",
+              "lc": "min-stack",
               "time": "push, pop, top, getMin O(1)",
               "space": "O(n)",
               "cnote": "stores [value, minSoFar] pairs; n = number of elements"
             },
             {
               "file": "6_removeOuterMostParenthesis.js",
-              "title": "Remove Outer Most Parenthesis",
+              "title": "Remove Outermost Parentheses",
               "path": "Javascript/7_Stack_Queues/6_removeOuterMostParenthesis.js",
+              "difficulty": "Easy",
+              "lc": "remove-outermost-parentheses",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "depth counter in one pass; the O(n) is the result string; n = string length"
             },
             {
               "file": "7_evaluateReversePoliceNotation.js",
-              "title": "Evaluate Reverse Police Notation",
+              "title": "Evaluate Reverse Polish Notation",
               "path": "Javascript/7_Stack_Queues/7_evaluateReversePoliceNotation.js",
+              "difficulty": "Medium",
+              "lc": "evaluate-reverse-polish-notation",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "operand stack, one pass; n = number of tokens"
             },
             {
               "file": "8_nextGreaterElement1.js",
-              "title": "Next Greater Element1",
+              "title": "Next Greater Element I",
               "path": "Javascript/7_Stack_Queues/8_nextGreaterElement1.js",
+              "difficulty": "Easy",
+              "lc": "next-greater-element-i",
               "time": "O(n+m)",
               "space": "O(n+m)",
               "cnote": "monotonic stack and map over nums2 (n), then lookups for nums1 (m)"
             },
             {
               "file": "9_dailyTemperature.js",
-              "title": "Daily Temperature",
+              "title": "Daily Temperatures",
               "path": "Javascript/7_Stack_Queues/9_dailyTemperature.js",
+              "difficulty": "Medium",
+              "lc": "daily-temperatures",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "monotonic stack of indices, each pushed and popped once; includes the result array"
             },
             {
               "file": "10_nextGreaterElement.js",
-              "title": "Next Greater Element",
+              "title": "Next Greater Element II",
               "path": "Javascript/7_Stack_Queues/10_nextGreaterElement.js",
+              "difficulty": "Medium",
+              "lc": "next-greater-element-ii",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "loops 2n times with i % n and a monotonic stack; n = array length"
@@ -577,6 +679,8 @@
               "file": "11_rottingOranges.js",
               "title": "Rotting Oranges",
               "path": "Javascript/7_Stack_Queues/11_rottingOranges.js",
+              "difficulty": "Medium",
+              "lc": "rotting-oranges",
               "time": "O((m·n)^2)",
               "space": "O(m·n)",
               "cnote": "BFS on an m×n grid; q.shift() is O(queue length) in JS (O(m·n) with a real queue)"
@@ -585,28 +689,34 @@
         },
         {
           "dir": "8_Binary_Search_Algorithum",
-          "name": "8. Binary Search Algorithum",
+          "name": "8. Binary Search",
           "questions": [
             {
               "file": "1_squareRootOfX.js",
-              "title": "Square Root Of X",
+              "title": "Sqrt(x)",
               "path": "Javascript/8_Binary_Search_Algorithum/1_squareRootOfX.js",
+              "difficulty": "Easy",
+              "lc": "sqrtx",
               "time": "O(log x)",
               "space": "O(1)",
               "cnote": "binary search over [2, x/2]; x = the input number"
             },
             {
               "file": "2_guessNumberHighOrLow.js",
-              "title": "Guess Number High Or Low",
+              "title": "Guess Number Higher or Lower",
               "path": "Javascript/8_Binary_Search_Algorithum/2_guessNumberHighOrLow.js",
+              "difficulty": "Easy",
+              "lc": "guess-number-higher-or-lower",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "O(log n) guess() calls over the range 1..n"
             },
             {
               "file": "3_searchInRotatedSortedArray.js",
-              "title": "Search In Rotated Sorted Array",
+              "title": "Search in Rotated Sorted Array",
               "path": "Javascript/8_Binary_Search_Algorithum/3_searchInRotatedSortedArray.js",
+              "difficulty": "Medium",
+              "lc": "search-in-rotated-sorted-array",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "picks the sorted half each step; n = array length"
@@ -615,6 +725,8 @@
               "file": "4_firstBadVersion.js",
               "title": "First Bad Version",
               "path": "Javascript/8_Binary_Search_Algorithum/4_firstBadVersion.js",
+              "difficulty": "Easy",
+              "lc": "first-bad-version",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "O(log n) isBadVersion() calls over 1..n"
@@ -623,46 +735,58 @@
               "file": "5_findPeakElement.js",
               "title": "Find Peak Element",
               "path": "Javascript/8_Binary_Search_Algorithum/5_findPeakElement.js",
+              "difficulty": "Medium",
+              "lc": "find-peak-element",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "compares nums[m] with nums[m+1] and halves the range; n = array length"
             },
             {
               "file": "6_findMinInRotatedSortedArray.js",
-              "title": "Find Min In Rotated Sorted Array",
+              "title": "Find Minimum in Rotated Sorted Array",
               "path": "Javascript/8_Binary_Search_Algorithum/6_findMinInRotatedSortedArray.js",
+              "difficulty": "Medium",
+              "lc": "find-minimum-in-rotated-sorted-array",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "halves toward the unsorted side; n = array length"
             },
             {
               "file": "7_findFirstAndLastPosInSortedArray.js",
-              "title": "Find First And Last Pos In Sorted Array",
+              "title": "Find First and Last Position of Element in Sorted Array",
               "path": "Javascript/8_Binary_Search_Algorithum/7_findFirstAndLastPosInSortedArray.js",
+              "difficulty": "Medium",
+              "lc": "find-first-and-last-position-of-element-in-sorted-array",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "two binary searches, one for the first and one for the last position"
             },
             {
               "file": "8_findIndexInMountainArray.js",
-              "title": "Find Index In Mountain Array",
+              "title": "Peak Index in a Mountain Array",
               "path": "Javascript/8_Binary_Search_Algorithum/8_findIndexInMountainArray.js",
+              "difficulty": "Medium",
+              "lc": "peak-index-in-a-mountain-array",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "binary search on arr[m] > arr[m-1]; n = array length"
             },
             {
               "file": "9_singleElementInSortedArray.js",
-              "title": "Single Element In Sorted Array",
+              "title": "Single Element in a Sorted Array",
               "path": "Javascript/8_Binary_Search_Algorithum/9_singleElementInSortedArray.js",
+              "difficulty": "Medium",
+              "lc": "single-element-in-a-sorted-array",
               "time": "O(log n)",
               "space": "O(1)",
               "cnote": "binary search using the index parity of pairs; n = array length"
             },
             {
               "file": "10_findKClosestElement.js",
-              "title": "Find KClosest Element",
+              "title": "Find K Closest Elements",
               "path": "Javascript/8_Binary_Search_Algorithum/10_findKClosestElement.js",
+              "difficulty": "Medium",
+              "lc": "find-k-closest-elements",
               "time": "O(log n + k)",
               "space": "O(k)",
               "cnote": "binary search for the window start, then slice k elements (the result)"
@@ -671,20 +795,24 @@
         },
         {
           "dir": "9_Two_Pointers_And_Sliding_Window",
-          "name": "9. Two Pointers And Sliding Window",
+          "name": "9. Two Pointers and Sliding Window",
           "questions": [
             {
               "file": "1_twoSum.js",
               "title": "Two Sum",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/1_twoSum.js",
+              "difficulty": "Easy",
+              "lc": "two-sum",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "one pass with a Map of value to index"
             },
             {
               "file": "2_twoSumInputArraySorted.js",
-              "title": "Two Sum Input Array Sorted",
+              "title": "Two Sum II - Input Array Is Sorted",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/2_twoSumInputArraySorted.js",
+              "difficulty": "Medium",
+              "lc": "two-sum-ii-input-array-is-sorted",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "two pointers moving inward on the sorted array"
@@ -693,46 +821,58 @@
               "file": "3_isSubsequence.js",
               "title": "Is Subsequence",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/3_isSubsequence.js",
+              "difficulty": "Easy",
+              "lc": "is-subsequence",
               "time": "O(m)",
               "space": "O(1)",
               "cnote": "two pointers; m = t.length"
             },
             {
               "file": "4_indexOfFirstOccuranceInString.js",
-              "title": "Index Of First Occurance In String",
+              "title": "Find the Index of the First Occurrence in a String",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/4_indexOfFirstOccuranceInString.js",
+              "difficulty": "Easy",
+              "lc": "find-the-index-of-the-first-occurrence-in-a-string",
               "time": "O(h·n)",
               "space": "O(n)",
               "cnote": "brute force: each start compares up to n chars; h = haystack length, n = needle length"
             },
             {
               "file": "5_KMPAlgo.js",
-              "title": "KMPAlgo",
+              "title": "Find the Index of the First Occurrence in a String (KMP)",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/5_KMPAlgo.js",
+              "difficulty": "Easy",
+              "lc": "find-the-index-of-the-first-occurrence-in-a-string",
               "time": "O(h + n)",
               "space": "O(n)",
               "cnote": "LPS array O(n), then one scan of the haystack O(h)"
             },
             {
               "file": "6_intersectionOf2LinkedList.js",
-              "title": "Intersection Of2 Linked List",
+              "title": "Intersection of Two Linked Lists",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/6_intersectionOf2LinkedList.js",
+              "difficulty": "Easy",
+              "lc": "intersection-of-two-linked-lists",
               "time": "O(m + n)",
               "space": "O(1)",
               "cnote": "two pointers switch heads, so each walks at most m+n nodes"
             },
             {
               "file": "7_contqinerWithMostWater.js",
-              "title": "Contqiner With Most Water",
+              "title": "Container With Most Water",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/7_contqinerWithMostWater.js",
+              "difficulty": "Medium",
+              "lc": "container-with-most-water",
               "time": "O(n)",
               "space": "O(1)",
               "cnote": "two pointers; the shorter side moves inward each step"
             },
             {
               "file": "8_3Sum.js",
-              "title": "3 Sum",
+              "title": "3Sum",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/8_3Sum.js",
+              "difficulty": "Medium",
+              "lc": "3sum",
               "time": "O(n^2)",
               "space": "O(1) extra",
               "cnote": "sort, then a two-pointer pass for each i; result list not counted"
@@ -741,38 +881,48 @@
               "file": "9_trappingRainWater.js",
               "title": "Trapping Rain Water",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/9_trappingRainWater.js",
+              "difficulty": "Hard",
+              "lc": "trapping-rain-water",
               "time": "O(n)",
               "space": "O(n)",
               "cnote": "prefix-max and suffix-max arrays, then one summing pass"
             },
             {
               "file": "10_longestSubstringWithoutRepeatChar.js",
-              "title": "Longest Substring Without Repeat Char",
+              "title": "Longest Substring Without Repeating Characters",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/10_longestSubstringWithoutRepeatChar.js",
+              "difficulty": "Medium",
+              "lc": "longest-substring-without-repeating-characters",
               "time": "O(n)",
               "space": "O(min(n, σ))",
               "cnote": "sliding window with a Map of each char's last index; σ = character set size"
             },
             {
               "file": "11_longestRepeatingCharReplacement.js",
-              "title": "Longest Repeating Char Replacement",
+              "title": "Longest Repeating Character Replacement",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/11_longestRepeatingCharReplacement.js",
+              "difficulty": "Medium",
+              "lc": "longest-repeating-character-replacement",
               "time": "O(n·σ)",
               "space": "O(σ)",
               "cnote": "max and sum over the counts map each step; σ = distinct letters (≤ 26), so about O(n)"
             },
             {
               "file": "12_permutationsInAString.js",
-              "title": "Permutations In AString",
+              "title": "Permutation in String",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/12_permutationsInAString.js",
+              "difficulty": "Medium",
+              "lc": "permutation-in-string",
               "time": "O(n + 26·m)",
               "space": "O(1)",
               "cnote": "fixed window over s2 with a 26-letter compare per step; n = s1.length, m = s2.length"
             },
             {
               "file": "13_slidingWindowMax.js",
-              "title": "Sliding Window Max",
+              "title": "Sliding Window Maximum",
               "path": "Javascript/9_Two_Pointers_And_Sliding_Window/13_slidingWindowMax.js",
+              "difficulty": "Hard",
+              "lc": "sliding-window-maximum",
               "time": "O(n·k)",
               "space": "O(k)",
               "cnote": "monotonic deque, but q.shift() costs O(k) in JS; k = window size (O(n) with a real deque)"
@@ -791,7 +941,7 @@
           "questions": [
             {
               "file": "searchElementInList.py",
-              "title": "Search Element In List",
+              "title": "Search Element in List",
               "path": "Python/1_Warm_Up/searchElementInList.py"
             }
           ]

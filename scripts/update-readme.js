@@ -10,6 +10,11 @@ const START = '<!-- INDEX:START -->';
 const END = '<!-- INDEX:END -->';
 
 const num = (f) => parseInt(f, 10) || 0;
+// Display titles (typos fixed, official LeetCode titles) and LeetCode difficulty: scripts/display-names.json
+const NAMES = JSON.parse(fs.readFileSync(path.join(__dirname, 'display-names.json'), 'utf8'));
+const missing = [];
+const meta = (p, file) => { const m = NAMES.questions[p]; if (!m) missing.push(p); return m || { title: title(file) }; };
+const topicName = (t) => { const n = NAMES.topics[t]; return n ? `${num(t)}. ${n}` : pretty(t); };
 // "1_Warm_Up" -> "1. Warm Up"
 const pretty = (s) => s.replace(/^(\d+)_/, '$1. ').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
 // "4_linkedListCycle-HashTable.js" -> "Linked List Cycle (Hash Table)"
@@ -54,18 +59,21 @@ for (const [dir, label] of Object.entries(LANGS)) {
     langCount += files.length;
     langEntry.topics.push({
       dir: topic,
-      name: pretty(topic),
+      name: topicName(topic),
       questions: files.map((f) => {
         const c = complexity(path.join(langPath, topic, f));
-        return { file: f, title: title(f), path: `${dir}/${topic}/${f}`, ...(c ? { time: c.time, space: c.space, cnote: c.note } : {}) };
+        const p = `${dir}/${topic}/${f}`, m = meta(p, f);
+        return { file: f, title: m.title, path: p, ...(m.difficulty ? { difficulty: m.difficulty } : {}), ...(m.lc ? { lc: m.lc } : {}), ...(c ? { time: c.time, space: c.space, cnote: c.note } : {}) };
       }),
     });
-    section += `\n<details>\n<summary><b>${pretty(topic)}</b> (${files.length})</summary>\n\n| # | Problem | Time | Space | Solution |\n|---|---------|------|-------|----------|\n`;
+    section += `\n<details>\n<summary><b>${topicName(topic)}</b> (${files.length})</summary>\n\n| # | Problem | Difficulty | Time | Space | Solution |\n|---|---------|------------|------|-------|----------|\n`;
     files.forEach((f, i) => {
       const link = encodeURI(`${dir}/${topic}/${f}`).replace(/'/g, '%27');
       const c = complexity(path.join(langPath, topic, f));
       const cell = (x) => (x ? x.replace(/\|/g, '\\|') : '');
-      section += `| ${i + 1} | ${title(f)} | ${cell(c && c.time)} | ${cell(c && c.space)} | [${f}](${link}) |\n`;
+      const m = NAMES.questions[`${dir}/${topic}/${f}`] || { title: title(f) };
+      const name = m.lc ? `[${m.title}](https://leetcode.com/problems/${m.lc}/)` : m.title;
+      section += `| ${i + 1} | ${name} | ${m.difficulty || ''} | ${cell(c && c.time)} | ${cell(c && c.space)} | [${f}](${link}) |\n`;
     });
     section += `\n</details>\n`;
   }
@@ -85,4 +93,5 @@ const docsDir = path.join(ROOT, 'docs');
 fs.mkdirSync(docsDir, { recursive: true });
 manifest.total = total;
 fs.writeFileSync(path.join(docsDir, 'questions.json'), JSON.stringify(manifest, null, 2) + '\n');
+if (missing.length) console.warn(`No display name in scripts/display-names.json for:\n  ${missing.join('\n  ')}\n(using a title made from the file name)`);
 console.log(`README index and docs/questions.json updated: ${total} solutions.`);

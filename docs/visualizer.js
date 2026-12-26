@@ -955,11 +955,13 @@
         </div>
         <input type="range" class="vz-slider" min="0" max="0" value="0" aria-label="Step">
         <span class="vz-pos">0 / 0</span>
+        <details class="vz-more"><summary class="btn small" title="Speed, explanations, debug tools and sharing">Options</summary><div class="vz-more-in">
         <label>Speed <select class="vz-speed"><option value="1400">Slow</option><option value="700" selected>Normal</option><option value="250">Fast</option><option value="70">Very fast</option></select></label>
         <label class="vz-check" title="Plain-English explanation of every step"><input type="checkbox" class="vz-opt-explain"> Explain steps</label>
         <label class="vz-check" title="Breakpoints, continue / step over / into / out, watches, line counts, value history and lines that never ran"><input type="checkbox" class="vz-opt-adv"> Debug tools</label>
         <button class="btn small vz-help" title="What do the colours and labels mean?">How to read this</button>
         ${opts.shareUrl ? '<button class="btn small vz-share" title="Copy a link that opens this question at this input and step">🔗 Share step</button>' : ''}
+        </div></details>
       </div>
       <div class="vz-legend-wrap" hidden>${LEGEND}</div>
       <div class="vz-debug">
@@ -972,6 +974,8 @@
       </div>`;
     const rootEl = container.querySelector('.vz-root'); // may move (side-by-side), so query inside it
     const q = (s) => rootEl.querySelector(s);
+    // small screens: the options fold behind one button; wide screens show them inline
+    const more = q('.vz-more'); more.open = !matchMedia('(max-width: 700px)').matches;
     const body = q('.vz-body');
     q('.vz-opt-explain').checked = pref('explain', true);
     q('.vz-opt-adv').checked = pref('adv', false);
