@@ -20,7 +20,7 @@ My Data Structures & Algorithms practice: problems I have solved (mostly LeetCod
 │   └── 9_Two_Pointers_And_Sliding_Window/
 ├── Python/
 │   └── 1_Warm_Up/
-├── docs/                      # GitHub Pages site: index.html, visualizer.js/.css, growth.js, setups.js, generated questions.json
+├── docs/                      # GitHub Pages site: index.html, visualizer.js/.css, growth.js, setups.js, complete.js, generated questions.json
 ├── scripts/update-readme.js   # regenerates the README index and docs/questions.json
 ├── GUIDE.md                   # learning roadmap and progress log
 └── CONTRIBUTING.md            # conventions for adding a question

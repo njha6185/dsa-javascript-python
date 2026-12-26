@@ -27,6 +27,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js" defer></script>
+<script src="complete.js" defer></script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -594,6 +596,12 @@
   body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   body > header { flex: none; }
   .layout { flex: 1 1 auto; min-height: 0; height: auto; }
+  /* code suggestions (complete.js, CodeMirror show-hint) */
+  .CodeMirror-hints { position: absolute; z-index: 60; margin: 0; padding: 4px; list-style: none; min-width: 220px; max-width: 420px; max-height: 15em; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-solid); box-shadow: var(--shadow); font: var(--code-fs, 13.5px)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .CodeMirror-hint { display: flex; align-items: baseline; gap: 14px; padding: 2px 8px; border-radius: 5px; color: var(--text); white-space: pre; cursor: pointer; }
+  li.CodeMirror-hint-active { background: var(--accent-soft); outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .hint-kind { margin-left: auto; color: var(--muted); font-size: 11px; font-family: Inter, system-ui, sans-serif; }
+  input.switch { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
   /* accessibility fixes from the axe audit */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .lead a, .pb a, p a, .site-foot a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
@@ -1009,6 +1017,7 @@ async function question(path, params) {
             <a role="menuitem" href="${BLOB + enc(path)}" target="_blank" rel="noopener">${ic('ext')} Open on GitHub</a>
             <a role="menuitem" href="${RAW + enc(path)}" target="_blank" rel="noopener">${ic('file')} View raw file</a>
             <div class="menu-row">${ic('text')} Code size <span class="tab-spacer"></span><button class="btn small" id="fs-dn" aria-label="Smaller code text">A−</button><button class="btn small" id="fs-up" aria-label="Larger code text">A+</button></div>
+            <label class="menu-row" title="Show a list of names while typing (Math. → max, min …). Ctrl + Space shows it any time.">${ic('bulb')} Code suggestions <span class="tab-spacer"></span><input type="checkbox" id="hints-on" class="switch"></label>
             <div class="menu-file">${esc(path)}</div>
           </div></details>
       </div>
@@ -1047,6 +1056,9 @@ async function question(path, params) {
   // code text size (remembered)
   const fs = (d) => { const v = Math.min(20, Math.max(11, (parseFloat(localStorage.getItem('code-fs')) || 13.5) + d)); document.documentElement.style.setProperty('--code-fs', v + 'px'); try { localStorage.setItem('code-fs', v); } catch (e) {} refreshEditors(); };
   $('#fs-dn').onclick = () => fs(-1); $('#fs-up').onclick = () => fs(1);
+  // code suggestions on / off (complete.js; remembered)
+  const hintsOn = $('#hints-on'); hintsOn.checked = !window.Complete || Complete.enabled();
+  hintsOn.onchange = () => { if (window.Complete) Complete.set(hintsOn.checked); };
 
   try {
     await commitReady;
@@ -1696,6 +1708,7 @@ function mountRunner(src, isPy, problem, path, params, code) {
     extraKeys: { 'Ctrl-Enter': () => runCode(), 'Cmd-Enter': () => runCode(), 'Shift-Enter': () => runTests() },
   });
   cm.getInputField().setAttribute('aria-label', 'Code editor');
+  if (window.Complete) Complete.attach(cm); // suggestions while typing, Ctrl + Space
   const out = $('#console');
   const setupAtLoad = findSetup(src, isPy);
   const examples = extractExamples(problem, setupAtLoad);
@@ -2103,7 +2116,7 @@ function route() {
 // ---------- keyboard shortcuts sheet ( ? ) ----------
 function openKeys() {
   const mac = /Mac|iPhone|iPad/.test(navigator.platform), mod = mac ? '⌘' : 'Ctrl';
-  const rows = [['Search questions, topics, patterns', [mod, 'K']], ['Search the question list', ['/']], ['Run the code', [mod, 'Enter']], ['Run the test cases', ['Shift', 'Enter']],
+  const rows = [['Search questions, topics, patterns', [mod, 'K']], ['Search the question list', ['/']], ['Run the code', [mod, 'Enter']], ['Run the test cases', ['Shift', 'Enter']], ['Show code suggestions', ['Ctrl', 'Space']],
     ['Visualizer: previous / next step', ['←', '→']], ['Visualizer: first / last step', ['Home', 'End']], ['Visualizer: play / pause', ['Space']],
     ['Debug: continue to next breakpoint', ['F8']], ['Debug: step over', ['F10']], ['Debug: step into / out', ['F11', 'Shift F11']], ['This list', ['?']]];
   $('#keys-list').innerHTML = rows.map(([t, ks]) => `<div class="krow"><span>${t}</span><span>${ks.map((k) => `<kbd>${k}</kbd>`).join(' ')}</span></div>`).join('');
@@ -2211,7 +2224,7 @@ function startTour() {
 }
 
 // ---------- boot: load the question list now; question pages wait for the deferred libraries ----------
-const libsReady = () => document.readyState !== 'loading' && !!window.CodeMirror && !!window.Visualizer;
+const libsReady = () => document.readyState !== 'loading' && !!window.CodeMirror && !!window.Visualizer && !!window.Complete;
 function boot() {
   fetch('questions.json').then((r) => r.json()).then((d) => {
     data = d;
